@@ -13,7 +13,8 @@ SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
     'unsafe-dev-key-change-in-production',
 )
-DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
+IS_VERCEL = os.environ.get('VERCEL', '').lower() in ('1', 'true', 'yes') or bool(os.environ.get('VERCEL_URL'))
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False' if IS_VERCEL else 'True').lower() in ('1', 'true', 'yes')
 ALLOWED_HOSTS = [
     h.strip()
     for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
@@ -22,6 +23,18 @@ ALLOWED_HOSTS = [
 _render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
 if _render_host and _render_host not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(_render_host)
+
+# Auto-allow Vercel preview & production domains when deployed on Vercel
+_vercel_hosts = []
+if IS_VERCEL:
+    _vercel_hosts.append('.vercel.app')
+for _env_key in ('VERCEL_URL', 'VERCEL_BRANCH_URL', 'VERCEL_PROJECT_PRODUCTION_URL'):
+    _vh = os.environ.get(_env_key, '').strip().removeprefix('https://').removeprefix('http://').rstrip('/')
+    if _vh:
+        _vercel_hosts.append(_vh)
+for _vh in _vercel_hosts:
+    if _vh not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_vh)
 
 INSTALLED_APPS = [
     'daphne',
@@ -152,7 +165,7 @@ STORAGES = {
     'staticfiles': {
         'BACKEND': (
             'django.contrib.staticfiles.storage.StaticFilesStorage'
-            if DEBUG
+            if (DEBUG or IS_VERCEL)
             else 'whitenoise.storage.CompressedManifestStaticFilesStorage'
         )
     },
@@ -238,6 +251,10 @@ if _render_host:
     _render_origin = f'https://{_render_host}'
     if _render_origin not in CSRF_TRUSTED_ORIGINS:
         CSRF_TRUSTED_ORIGINS.append(_render_origin)
+if IS_VERCEL:
+    for _vo in ['https://*.vercel.app'] + [f'https://{h}' for h in _vercel_hosts if not h.startswith('.')]:
+        if _vo not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(_vo)
 
 # Support HTTPS reverse proxies (Render, Railway, etc.)
 if not DEBUG:
