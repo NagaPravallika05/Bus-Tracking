@@ -572,3 +572,101 @@ class CampusTransitCoreTests(TestCase):
             r = c.post('/demo-login/admin/')
             self.assertEqual(r.status_code, 302)
             self.assertTrue(r.url.endswith('/admin-panel/'))
+
+    def test_client_demo_mode_security_and_isolation(self):
+        from django.test import override_settings
+        from accounts.demo import DEMO_HEAD_EMAIL
+
+        # Synthetic demo accounts (plus existing real self.student_user / self.admin_user in setUp!)
+        u_sp = User.objects.create_user('c_demo_sp', 'ananya.t01@test.campustransit.local', 'unused1', role=User.Role.STUDENT)
+        StudentProfile.objects.create(
+            user=u_sp, student_id='DEMO-24B01', is_transport_active=True,
+            transport_status=StudentProfile.TransportStatus.ACTIVE, transport_student_id='TRN-DEMO-24B01',
+            default_pickup_stop=self.ng, default_destination_stop=self.ml, assigned_route=self.route,
+        )
+        u_su = User.objects.create_user('c_demo_su', 'bhavana.t11@test.campustransit.local', 'unused2', role=User.Role.STUDENT)
+        StudentProfile.objects.create(
+            user=u_su, student_id='DEMO-24B11', is_transport_active=False,
+            transport_status=StudentProfile.TransportStatus.PENDING_PAYMENT,
+            default_pickup_stop=self.ng, default_destination_stop=self.ml,
+        )
+        u_dr = User.objects.create_user('c_demo_dr', 'drv_ramesh@test.campustransit.local', 'unused3', role=User.Role.DRIVER, phone='9000000101')
+        drv_prof = DriverProfile.objects.create(user=u_dr, employee_id='DRV-DEMO-1', license_number='LIC-DEMO-1')
+        demo_bus = Bus.objects.create(bus_number=21, bus_code='Bus 21', registration_number='AP-37-DEMO-21', name='Bus 21', total_capacity=30, assigned_route=self.route, assigned_driver=drv_prof, status=Bus.Status.ON_TIME)
+        demo_bus.generate_seats()
+
+        c = Client()
+        # 1. Production without access code keeps Client Demo completely off (404)
+        with override_settings(DEBUG=False, CLIENT_DEMO_ENABLED=True, CLIENT_DEMO_ACCESS_CODE=''):
+            self.assertEqual(c.get('/demo/').status_code, 404)
+            self.assertNotContains(c.get('/login/'), 'Explore Demo')
+
+        # 2. Production WITH access code enables Client Demo cleanly
+        prod_demo = {'DEBUG': False, 'DEMO_LOGIN_ENABLED': False, 'CLIENT_DEMO_ENABLED': True, 'CLIENT_DEMO_ACCESS_CODE': 'CLIENT-2026'}
+        with override_settings(**prod_demo):
+            r = c.get('/login/')
+            self.assertContains(r, 'Explore Demo')
+            self.assertNotContains(r, 'Demo Quick Login')
+            self.assertNotContains(r, 'CLIENT-2026')
+
+            # Wrong code rejected
+            r = c.post('/demo/enter/', {'demo_role': 'head', 'access_code': 'WRONG'})
+            self.assertEqual(r.status_code, 302)
+            self.assertTrue(r.url.endswith('/demo/'))
+
+            # Valid code logs in restricted non-superuser Demo Dept Head
+            r = c.post('/demo/enter/', {'demo_role': 'head', 'access_code': 'CLIENT-2026'})
+            self.assertEqual(r.status_code, 302)
+            self.assertTrue(r.url.endswith('/admin-panel/'))
+
+            hod_demo = User.objects.get(email=DEMO_HEAD_EMAIL)
+            self.assertFalse(hod_demo.is_superuser)
+            self.assertFalse(hod_demo.is_staff)
+            self.assertNotEqual(hod_demo.email, self.admin_user.email)
+
+            # Demo Head sees banner, CANNOT see real student, CANNOT access django-admin, CANNOT delete/mutate!
+            r = c.get('/admin-panel/students/')
+            self.assertEqual(r.status_code, 200)
+            self.assertContains(r, 'CLIENT DEMO MODE')
+            self.assertContains(r, 'DEMO-24B01')
+            self.assertNotContains(r, 'STU-001')  # real student hidden!
+
+            self.assertEqual(c.get('/django-admin/').status_code, 403)
+            r = c.post('/admin-panel/students/', {'action': 'delete', 'student_id': self.student_profile.id})
+            self.assertEqual(r.status_code, 302)
+            self.assertTrue(StudentProfile.objects.filter(pk=self.student_profile.id).exists())  # untouched!
+            self.assertEqual(c.post(f'/api/seats/bus/{self.bus1.id}/', {'occupied_seats': 0}, content_type='application/json').status_code, 403)
+
+            # Demo Exit logs out cleanly
+            self.assertEqual(c.get('/demo/exit/').status_code, 302)
+
+            # Demo Driver blocked from Real GPS mode, allowed Simulation Mode
+            r = c.post('/demo/enter/', {'demo_role': 'driver', 'access_code': 'CLIENT-2026'})
+            self.assertEqual(r.status_code, 302)
+            self.assertTrue(r.url.endswith('/driver/'))
+            self.assertEqual(c.post('/api/trips/start/', {'bus_id': demo_bus.id, 'is_simulation': False}, content_type='application/json').status_code, 403)
+            self.assertEqual(c.post('/api/trips/start/', {'bus_id': demo_bus.id, 'is_simulation': True}, content_type='application/json').status_code, 200)
+            c.get('/demo/exit/')
+
+            # Demo Student (paid & unpaid) both work and cannot mutate shared profile email
+            r = c.post('/demo/enter/', {'demo_role': 'student', 'access_code': 'CLIENT-2026'})
+            self.assertEqual(r.status_code, 302)
+            self.assertEqual(r.url, '/')
+            c.post('/profile/', {'first_name': 'Hacked', 'last_name': 'X', 'email': 'hack@x.com', 'phone': '111', 'department': 'CSE', 'year_of_study': 1})
+            u_sp.refresh_from_db()
+            self.assertEqual(u_sp.email, 'ananya.t01@test.campustransit.local')
+            c.get('/demo/exit/')
+
+            r = c.post('/demo/enter/', {'demo_role': 'student_unpaid', 'access_code': 'CLIENT-2026'})
+            self.assertEqual(r.status_code, 302)
+            self.assertEqual(r.url, '/')
+            self.assertEqual(c.get('/api/buses/compare/').json()['count'], 0)
+
+            # Lockout after 5 failed access codes on a fresh session
+            c2 = Client()
+            for _ in range(5):
+                c2.post('/demo/enter/', {'demo_role': 'student', 'access_code': 'BAD'})
+            self.assertGreater(c2.session.get('demo_lock_until', 0), 0)
+            r_locked = c2.post('/demo/enter/', {'demo_role': 'student', 'access_code': 'CLIENT-2026'})
+            self.assertEqual(r_locked.status_code, 302)
+            self.assertTrue(r_locked.url.endswith('/demo/'))

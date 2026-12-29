@@ -48,12 +48,87 @@ def login_view(request):
                 return redirect(next_url)
             return redirect(user.get_home_url())
 
+    from accounts.demo import is_client_demo_enabled
     return render(request, 'auth/login.html', {
         'error': error,
         'selected_role': selected_role,
         'next': request.GET.get('next', ''),
         'demo_login_enabled': bool(settings.DEBUG and getattr(settings, 'DEMO_LOGIN_ENABLED', False)),
+        'client_demo_enabled': is_client_demo_enabled(),
     })
+
+
+@never_cache
+@ensure_csrf_cookie
+def demo_portal_view(request):
+    """Professional Client Demo Mode role selector gated by CLIENT_DEMO_ACCESS_CODE in production."""
+    from django.http import Http404
+    from accounts.demo import DEMO_ROLES, is_client_demo_enabled, requires_demo_access_code
+
+    if not is_client_demo_enabled():
+        raise Http404('Client Demo Mode is currently disabled.')
+
+    return render(request, 'auth/demo_portal.html', {
+        'demo_roles': list(DEMO_ROLES.values()),
+        'requires_code': requires_demo_access_code(),
+        'code_verified': bool(request.session.get('demo_code_verified')),
+    })
+
+
+@never_cache
+def demo_enter_view(request):
+    """Validate optional/required Client Demo Access Code and sign in to a synthetic demo role."""
+    from django.http import Http404
+    from accounts.demo import (
+        get_demo_user,
+        is_client_demo_enabled,
+        requires_demo_access_code,
+        verify_demo_access_code,
+    )
+
+    if not is_client_demo_enabled():
+        raise Http404('Client Demo Mode is currently disabled.')
+    if request.method != 'POST':
+        return redirect('demo_portal')
+
+    now_ts = int(timezone.now().timestamp())
+    lock_until = int(request.session.get('demo_lock_until', 0) or 0)
+    if lock_until > now_ts:
+        wait_min = max(1, (lock_until - now_ts + 59) // 60)
+        messages.error(request, f'Too many invalid demo access codes. Please try again in {wait_min} minute(s).')
+        return redirect('demo_portal')
+
+    if requires_demo_access_code() and not request.session.get('demo_code_verified'):
+        access_code = request.POST.get('access_code', '')
+        if not verify_demo_access_code(access_code):
+            fails = int(request.session.get('demo_code_fails', 0) or 0) + 1
+            request.session['demo_code_fails'] = fails
+            if fails >= 5:
+                request.session['demo_lock_until'] = now_ts + 15 * 60
+                request.session['demo_code_fails'] = 0
+                messages.error(request, 'Too many invalid access codes. Locked for 15 minutes.')
+            else:
+                messages.error(request, f'Invalid demo access code. {5 - fails} attempt(s) remaining.')
+            return redirect('demo_portal')
+        request.session['demo_code_verified'] = True
+        request.session['demo_code_fails'] = 0
+
+    role_key = (request.POST.get('demo_role') or '').strip().lower()
+    demo_user = get_demo_user(role_key)
+    if demo_user is None:
+        messages.error(request, 'Selected demo account is unavailable. Please run demo data seeding.')
+        return redirect('demo_portal')
+
+    login(request, demo_user)
+    request.session['is_client_demo'] = True
+    request.session.set_expiry(60 * 60 * 2)  # 2-hour sandbox session
+    messages.info(request, f'Entered Client Demo Mode as {demo_user.display_name}. Sandbox rules apply.')
+    return redirect(demo_user.get_home_url())
+
+
+def demo_exit_view(request):
+    logout(request)
+    return redirect('login')
 
 
 def demo_login_view(request, demo_role):

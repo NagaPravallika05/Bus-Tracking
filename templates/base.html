@@ -112,6 +112,15 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
+  {% if is_client_demo %}
+  <div class="bg-warning-container text-on-warning-container border-b border-warning px-4 py-1.5 text-center font-label text-label-sm flex flex-wrap items-center justify-center gap-x-4 gap-y-1 z-40 relative">
+    <span><b>CLIENT DEMO MODE</b> · Sandbox environment — real college records are protected{% if is_demo_head %} (Read-Only){% endif %}.</span>
+    <span class="inline-flex items-center gap-3">
+      <a href="{% url 'demo_portal' %}" class="underline hover:opacity-80">Switch Role</a>
+      <a href="{% url 'demo_exit' %}" class="underline hover:opacity-80">Exit Demo</a>
+    </span>
+  </div>
+  {% endif %}
   <div id="ct-toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2"></div>
   {% block body %}{% endblock %}
   <script src="{% static 'js/app.js' %}"></script>

@@ -17,12 +17,22 @@ from .forms import BusForm, BusStopForm, DriverCreateForm, RouteForm, RouteStopF
 
 @role_required(User.Role.ADMIN)
 def admin_overview(request):
+    from accounts.demo import DEMO_EMAIL_DOMAIN, is_demo_head
     from seats.models import SeatReservation
-    student_count = StudentProfile.objects.count()
-    driver_count = DriverProfile.objects.count()
-    reservation_count = SeatReservation.objects.filter(
-        status__in=[SeatReservation.Status.PENDING, SeatReservation.Status.CONFIRMED]
-    ).count()
+    if is_demo_head(request.user):
+        student_count = StudentProfile.objects.filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}').count()
+        driver_qs = DriverProfile.objects.select_related('user').filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}')
+        reservation_count = SeatReservation.objects.filter(
+            student__user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}',
+            status__in=[SeatReservation.Status.PENDING, SeatReservation.Status.CONFIRMED],
+        ).count()
+    else:
+        student_count = StudentProfile.objects.count()
+        driver_qs = DriverProfile.objects.select_related('user').all()
+        reservation_count = SeatReservation.objects.filter(
+            status__in=[SeatReservation.Status.PENDING, SeatReservation.Status.CONFIRMED]
+        ).count()
+    driver_count = driver_qs.count()
     buses = list(
         Bus.objects.select_related('assigned_route', 'assigned_driver__user', 'seat_occupancy')
         .order_by('bus_code')
@@ -68,18 +78,23 @@ def admin_overview(request):
         'total_stops': total_stops,
         'route_occupancy': route_occupancy,
         'fleet_buses': buses[:10],
-        'drivers': DriverProfile.objects.select_related('user').all(),
+        'drivers': driver_qs,
     })
 
 
 @role_required(User.Role.ADMIN)
 def admin_students(request):
+    from accounts.demo import DEMO_EMAIL_DOMAIN, is_demo_head
     query = (request.GET.get('q') or '').strip()
     students = StudentProfile.objects.select_related(
         'user', 'default_pickup_stop', 'default_destination_stop'
     )
+    if is_demo_head(request.user):
+        students = students.filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}')
     if query:
         students = students.filter(student_id__icontains=query) | students.filter(user__first_name__icontains=query) | students.filter(user__last_name__icontains=query)
+        if is_demo_head(request.user):
+            students = students.filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}')
     if request.method == 'POST':
         action = request.POST.get('action')
         if action == 'toggle_active':
@@ -199,7 +214,10 @@ def admin_buses(request):
             buses = buses.filter(bus_code__icontains=q_bus) | buses.filter(name__icontains=q_bus) | buses.filter(assigned_area__icontains=q_bus)
     if area_filter:
         buses = buses.filter(assigned_area__icontains=area_filter)
+    from accounts.demo import DEMO_EMAIL_DOMAIN, is_demo_head
     drivers = DriverProfile.objects.select_related('user').order_by('employee_id')
+    if is_demo_head(request.user):
+        drivers = drivers.filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}')
     routes = Route.objects.order_by('route_code')
     edit_bus = Bus.objects.filter(pk=request.GET.get('edit')).first() if request.GET.get('edit') else None
     if edit_bus:
@@ -407,6 +425,13 @@ def admin_reports(request):
         status: Trip.objects.filter(status=status).count()
         for status, _ in Trip.Status.choices
     }
+    from accounts.demo import DEMO_EMAIL_DOMAIN, is_demo_head
+    if is_demo_head(request.user):
+        total_students = StudentProfile.objects.filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}').count()
+        total_drivers = DriverProfile.objects.filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}').count()
+    else:
+        total_students = StudentProfile.objects.count()
+        total_drivers = DriverProfile.objects.count()
     return render(request, 'admin_panel/reports.html', {
         'active_nav': 'reports',
         'report_rows': report_rows,
@@ -416,8 +441,8 @@ def admin_reports(request):
         'total_avail': max(0, total_cap - total_occ - total_res),
         'overall_util': overall_util,
         'trip_counts': trip_counts,
-        'total_students': StudentProfile.objects.count(),
-        'total_drivers': DriverProfile.objects.count(),
+        'total_students': total_students,
+        'total_drivers': total_drivers,
     })
 
 
@@ -482,10 +507,13 @@ def admin_bookings(request):
             messages.error(request, '; '.join(exc.messages))
         return redirect('admin_bookings')
 
+    from accounts.demo import DEMO_EMAIL_DOMAIN, is_demo_head
     status_filter = (request.GET.get('status') or '').strip().upper()
     reservations = SeatReservation.objects.select_related(
         'student__user', 'bus', 'route', 'seat', 'pickup_stop', 'destination_stop'
     )
+    if is_demo_head(request.user):
+        reservations = reservations.filter(student__user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}')
     if status_filter in dict(SeatReservation.Status.choices):
         reservations = reservations.filter(status=status_filter)
 

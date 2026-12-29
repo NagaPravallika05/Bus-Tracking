@@ -73,6 +73,13 @@
         New student?
         <a href="{% url 'register' %}" class="font-label text-light-primary hover:underline">Create a new account</a>
       </p>
+
+      {% if client_demo_enabled %}
+      <a href="{% url 'demo_portal' %}" class="w-full inline-flex items-center justify-center gap-2 px-gutter-md py-2 rounded border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-md transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+        <span>Explore Demo</span>
+      </a>
+      {% endif %}
     </form>
 
     {% if demo_login_enabled %}

@@ -66,6 +66,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'accounts.demo_middleware.ClientDemoGuardMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -268,6 +269,14 @@ EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 # Quick demo login buttons on /login/ — STRICTLY disabled in production (DEBUG=False)
 # so students cannot bypass authentication or escalate to Driver / Head accounts.
 DEMO_LOGIN_ENABLED = DEBUG and os.environ.get('DEMO_LOGIN_ENABLED', 'True').lower() in ('1', 'true', 'yes')
+
+# Professional Client Demo Mode (/demo/) — in production, requires BOTH
+# CLIENT_DEMO_ENABLED=True AND a non-empty CLIENT_DEMO_ACCESS_CODE.
+CLIENT_DEMO_ENABLED = os.environ.get(
+    'CLIENT_DEMO_ENABLED',
+    'True' if DEBUG else 'False',
+).lower() in ('1', 'true', 'yes')
+CLIENT_DEMO_ACCESS_CODE = os.environ.get('CLIENT_DEMO_ACCESS_CODE', '').strip()
 
 DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'noreply@campustransit.edu')
 

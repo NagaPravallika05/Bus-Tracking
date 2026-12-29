@@ -5,6 +5,9 @@ from . import admin_views, driver_views, views
 urlpatterns = [
     # Auth (Role-specific login + Forgot Password)
     path('login/', views.login_view, name='login'),
+    path('demo/', views.demo_portal_view, name='demo_portal'),
+    path('demo/enter/', views.demo_enter_view, name='demo_enter'),
+    path('demo/exit/', views.demo_exit_view, name='demo_exit'),
     path('demo-login/<str:demo_role>/', views.demo_login_view, name='demo_login'),
     path('register/', views.register_view, name='register'),
     path('logout/', views.logout_view, name='logout'),

@@ -29,6 +29,7 @@ def transit_context(request):
             pickup_radius = float(cfg.pickup_match_radius_km)
     except Exception:
         pass
+    from accounts.demo import is_client_demo_enabled, is_demo_head, is_demo_user
     return {
         'osm_tile_url': settings.MAP_TILE_URL,
         'map_tile_url': settings.MAP_TILE_URL,
@@ -42,4 +43,7 @@ def transit_context(request):
         'gps_stale_seconds': settings.GPS_STALE_SECONDS,
         'gps_offline_seconds': settings.GPS_OFFLINE_SECONDS,
         'gps_live_count': gps_live_count,
+        'is_client_demo': is_demo_user(request.user),
+        'is_demo_head': is_demo_head(request.user),
+        'client_demo_enabled': is_client_demo_enabled(),
     }
