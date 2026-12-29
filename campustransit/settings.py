@@ -3,7 +3,8 @@ Django settings for CampusTransit — College Bus Smart Seat Management & Live T
 """
 import os
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, unquote, urlparse
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -90,20 +91,54 @@ TEMPLATES = [
 WSGI_APPLICATION = 'campustransit.wsgi.application'
 ASGI_APPLICATION = 'campustransit.asgi.application'
 
-# Database: DATABASE_URL (Render/Railway) or PostgreSQL env vars; SQLite only when USE_SQLITE=1.
-DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
+# Database: DATABASE_URL (Supabase / Render / Neon / Railway) or PostgreSQL env vars;
+# SQLite only when USE_SQLITE=1 for local development.
+DATABASE_URL = (
+    os.environ.get('DATABASE_URL', '').strip()
+    or os.environ.get('POSTGRES_URL', '').strip()
+    or os.environ.get('POSTGRES_URL_NON_POOLING', '').strip()
+)
 USE_SQLITE = os.environ.get('USE_SQLITE', '0').lower() in ('1', 'true', 'yes')
 if DATABASE_URL:
     _db = urlparse(DATABASE_URL)
+    if _db.scheme not in ('postgres', 'postgresql'):
+        raise ImproperlyConfigured(
+            'DATABASE_URL must be a PostgreSQL connection string (postgresql:// or postgres://), '
+            'not an https:// Supabase project URL.'
+        )
+    _db_host = _db.hostname or '127.0.0.1'
+    _db_port = _db.port or 5432
+    _db_query = parse_qs(_db.query)
+    _is_local_db = _db_host in ('127.0.0.1', 'localhost', '::1')
+    _sslmode = (
+        _db_query.get('sslmode', [None])[0]
+        or os.environ.get('DB_SSLMODE', '').strip()
+        or ('prefer' if _is_local_db else 'require')
+    )
+    _db_options = {
+        'sslmode': _sslmode,
+        'connect_timeout': int(os.environ.get('DB_CONNECT_TIMEOUT', '10')),
+    }
+    # psycopg3 server-side prepared statements conflict with PgBouncer / Supabase transaction pooler (:6543).
+    _use_pooler = (
+        _db_port == 6543
+        or 'pooler.supabase.com' in _db_host
+        or os.environ.get('DB_DISABLE_PREPARED_STATEMENTS', '0').lower() in ('1', 'true', 'yes')
+    )
+    if _use_pooler:
+        _db_options['prepare_threshold'] = None
+    _conn_max_age = 0 if IS_VERCEL else int(os.environ.get('DB_CONN_MAX_AGE', '60'))
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
-            'NAME': _db.path.lstrip('/'),
-            'USER': _db.username or '',
-            'PASSWORD': _db.password or '',
-            'HOST': _db.hostname or '127.0.0.1',
-            'PORT': str(_db.port or 5432),
-            'CONN_MAX_AGE': 60,
+            'NAME': unquote(_db.path.lstrip('/')) or 'postgres',
+            'USER': unquote(_db.username) if _db.username else '',
+            'PASSWORD': unquote(_db.password) if _db.password else '',
+            'HOST': _db_host,
+            'PORT': str(_db_port),
+            'CONN_MAX_AGE': _conn_max_age,
+            'CONN_HEALTH_CHECKS': _conn_max_age > 0,
+            'OPTIONS': _db_options,
         }
     }
 elif USE_SQLITE:
@@ -123,7 +158,7 @@ else:
             'PASSWORD': os.environ.get('DB_PASSWORD', 'postgres'),
             'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
             'PORT': os.environ.get('DB_PORT', '5432'),
-            'CONN_MAX_AGE': 60,
+            'CONN_MAX_AGE': 0 if IS_VERCEL else 60,
         }
     }
 
