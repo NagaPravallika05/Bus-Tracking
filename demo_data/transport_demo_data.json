@@ -1,0 +1,7652 @@
+[
+{
+  "model": "routes.busstop",
+  "pk": 1,
+  "fields": {
+    "code": "TPG-APSRTC",
+    "name": "Tadepalligudem APSRTC Bus Station",
+    "short_name": "APSRTC Bus Stn",
+    "landmark": "APSRTC Inner Road, Tadepalligudem",
+    "village_town": "Tadepalligudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.818692",
+    "longitude": "81.523537",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.820Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 2,
+  "fields": {
+    "code": "TPG-RLY",
+    "name": "Tadepalligudem Railway Station",
+    "short_name": "Railway Station",
+    "landmark": "Tadepalligudem - Eluru Road",
+    "village_town": "Tadepalligudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.810244",
+    "longitude": "81.526592",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.820Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 3,
+  "fields": {
+    "code": "TPG-CANAL",
+    "name": "Tadepalligudem Canal Bus Stop",
+    "short_name": "Canal Bus Stop",
+    "landmark": "Tadepalligudem - Eluru Road, Juvvalapalem Area",
+    "village_town": "Tadepalligudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.807281",
+    "longitude": "81.532108",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.821Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 4,
+  "fields": {
+    "code": "PADALA",
+    "name": "Padala",
+    "short_name": "Padala",
+    "landmark": "Padala village main stop",
+    "village_town": "Padala",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.803397",
+    "longitude": "81.502368",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 5,
+  "fields": {
+    "code": "PENTAPADU",
+    "name": "Pentapadu Agraharam",
+    "short_name": "Pentapadu",
+    "landmark": "Pentapadu Agraharam, West Godavari",
+    "village_town": "Pentapadu",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.785383",
+    "longitude": "81.526069",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 6,
+  "fields": {
+    "code": "PEDATADEPALLI",
+    "name": "Pedatadepalli",
+    "short_name": "Pedatadepalli",
+    "landmark": "Pedatadepalli, Tadepalligudem",
+    "village_town": "Pedatadepalli",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.844188",
+    "longitude": "81.495394",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 7,
+  "fields": {
+    "code": "BADAMPUDI",
+    "name": "Badampudi",
+    "short_name": "Badampudi",
+    "landmark": "MDR0195, Badampudi, Unguturu",
+    "village_town": "Badampudi",
+    "district": "Eluru",
+    "state": "Andhra Pradesh",
+    "latitude": "16.828330",
+    "longitude": "81.474102",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 8,
+  "fields": {
+    "code": "VRGUDEM",
+    "name": "Venkata Ramannagudem",
+    "short_name": "VR Gudem",
+    "landmark": "Venkata Ramannagudem, Tadepalligudem",
+    "village_town": "Venkata Ramannagudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.877530",
+    "longitude": "81.470187",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 9,
+  "fields": {
+    "code": "KOMMUGUDEM",
+    "name": "Kommugudem",
+    "short_name": "Kommugudem",
+    "landmark": "Kommugudem, Tadepalligudem",
+    "village_town": "Kommugudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.916170",
+    "longitude": "81.530216",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 10,
+  "fields": {
+    "code": "PATTEMPALEM",
+    "name": "Pattempalem",
+    "short_name": "Pattempalem",
+    "landmark": "Pattempalem, Tadepalligudem",
+    "village_town": "Pattempalem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.930455",
+    "longitude": "81.534360",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 11,
+  "fields": {
+    "code": "TPG-CAMPUS",
+    "name": "College Campus (Tadepalligudem)",
+    "short_name": "College Campus",
+    "landmark": "Default destination reference from TransitConfig",
+    "village_town": "Tadepalligudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "16.814500",
+    "longitude": "81.526900",
+    "is_verified": true,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 12,
+  "fields": {
+    "code": "SKD-STATUE",
+    "name": "Sri Krishna Devarayulu Statue area",
+    "short_name": "Sri Krishna Devarayulu S",
+    "landmark": "UNVERIFIED — exact boarding point not yet confirmed in OSM",
+    "village_town": "Tadepalligudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "0.000000",
+    "longitude": "0.000000",
+    "is_verified": false,
+    "is_active": false,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 13,
+  "fields": {
+    "code": "SVR-CIRCLE",
+    "name": "S. V. Ranga Rao Statue Circle",
+    "short_name": "S. V. Ranga Rao Statue C",
+    "landmark": "UNVERIFIED — exact boarding point not yet confirmed in OSM",
+    "village_town": "Tadepalligudem",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "0.000000",
+    "longitude": "0.000000",
+    "is_verified": false,
+    "is_active": false,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.busstop",
+  "pk": 14,
+  "fields": {
+    "code": "VEERAMPALEM",
+    "name": "Veerampalem",
+    "short_name": "Veerampalem",
+    "landmark": "UNVERIFIED — exact boarding point not yet confirmed in OSM",
+    "village_town": "West Godavari",
+    "district": "West Godavari",
+    "state": "Andhra Pradesh",
+    "latitude": "0.000000",
+    "longitude": "0.000000",
+    "is_verified": false,
+    "is_active": false,
+    "created_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.route",
+  "pk": 1,
+  "fields": {
+    "route_code": "R-NORTH",
+    "name": "Pattempalem — Kommugudem — Tadepalligudem Campus",
+    "start_location": "Pattempalem",
+    "destination": "College Campus (Tadepalligudem)",
+    "description": "",
+    "color_hex": "#0D5C63",
+    "geometry_json": "",
+    "geometry_source": "",
+    "estimated_distance_km": null,
+    "estimated_duration_min": null,
+    "annual_transport_fee": "18500.00",
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.862Z",
+    "updated_at": "2026-12-29T12:42:22.862Z"
+  }
+},
+{
+  "model": "routes.route",
+  "pk": 2,
+  "fields": {
+    "route_code": "R-WEST",
+    "name": "Venkata Ramannagudem — Pedatadepalli — Campus",
+    "start_location": "Venkata Ramannagudem",
+    "destination": "College Campus (Tadepalligudem)",
+    "description": "",
+    "color_hex": "#765934",
+    "geometry_json": "",
+    "geometry_source": "",
+    "estimated_distance_km": null,
+    "estimated_duration_min": null,
+    "annual_transport_fee": "16500.00",
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.874Z",
+    "updated_at": "2026-12-29T12:42:22.874Z"
+  }
+},
+{
+  "model": "routes.route",
+  "pk": 3,
+  "fields": {
+    "route_code": "R-SOUTH",
+    "name": "Pentapadu — Canal Stop — Railway Station — Campus",
+    "start_location": "Pentapadu Agraharam",
+    "destination": "College Campus (Tadepalligudem)",
+    "description": "",
+    "color_hex": "#1F6F50",
+    "geometry_json": "",
+    "geometry_source": "",
+    "estimated_distance_km": null,
+    "estimated_duration_min": null,
+    "annual_transport_fee": "12000.00",
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.877Z",
+    "updated_at": "2026-12-29T12:42:22.877Z"
+  }
+},
+{
+  "model": "routes.route",
+  "pk": 4,
+  "fields": {
+    "route_code": "R-SW",
+    "name": "Badampudi — Padala — Railway Station — Campus",
+    "start_location": "Badampudi",
+    "destination": "College Campus (Tadepalligudem)",
+    "description": "",
+    "color_hex": "#8C3B2B",
+    "geometry_json": "",
+    "geometry_source": "",
+    "estimated_distance_km": null,
+    "estimated_duration_min": null,
+    "annual_transport_fee": "15000.00",
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:22.879Z",
+    "updated_at": "2026-12-29T12:42:22.879Z"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 1,
+  "fields": {
+    "route": 1,
+    "stop": 10,
+    "sequence_order": 1,
+    "scheduled_offset_minutes": 0,
+    "distance_from_start_km": "0.00"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 2,
+  "fields": {
+    "route": 1,
+    "stop": 9,
+    "sequence_order": 2,
+    "scheduled_offset_minutes": 8,
+    "distance_from_start_km": "1.80"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 3,
+  "fields": {
+    "route": 1,
+    "stop": 1,
+    "sequence_order": 3,
+    "scheduled_offset_minutes": 30,
+    "distance_from_start_km": "13.40"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 4,
+  "fields": {
+    "route": 1,
+    "stop": 11,
+    "sequence_order": 4,
+    "scheduled_offset_minutes": 38,
+    "distance_from_start_km": "14.60"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 5,
+  "fields": {
+    "route": 2,
+    "stop": 8,
+    "sequence_order": 1,
+    "scheduled_offset_minutes": 0,
+    "distance_from_start_km": "0.00"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 6,
+  "fields": {
+    "route": 2,
+    "stop": 6,
+    "sequence_order": 2,
+    "scheduled_offset_minutes": 14,
+    "distance_from_start_km": "5.20"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 7,
+  "fields": {
+    "route": 2,
+    "stop": 1,
+    "sequence_order": 3,
+    "scheduled_offset_minutes": 28,
+    "distance_from_start_km": "9.80"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 8,
+  "fields": {
+    "route": 2,
+    "stop": 11,
+    "sequence_order": 4,
+    "scheduled_offset_minutes": 36,
+    "distance_from_start_km": "11.00"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 9,
+  "fields": {
+    "route": 3,
+    "stop": 5,
+    "sequence_order": 1,
+    "scheduled_offset_minutes": 0,
+    "distance_from_start_km": "0.00"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 10,
+  "fields": {
+    "route": 3,
+    "stop": 3,
+    "sequence_order": 2,
+    "scheduled_offset_minutes": 10,
+    "distance_from_start_km": "2.80"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 11,
+  "fields": {
+    "route": 3,
+    "stop": 2,
+    "sequence_order": 3,
+    "scheduled_offset_minutes": 16,
+    "distance_from_start_km": "3.90"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 12,
+  "fields": {
+    "route": 3,
+    "stop": 11,
+    "sequence_order": 4,
+    "scheduled_offset_minutes": 22,
+    "distance_from_start_km": "4.70"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 13,
+  "fields": {
+    "route": 4,
+    "stop": 7,
+    "sequence_order": 1,
+    "scheduled_offset_minutes": 0,
+    "distance_from_start_km": "0.00"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 14,
+  "fields": {
+    "route": 4,
+    "stop": 4,
+    "sequence_order": 2,
+    "scheduled_offset_minutes": 12,
+    "distance_from_start_km": "4.40"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 15,
+  "fields": {
+    "route": 4,
+    "stop": 2,
+    "sequence_order": 3,
+    "scheduled_offset_minutes": 22,
+    "distance_from_start_km": "7.50"
+  }
+},
+{
+  "model": "routes.routestop",
+  "pk": 16,
+  "fields": {
+    "route": 4,
+    "stop": 11,
+    "sequence_order": 4,
+    "scheduled_offset_minutes": 28,
+    "distance_from_start_km": "8.30"
+  }
+},
+{
+  "model": "routes.transitconfig",
+  "pk": 1,
+  "fields": {
+    "college_name": "College Campus — Tadepalligudem, West Godavari, AP",
+    "college_latitude": "16.814500",
+    "college_longitude": "81.526900",
+    "pickup_match_radius_km": "2.50",
+    "updated_at": "2026-12-29T12:42:22.162Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 1,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 1,
+    "route": 1,
+    "amount": "9000.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.881Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 2,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 2,
+    "route": 3,
+    "amount": "8500.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.882Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 3,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 3,
+    "route": 3,
+    "amount": "9500.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.883Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 4,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 4,
+    "route": 4,
+    "amount": "12500.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.883Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 5,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 5,
+    "route": 3,
+    "amount": "12000.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.884Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 6,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 6,
+    "route": 2,
+    "amount": "13500.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.884Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 7,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 7,
+    "route": 4,
+    "amount": "15000.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.885Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 8,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 8,
+    "route": 2,
+    "amount": "16500.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.885Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 9,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 9,
+    "route": 1,
+    "amount": "17500.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.886Z"
+  }
+},
+{
+  "model": "routes.transportfee",
+  "pk": 10,
+  "fields": {
+    "academic_year": "2026-27",
+    "stop": 10,
+    "route": 1,
+    "amount": "18500.00",
+    "is_active": true,
+    "notes": "TEST DATA ONLY — editable by Head of Bus Department.",
+    "updated_at": "2026-12-29T12:42:22.886Z"
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$spqp5uCrVbmCprXZdgat7S$Gw+JnWlIyl5L6/qTb+CU+rZcWdiyNEIz9dcg/JwybSk=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "hod_test",
+    "first_name": "Head",
+    "last_name": "TransportDept (Test)",
+    "email": "hod.test@test.campustransit.local",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:22.162Z",
+    "role": "ADMIN",
+    "phone": "9000000001",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$1P5A5d9kFOrDcmslA6x39d$e81nPWr8ij/w7jiKhdElK4MG9nuccw6RglJd8r4Y0xM=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "drv_ramesh",
+    "first_name": "Ramesh",
+    "last_name": "Babu",
+    "email": "drv_ramesh@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:22.887Z",
+    "role": "DRIVER",
+    "phone": "9000000101",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$bG8CvxIjra9MSS8Gv4bgSZ$VK/BLvC1/U37FGD1h/9igtcbncLsPFN92O8f1/8EXok=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "drv_suresh",
+    "first_name": "Suresh",
+    "last_name": "Naidu",
+    "email": "drv_suresh@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:23.499Z",
+    "role": "DRIVER",
+    "phone": "9000000102",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$TPdCfG4AYNNnWN7Ci0Iq1L$PpWXFqDL2WI1UYKjXyLF8vl1H4MFXvUx24A4mZswKGg=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "drv_venkat",
+    "first_name": "Venkatesh",
+    "last_name": "Rao",
+    "email": "drv_venkat@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:24.101Z",
+    "role": "DRIVER",
+    "phone": "9000000103",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$79HVynobew7FNMRm45OYbN$JR4EtaoGhzCOQsb+YRPzcMz221qw1WDAUTT7WBrbwUU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "drv_mahesh",
+    "first_name": "Mahesh",
+    "last_name": "Varma",
+    "email": "drv_mahesh@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:24.713Z",
+    "role": "DRIVER",
+    "phone": "9000000104",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 6,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$sECWoszgwU49zDHOnHxmvz$VKflvq1/jnqneJNS7B2UYox8yLzSN+RW0y4+APN5baY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "drv_prasad",
+    "first_name": "Prasad",
+    "last_name": "Reddy",
+    "email": "drv_prasad@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:25.304Z",
+    "role": "DRIVER",
+    "phone": "9000000105",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 7,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$rQeQxeLez4ww9CskRjzAnP$+oTrJt8qN6pGdRoTJALS0klBch37uRMqNx3SeMB3WG8=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "drv_kiran",
+    "first_name": "Kiran",
+    "last_name": "Kumar",
+    "email": "drv_kiran@test.campustransit.local",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-12-29T12:42:25.975Z",
+    "role": "DRIVER",
+    "phone": "9000000106",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 8,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$wZtcsR7bJ7vFErf4XEAaPA$nINjTZGlbqfiOOMi85/RK9aav3vYQZ6R4eYOIuMPHSo=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s01",
+    "first_name": "Ananya",
+    "last_name": "Test",
+    "email": "ananya.t01@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:26.597Z",
+    "role": "STUDENT",
+    "phone": "9100000001",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 9,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$l0j3eGn7G5U1bCS5NBF2FX$LpiMDxExwMij3JwpUzKvTvqA08m0hRRWckFxAMBe3Rs=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s02",
+    "first_name": "Karthik",
+    "last_name": "Test",
+    "email": "karthik.t02@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:27.397Z",
+    "role": "STUDENT",
+    "phone": "9100000002",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 10,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$gCiN2tmSkbdS8w6cic3JPU$11/PC1nRs/+3OcnbtQiZkOwAHAFxA4TqgAE8O3Ecu8I=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s03",
+    "first_name": "Divya",
+    "last_name": "Test",
+    "email": "divya.t03@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:28.172Z",
+    "role": "STUDENT",
+    "phone": "9100000003",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 11,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$Ewhwn3xPZGSKYxsYKnoIKZ$Lmyj2X3vIw6Hdomb8hkdFMaG2pgve54vTxU/Hh20HMg=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s04",
+    "first_name": "Sai",
+    "last_name": "Test",
+    "email": "sai.t04@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:28.762Z",
+    "role": "STUDENT",
+    "phone": "9100000004",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 12,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$lmsWkmgFHQaiaXG8mO39Zk$Qy7oqBJfVqcu/kLyIllzeyh/itxP81fue6wWBYXthk0=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s05",
+    "first_name": "Lakshmi",
+    "last_name": "Test",
+    "email": "lakshmi.t05@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:29.346Z",
+    "role": "STUDENT",
+    "phone": "9100000005",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 13,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$ed7Ct71AWBBFXnEi0cIb1A$wzXgcj8zaesM7T3Zs1IExo4SXbruF7qWYIGnRDbpoSE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s06",
+    "first_name": "Rohan",
+    "last_name": "Test",
+    "email": "rohan.t06@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:29.887Z",
+    "role": "STUDENT",
+    "phone": "9100000006",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 14,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$YcGHBS34rPzhCRKIdJiUNF$b3B061tXI36KmuJ3dHmWEpiuwifeeLF3+vLLm+K0OCc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s07",
+    "first_name": "Sneha",
+    "last_name": "Test",
+    "email": "sneha.t07@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:30.446Z",
+    "role": "STUDENT",
+    "phone": "9100000007",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 15,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$pp20pVuCaXLKXagEbQlx5S$RZ0tg0leYlReqJt8C5ken6DY0epBtHbgy1BOzLPGCPE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s08",
+    "first_name": "Arjun",
+    "last_name": "Test",
+    "email": "arjun.t08@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:30.985Z",
+    "role": "STUDENT",
+    "phone": "9100000008",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 16,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$wMG52fkcWCmwsgKChbpsx9$GCXdyXtmWe7/AIFyAeVyZGoKf63eyUUfgHq285zxZP0=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s09",
+    "first_name": "Kavya",
+    "last_name": "Test",
+    "email": "kavya.t09@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:31.595Z",
+    "role": "STUDENT",
+    "phone": "9100000009",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 17,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$PgCNies0M6zJFf9nyKfAn3$SpEIGm+jFsTR4TxjF0Rkio+rc077+7atw01M+CikFmE=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "trn_s10",
+    "first_name": "Nikhil",
+    "last_name": "Test",
+    "email": "nikhil.t10@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:32.211Z",
+    "role": "STUDENT",
+    "phone": "9100000010",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 18,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$yK5AVqk8nmt7frAbDzTGNS$+fJt+A2N7nVyLT4UXstO6rQwt9QCqbxFq8xnePudRcw=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "pending_24b01a0511",
+    "first_name": "Bhavana",
+    "last_name": "Test",
+    "email": "bhavana.t11@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:32.769Z",
+    "role": "STUDENT",
+    "phone": "9100000011",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 19,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$euym4dd50HcORDeRLQMIAz$SctehznMYtp7gMKLtqoYvKXEsJIXwv67STgJljbgM1A=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "pending_24b01a0512",
+    "first_name": "Harsha",
+    "last_name": "Test",
+    "email": "harsha.t12@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:33.328Z",
+    "role": "STUDENT",
+    "phone": "9100000012",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 20,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$ulw4dWp2TOqMtvt8wpBM4t$Fygf/Rie9SiDopVoilDptqqPyKRVqmpUOA0k65Aka/Q=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "pending_24b01a0513",
+    "first_name": "Meghana",
+    "last_name": "Test",
+    "email": "meghana.t13@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:34.002Z",
+    "role": "STUDENT",
+    "phone": "9100000013",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 21,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$rIbfSEshyAD6UKvisc66mE$SV3tV6CwP06/07OFri2XWFvCDcDzi24WwJsl4GAcDPY=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "pending_24b01a0514",
+    "first_name": "Pranav",
+    "last_name": "Test",
+    "email": "pranav.t14@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:34.585Z",
+    "role": "STUDENT",
+    "phone": "9100000014",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 22,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$oWltbPljunLwysI98S1jRd$DmRHonmbRsyP8hFzJ9mAU6HUtdCJm0tqUGPOO7nezlo=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "pending_24b01a0515",
+    "first_name": "Swathi",
+    "last_name": "Test",
+    "email": "swathi.t15@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:35.199Z",
+    "role": "STUDENT",
+    "phone": "9100000015",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 23,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$CLfeoRocBb9zGrTObR8g7W$DyaNzF2Oshar3/6B1nqXvYiamuvvjebM1Njy0jot+TU=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "pending_24b01a0516",
+    "first_name": "Tarun",
+    "last_name": "Test",
+    "email": "tarun.t16@test.campustransit.local",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-29T12:42:35.800Z",
+    "role": "STUDENT",
+    "phone": "9100000016",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 1,
+  "fields": {
+    "user": 8,
+    "student_id": "24B01A0501",
+    "transport_student_id": "TRN-2026-001",
+    "transport_username": "trn_s01",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "CSE",
+    "year_of_study": 2,
+    "default_pickup_stop": 10,
+    "default_destination_stop": 11,
+    "assigned_route": 1,
+    "created_at": "2026-12-29T12:42:27.391Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 2,
+  "fields": {
+    "user": 9,
+    "student_id": "24B01A0502",
+    "transport_student_id": "TRN-2026-002",
+    "transport_username": "trn_s02",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "ECE",
+    "year_of_study": 3,
+    "default_pickup_stop": 9,
+    "default_destination_stop": 11,
+    "assigned_route": 1,
+    "created_at": "2026-12-29T12:42:28.164Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 3,
+  "fields": {
+    "user": 10,
+    "student_id": "24B01A0503",
+    "transport_student_id": "TRN-2026-003",
+    "transport_username": "trn_s03",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "IT",
+    "year_of_study": 1,
+    "default_pickup_stop": 1,
+    "default_destination_stop": 11,
+    "assigned_route": 1,
+    "created_at": "2026-12-29T12:42:28.762Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 4,
+  "fields": {
+    "user": 11,
+    "student_id": "24B01A0504",
+    "transport_student_id": "TRN-2026-004",
+    "transport_username": "trn_s04",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "MECH",
+    "year_of_study": 4,
+    "default_pickup_stop": 8,
+    "default_destination_stop": 11,
+    "assigned_route": 2,
+    "created_at": "2026-12-29T12:42:29.346Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 5,
+  "fields": {
+    "user": 12,
+    "student_id": "24B01A0505",
+    "transport_student_id": "TRN-2026-005",
+    "transport_username": "trn_s05",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "CSE",
+    "year_of_study": 2,
+    "default_pickup_stop": 6,
+    "default_destination_stop": 11,
+    "assigned_route": 2,
+    "created_at": "2026-12-29T12:42:29.887Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 6,
+  "fields": {
+    "user": 13,
+    "student_id": "24B01A0506",
+    "transport_student_id": "TRN-2026-006",
+    "transport_username": "trn_s06",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "EEE",
+    "year_of_study": 3,
+    "default_pickup_stop": 5,
+    "default_destination_stop": 11,
+    "assigned_route": 3,
+    "created_at": "2026-12-29T12:42:30.444Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 7,
+  "fields": {
+    "user": 14,
+    "student_id": "24B01A0507",
+    "transport_student_id": "TRN-2026-007",
+    "transport_username": "trn_s07",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "CSE",
+    "year_of_study": 1,
+    "default_pickup_stop": 3,
+    "default_destination_stop": 11,
+    "assigned_route": 3,
+    "created_at": "2026-12-29T12:42:30.985Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 8,
+  "fields": {
+    "user": 15,
+    "student_id": "24B01A0508",
+    "transport_student_id": "TRN-2026-008",
+    "transport_username": "trn_s08",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "CIVIL",
+    "year_of_study": 4,
+    "default_pickup_stop": 7,
+    "default_destination_stop": 11,
+    "assigned_route": 4,
+    "created_at": "2026-12-29T12:42:31.593Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 9,
+  "fields": {
+    "user": 16,
+    "student_id": "24B01A0509",
+    "transport_student_id": "TRN-2026-009",
+    "transport_username": "trn_s09",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "ECE",
+    "year_of_study": 2,
+    "default_pickup_stop": 4,
+    "default_destination_stop": 11,
+    "assigned_route": 4,
+    "created_at": "2026-12-29T12:42:32.211Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 10,
+  "fields": {
+    "user": 17,
+    "student_id": "24B01A0510",
+    "transport_student_id": "TRN-2026-010",
+    "transport_username": "trn_s10",
+    "transport_status": "ACTIVE",
+    "is_transport_active": true,
+    "department": "IT",
+    "year_of_study": 3,
+    "default_pickup_stop": 2,
+    "default_destination_stop": 11,
+    "assigned_route": 3,
+    "created_at": "2026-12-29T12:42:32.761Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 11,
+  "fields": {
+    "user": 18,
+    "student_id": "24B01A0511",
+    "transport_student_id": null,
+    "transport_username": null,
+    "transport_status": "PENDING_PAYMENT",
+    "is_transport_active": false,
+    "department": "CSE",
+    "year_of_study": 1,
+    "default_pickup_stop": 10,
+    "default_destination_stop": 11,
+    "assigned_route": null,
+    "created_at": "2026-12-29T12:42:33.327Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 12,
+  "fields": {
+    "user": 19,
+    "student_id": "24B01A0512",
+    "transport_student_id": null,
+    "transport_username": null,
+    "transport_status": "PENDING_PAYMENT",
+    "is_transport_active": false,
+    "department": "ECE",
+    "year_of_study": 2,
+    "default_pickup_stop": 8,
+    "default_destination_stop": 11,
+    "assigned_route": null,
+    "created_at": "2026-12-29T12:42:34.002Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 13,
+  "fields": {
+    "user": 20,
+    "student_id": "24B01A0513",
+    "transport_student_id": null,
+    "transport_username": null,
+    "transport_status": "PAYMENT_SUBMITTED",
+    "is_transport_active": false,
+    "department": "IT",
+    "year_of_study": 2,
+    "default_pickup_stop": 5,
+    "default_destination_stop": 11,
+    "assigned_route": null,
+    "created_at": "2026-12-29T12:42:34.585Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 14,
+  "fields": {
+    "user": 21,
+    "student_id": "24B01A0514",
+    "transport_student_id": null,
+    "transport_username": null,
+    "transport_status": "VERIFICATION_PENDING",
+    "is_transport_active": false,
+    "department": "MECH",
+    "year_of_study": 3,
+    "default_pickup_stop": 7,
+    "default_destination_stop": 11,
+    "assigned_route": null,
+    "created_at": "2026-12-29T12:42:35.196Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 15,
+  "fields": {
+    "user": 22,
+    "student_id": "24B01A0515",
+    "transport_student_id": null,
+    "transport_username": null,
+    "transport_status": "REJECTED",
+    "is_transport_active": false,
+    "department": "EEE",
+    "year_of_study": 1,
+    "default_pickup_stop": 6,
+    "default_destination_stop": 11,
+    "assigned_route": null,
+    "created_at": "2026-12-29T12:42:35.800Z"
+  }
+},
+{
+  "model": "accounts.studentprofile",
+  "pk": 16,
+  "fields": {
+    "user": 23,
+    "student_id": "24B01A0516",
+    "transport_student_id": null,
+    "transport_username": null,
+    "transport_status": "FAILED",
+    "is_transport_active": false,
+    "department": "CIVIL",
+    "year_of_study": 2,
+    "default_pickup_stop": 4,
+    "default_destination_stop": 11,
+    "assigned_route": null,
+    "created_at": "2026-12-29T12:42:36.342Z"
+  }
+},
+{
+  "model": "accounts.driverprofile",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "employee_id": "DRV-T01",
+    "license_number": "AP37-TEST-2019-001",
+    "experience_years": 9,
+    "is_available": true,
+    "created_at": "2026-12-29T12:42:23.499Z"
+  }
+},
+{
+  "model": "accounts.driverprofile",
+  "pk": 2,
+  "fields": {
+    "user": 3,
+    "employee_id": "DRV-T02",
+    "license_number": "AP37-TEST-2020-002",
+    "experience_years": 7,
+    "is_available": true,
+    "created_at": "2026-12-29T12:42:24.100Z"
+  }
+},
+{
+  "model": "accounts.driverprofile",
+  "pk": 3,
+  "fields": {
+    "user": 4,
+    "employee_id": "DRV-T03",
+    "license_number": "AP37-TEST-2018-003",
+    "experience_years": 11,
+    "is_available": true,
+    "created_at": "2026-12-29T12:42:24.712Z"
+  }
+},
+{
+  "model": "accounts.driverprofile",
+  "pk": 4,
+  "fields": {
+    "user": 5,
+    "employee_id": "DRV-T04",
+    "license_number": "AP37-TEST-2021-004",
+    "experience_years": 5,
+    "is_available": true,
+    "created_at": "2026-12-29T12:42:25.304Z"
+  }
+},
+{
+  "model": "accounts.driverprofile",
+  "pk": 5,
+  "fields": {
+    "user": 6,
+    "employee_id": "DRV-T05",
+    "license_number": "AP37-TEST-2017-005",
+    "experience_years": 12,
+    "is_available": true,
+    "created_at": "2026-12-29T12:42:25.971Z"
+  }
+},
+{
+  "model": "accounts.driverprofile",
+  "pk": 6,
+  "fields": {
+    "user": 7,
+    "employee_id": "DRV-T06",
+    "license_number": "AP37-TEST-2022-006",
+    "experience_years": 4,
+    "is_available": false,
+    "created_at": "2026-12-29T12:42:26.573Z"
+  }
+},
+{
+  "model": "accounts.departmentheadprofile",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "employee_id": "HOD-TEST-001",
+    "department": "Bus Transportation Department",
+    "office_location": "Main Admin Block",
+    "created_at": "2026-12-29T12:42:22.813Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 1,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-001",
+    "student": 1,
+    "pickup_stop": 10,
+    "route": 1,
+    "fee_config": 10,
+    "academic_year": "2026-27",
+    "amount": "18500.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-18T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-20T12:42:22.162Z",
+    "notes": "Verified NEFT receipt",
+    "created_at": "2026-12-29T12:42:27.391Z",
+    "updated_at": "2026-12-29T12:42:27.391Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 2,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-002",
+    "student": 2,
+    "pickup_stop": 9,
+    "route": 1,
+    "fee_config": 9,
+    "academic_year": "2026-27",
+    "amount": "17500.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-19T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-21T12:42:22.162Z",
+    "notes": "Verified UPI receipt",
+    "created_at": "2026-12-29T12:42:28.171Z",
+    "updated_at": "2026-12-29T12:42:28.171Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 3,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-003",
+    "student": 3,
+    "pickup_stop": 1,
+    "route": 1,
+    "fee_config": 1,
+    "academic_year": "2026-27",
+    "amount": "9000.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-20T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-22T12:42:22.162Z",
+    "notes": "Verified counter receipt",
+    "created_at": "2026-12-29T12:42:28.762Z",
+    "updated_at": "2026-12-29T12:42:28.762Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 4,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-004",
+    "student": 4,
+    "pickup_stop": 8,
+    "route": 2,
+    "fee_config": 8,
+    "academic_year": "2026-27",
+    "amount": "16500.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-21T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-23T12:42:22.162Z",
+    "notes": "Verified NEFT receipt",
+    "created_at": "2026-12-29T12:42:29.346Z",
+    "updated_at": "2026-12-29T12:42:29.346Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 5,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-005",
+    "student": 5,
+    "pickup_stop": 6,
+    "route": 2,
+    "fee_config": 6,
+    "academic_year": "2026-27",
+    "amount": "13500.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-22T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-24T12:42:22.162Z",
+    "notes": "Verified UPI receipt",
+    "created_at": "2026-12-29T12:42:29.887Z",
+    "updated_at": "2026-12-29T12:42:29.887Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 6,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-006",
+    "student": 6,
+    "pickup_stop": 5,
+    "route": 3,
+    "fee_config": 5,
+    "academic_year": "2026-27",
+    "amount": "12000.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-23T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-25T12:42:22.162Z",
+    "notes": "Verified bank challan",
+    "created_at": "2026-12-29T12:42:30.445Z",
+    "updated_at": "2026-12-29T12:42:30.445Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 7,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-007",
+    "student": 7,
+    "pickup_stop": 3,
+    "route": 3,
+    "fee_config": 3,
+    "academic_year": "2026-27",
+    "amount": "9500.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-24T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-26T12:42:22.162Z",
+    "notes": "Verified UPI receipt",
+    "created_at": "2026-12-29T12:42:30.985Z",
+    "updated_at": "2026-12-29T12:42:30.985Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 8,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-008",
+    "student": 8,
+    "pickup_stop": 7,
+    "route": 4,
+    "fee_config": 7,
+    "academic_year": "2026-27",
+    "amount": "15000.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-25T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-27T12:42:22.162Z",
+    "notes": "Verified NEFT receipt",
+    "created_at": "2026-12-29T12:42:31.595Z",
+    "updated_at": "2026-12-29T12:42:31.595Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 9,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-009",
+    "student": 9,
+    "pickup_stop": 4,
+    "route": 4,
+    "fee_config": 4,
+    "academic_year": "2026-27",
+    "amount": "12500.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-26T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-28T12:42:22.162Z",
+    "notes": "Verified UPI receipt",
+    "created_at": "2026-12-29T12:42:32.211Z",
+    "updated_at": "2026-12-29T12:42:32.211Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 10,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-010",
+    "student": 10,
+    "pickup_stop": 2,
+    "route": 3,
+    "fee_config": 2,
+    "academic_year": "2026-27",
+    "amount": "8500.00",
+    "status": "PAID_VERIFIED",
+    "submitted_at": "2026-12-27T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-28T12:42:22.162Z",
+    "notes": "Verified counter receipt",
+    "created_at": "2026-12-29T12:42:32.769Z",
+    "updated_at": "2026-12-29T12:42:32.769Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 11,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-011",
+    "student": 11,
+    "pickup_stop": 10,
+    "route": 1,
+    "fee_config": 10,
+    "academic_year": "2026-27",
+    "amount": "18500.00",
+    "status": "PENDING",
+    "submitted_at": null,
+    "verified_by": null,
+    "verified_at": null,
+    "notes": "Fee invoice generated; unpaid",
+    "created_at": "2026-12-29T12:42:33.328Z",
+    "updated_at": "2026-12-29T12:42:33.328Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 12,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-012",
+    "student": 12,
+    "pickup_stop": 8,
+    "route": 2,
+    "fee_config": 8,
+    "academic_year": "2026-27",
+    "amount": "16500.00",
+    "status": "PENDING",
+    "submitted_at": null,
+    "verified_by": null,
+    "verified_at": null,
+    "notes": "Fee invoice generated; unpaid",
+    "created_at": "2026-12-29T12:42:34.002Z",
+    "updated_at": "2026-12-29T12:42:34.002Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 13,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-013",
+    "student": 13,
+    "pickup_stop": 5,
+    "route": 3,
+    "fee_config": 5,
+    "academic_year": "2026-27",
+    "amount": "12000.00",
+    "status": "PAYMENT_SUBMITTED",
+    "submitted_at": "2026-12-28T12:42:22.162Z",
+    "verified_by": null,
+    "verified_at": null,
+    "notes": "UPI reference submitted; awaiting desk check",
+    "created_at": "2026-12-29T12:42:34.585Z",
+    "updated_at": "2026-12-29T12:42:34.585Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 14,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-014",
+    "student": 14,
+    "pickup_stop": 7,
+    "route": 4,
+    "fee_config": 7,
+    "academic_year": "2026-27",
+    "amount": "15000.00",
+    "status": "VERIFICATION_PENDING",
+    "submitted_at": "2026-12-28T12:42:22.162Z",
+    "verified_by": null,
+    "verified_at": null,
+    "notes": "Bank challan queued for Head approval",
+    "created_at": "2026-12-29T12:42:35.198Z",
+    "updated_at": "2026-12-29T12:42:35.198Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 15,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-015",
+    "student": 15,
+    "pickup_stop": 6,
+    "route": 2,
+    "fee_config": 6,
+    "academic_year": "2026-27",
+    "amount": "13500.00",
+    "status": "REJECTED",
+    "submitted_at": "2026-12-28T12:42:22.162Z",
+    "verified_by": 1,
+    "verified_at": "2026-12-28T12:42:22.162Z",
+    "notes": "Receipt amount mismatch (shortfall INR 1,500)",
+    "created_at": "2026-12-29T12:42:35.800Z",
+    "updated_at": "2026-12-29T12:42:35.800Z"
+  }
+},
+{
+  "model": "accounts.transportpayment",
+  "pk": 16,
+  "fields": {
+    "payment_ref": "PAY-TEST-2026-016",
+    "student": 16,
+    "pickup_stop": 4,
+    "route": 4,
+    "fee_config": 4,
+    "academic_year": "2026-27",
+    "amount": "12500.00",
+    "status": "FAILED",
+    "submitted_at": "2026-12-28T12:42:22.162Z",
+    "verified_by": null,
+    "verified_at": null,
+    "notes": "Payment gateway timeout",
+    "created_at": "2026-12-29T12:42:36.342Z",
+    "updated_at": "2026-12-29T12:42:36.342Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 1,
+  "fields": {
+    "bus_number": 1,
+    "bus_code": "Bus 1",
+    "registration_number": "AP-37-T-1001",
+    "name": "Bus 1",
+    "assigned_area": "Pattempalem — Kommugudem",
+    "total_capacity": 40,
+    "assigned_driver": 1,
+    "assigned_route": 1,
+    "status": "ON_TIME",
+    "status_note": "Running (DEMO GPS)",
+    "delay_minutes": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:26.574Z",
+    "updated_at": "2026-12-29T12:42:26.574Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 2,
+  "fields": {
+    "bus_number": 2,
+    "bus_code": "Bus 2",
+    "registration_number": "AP-37-T-1002",
+    "name": "Bus 2",
+    "assigned_area": "Venkata Ramannagudem — Pedatadepalli",
+    "total_capacity": 35,
+    "assigned_driver": 2,
+    "assigned_route": 2,
+    "status": "FULL",
+    "status_note": "All seats reserved/occupied",
+    "delay_minutes": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:26.578Z",
+    "updated_at": "2026-12-29T12:42:26.578Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 3,
+  "fields": {
+    "bus_number": 3,
+    "bus_code": "Bus 3",
+    "registration_number": "AP-37-T-1003",
+    "name": "Bus 3",
+    "assigned_area": "Pentapadu — Canal Stop",
+    "total_capacity": 45,
+    "assigned_driver": 3,
+    "assigned_route": 3,
+    "status": "ARRIVING",
+    "status_note": "Boarding at stop",
+    "delay_minutes": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:26.580Z",
+    "updated_at": "2026-12-29T12:42:26.580Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 4,
+  "fields": {
+    "bus_number": 4,
+    "bus_code": "Bus 4",
+    "registration_number": "AP-37-T-1004",
+    "name": "Bus 4",
+    "assigned_area": "Badampudi — Padala",
+    "total_capacity": 50,
+    "assigned_driver": 4,
+    "assigned_route": 4,
+    "status": "ON_TIME",
+    "status_note": "Scheduled upcoming",
+    "delay_minutes": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:26.580Z",
+    "updated_at": "2026-12-29T12:42:26.580Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 5,
+  "fields": {
+    "bus_number": 5,
+    "bus_code": "Bus 5",
+    "registration_number": "AP-37-T-1005",
+    "name": "Bus 5",
+    "assigned_area": "Kommugudem — APSRTC",
+    "total_capacity": 30,
+    "assigned_driver": 5,
+    "assigned_route": 1,
+    "status": "DELAYED",
+    "status_note": "Partially booked (10m delay)",
+    "delay_minutes": 10,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:26.580Z",
+    "updated_at": "2026-12-29T12:42:26.580Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 6,
+  "fields": {
+    "bus_number": 6,
+    "bus_code": "Bus 6",
+    "registration_number": "AP-37-T-1006",
+    "name": "Bus 6",
+    "assigned_area": "Pentapadu — Railway Station",
+    "total_capacity": 40,
+    "assigned_driver": null,
+    "assigned_route": 3,
+    "status": "OFFLINE",
+    "status_note": "Temporarily unavailable / No driver",
+    "delay_minutes": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:26.580Z",
+    "updated_at": "2026-12-29T12:42:26.580Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 7,
+  "fields": {
+    "bus_number": 7,
+    "bus_code": "Bus 7",
+    "registration_number": "AP-37-T-1007",
+    "name": "Bus 7",
+    "assigned_area": "Pedatadepalli — APSRTC",
+    "total_capacity": 35,
+    "assigned_driver": null,
+    "assigned_route": 2,
+    "status": "MAINTENANCE",
+    "status_note": "Under maintenance",
+    "delay_minutes": 0,
+    "is_active": false,
+    "created_at": "2026-12-29T12:42:26.580Z",
+    "updated_at": "2026-12-29T12:42:26.580Z"
+  }
+},
+{
+  "model": "buses.bus",
+  "pk": 8,
+  "fields": {
+    "bus_number": 8,
+    "bus_code": "Bus 8",
+    "registration_number": "AP-37-T-1008",
+    "name": "Bus 8",
+    "assigned_area": "Padala — Railway Station",
+    "total_capacity": 45,
+    "assigned_driver": null,
+    "assigned_route": 4,
+    "status": "ON_TIME",
+    "status_note": "Fully available / standby",
+    "delay_minutes": 0,
+    "is_active": true,
+    "created_at": "2026-12-29T12:42:26.580Z",
+    "updated_at": "2026-12-29T12:42:26.580Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 1,
+  "fields": {
+    "bus": 1,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.357Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 2,
+  "fields": {
+    "bus": 1,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.357Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 3,
+  "fields": {
+    "bus": 1,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.357Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 4,
+  "fields": {
+    "bus": 1,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.357Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 5,
+  "fields": {
+    "bus": 1,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.358Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 6,
+  "fields": {
+    "bus": 1,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.358Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 7,
+  "fields": {
+    "bus": 1,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.358Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 8,
+  "fields": {
+    "bus": 1,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.358Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 9,
+  "fields": {
+    "bus": 1,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.358Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 10,
+  "fields": {
+    "bus": 1,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 11,
+  "fields": {
+    "bus": 1,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 12,
+  "fields": {
+    "bus": 1,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 13,
+  "fields": {
+    "bus": 1,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 14,
+  "fields": {
+    "bus": 1,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 15,
+  "fields": {
+    "bus": 1,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 16,
+  "fields": {
+    "bus": 1,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 17,
+  "fields": {
+    "bus": 1,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 18,
+  "fields": {
+    "bus": 1,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 19,
+  "fields": {
+    "bus": 1,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 20,
+  "fields": {
+    "bus": 1,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 21,
+  "fields": {
+    "bus": 1,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.359Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 22,
+  "fields": {
+    "bus": 1,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 23,
+  "fields": {
+    "bus": 1,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 24,
+  "fields": {
+    "bus": 1,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 25,
+  "fields": {
+    "bus": 1,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 26,
+  "fields": {
+    "bus": 1,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 27,
+  "fields": {
+    "bus": 1,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 28,
+  "fields": {
+    "bus": 1,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 29,
+  "fields": {
+    "bus": 1,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 30,
+  "fields": {
+    "bus": 1,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.360Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 31,
+  "fields": {
+    "bus": 1,
+    "seat_code": "8C",
+    "row_number": 8,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 32,
+  "fields": {
+    "bus": 1,
+    "seat_code": "8D",
+    "row_number": 8,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 33,
+  "fields": {
+    "bus": 1,
+    "seat_code": "9A",
+    "row_number": 9,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 34,
+  "fields": {
+    "bus": 1,
+    "seat_code": "9B",
+    "row_number": 9,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 35,
+  "fields": {
+    "bus": 1,
+    "seat_code": "9C",
+    "row_number": 9,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 36,
+  "fields": {
+    "bus": 1,
+    "seat_code": "9D",
+    "row_number": 9,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 37,
+  "fields": {
+    "bus": 1,
+    "seat_code": "10A",
+    "row_number": 10,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 38,
+  "fields": {
+    "bus": 1,
+    "seat_code": "10B",
+    "row_number": 10,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 39,
+  "fields": {
+    "bus": 1,
+    "seat_code": "10C",
+    "row_number": 10,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.361Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 40,
+  "fields": {
+    "bus": 1,
+    "seat_code": "10D",
+    "row_number": 10,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.362Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 41,
+  "fields": {
+    "bus": 2,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 42,
+  "fields": {
+    "bus": 2,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 43,
+  "fields": {
+    "bus": 2,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 44,
+  "fields": {
+    "bus": 2,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 45,
+  "fields": {
+    "bus": 2,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 46,
+  "fields": {
+    "bus": 2,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 47,
+  "fields": {
+    "bus": 2,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 48,
+  "fields": {
+    "bus": 2,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 49,
+  "fields": {
+    "bus": 2,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 50,
+  "fields": {
+    "bus": 2,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 51,
+  "fields": {
+    "bus": 2,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 52,
+  "fields": {
+    "bus": 2,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 53,
+  "fields": {
+    "bus": 2,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 54,
+  "fields": {
+    "bus": 2,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 55,
+  "fields": {
+    "bus": 2,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 56,
+  "fields": {
+    "bus": 2,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 57,
+  "fields": {
+    "bus": 2,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 58,
+  "fields": {
+    "bus": 2,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 59,
+  "fields": {
+    "bus": 2,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 60,
+  "fields": {
+    "bus": 2,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 61,
+  "fields": {
+    "bus": 2,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 62,
+  "fields": {
+    "bus": 2,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 63,
+  "fields": {
+    "bus": 2,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 64,
+  "fields": {
+    "bus": 2,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 65,
+  "fields": {
+    "bus": 2,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 66,
+  "fields": {
+    "bus": 2,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 67,
+  "fields": {
+    "bus": 2,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 68,
+  "fields": {
+    "bus": 2,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 69,
+  "fields": {
+    "bus": 2,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 70,
+  "fields": {
+    "bus": 2,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 71,
+  "fields": {
+    "bus": 2,
+    "seat_code": "8C",
+    "row_number": 8,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 72,
+  "fields": {
+    "bus": 2,
+    "seat_code": "8D",
+    "row_number": 8,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 73,
+  "fields": {
+    "bus": 2,
+    "seat_code": "9A",
+    "row_number": 9,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 74,
+  "fields": {
+    "bus": 2,
+    "seat_code": "9B",
+    "row_number": 9,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 75,
+  "fields": {
+    "bus": 2,
+    "seat_code": "9C",
+    "row_number": 9,
+    "col_label": "C",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 76,
+  "fields": {
+    "bus": 3,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 77,
+  "fields": {
+    "bus": 3,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 78,
+  "fields": {
+    "bus": 3,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 79,
+  "fields": {
+    "bus": 3,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 80,
+  "fields": {
+    "bus": 3,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 81,
+  "fields": {
+    "bus": 3,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 82,
+  "fields": {
+    "bus": 3,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 83,
+  "fields": {
+    "bus": 3,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 84,
+  "fields": {
+    "bus": 3,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 85,
+  "fields": {
+    "bus": 3,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 86,
+  "fields": {
+    "bus": 3,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 87,
+  "fields": {
+    "bus": 3,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 88,
+  "fields": {
+    "bus": 3,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 89,
+  "fields": {
+    "bus": 3,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 90,
+  "fields": {
+    "bus": 3,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 91,
+  "fields": {
+    "bus": 3,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 92,
+  "fields": {
+    "bus": 3,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 93,
+  "fields": {
+    "bus": 3,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 94,
+  "fields": {
+    "bus": 3,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 95,
+  "fields": {
+    "bus": 3,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 96,
+  "fields": {
+    "bus": 3,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 97,
+  "fields": {
+    "bus": 3,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 98,
+  "fields": {
+    "bus": 3,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 99,
+  "fields": {
+    "bus": 3,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 100,
+  "fields": {
+    "bus": 3,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 101,
+  "fields": {
+    "bus": 3,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 102,
+  "fields": {
+    "bus": 3,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 103,
+  "fields": {
+    "bus": 3,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 104,
+  "fields": {
+    "bus": 3,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 105,
+  "fields": {
+    "bus": 3,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 106,
+  "fields": {
+    "bus": 3,
+    "seat_code": "8C",
+    "row_number": 8,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 107,
+  "fields": {
+    "bus": 3,
+    "seat_code": "8D",
+    "row_number": 8,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 108,
+  "fields": {
+    "bus": 3,
+    "seat_code": "9A",
+    "row_number": 9,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 109,
+  "fields": {
+    "bus": 3,
+    "seat_code": "9B",
+    "row_number": 9,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 110,
+  "fields": {
+    "bus": 3,
+    "seat_code": "9C",
+    "row_number": 9,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 111,
+  "fields": {
+    "bus": 3,
+    "seat_code": "9D",
+    "row_number": 9,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 112,
+  "fields": {
+    "bus": 3,
+    "seat_code": "10A",
+    "row_number": 10,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 113,
+  "fields": {
+    "bus": 3,
+    "seat_code": "10B",
+    "row_number": 10,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 114,
+  "fields": {
+    "bus": 3,
+    "seat_code": "10C",
+    "row_number": 10,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 115,
+  "fields": {
+    "bus": 3,
+    "seat_code": "10D",
+    "row_number": 10,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 116,
+  "fields": {
+    "bus": 3,
+    "seat_code": "11A",
+    "row_number": 11,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 117,
+  "fields": {
+    "bus": 3,
+    "seat_code": "11B",
+    "row_number": 11,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 118,
+  "fields": {
+    "bus": 3,
+    "seat_code": "11C",
+    "row_number": 11,
+    "col_label": "C",
+    "seat_type": "MIDDLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 119,
+  "fields": {
+    "bus": 3,
+    "seat_code": "11D",
+    "row_number": 11,
+    "col_label": "D",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 120,
+  "fields": {
+    "bus": 3,
+    "seat_code": "11E",
+    "row_number": 11,
+    "col_label": "E",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 121,
+  "fields": {
+    "bus": 4,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 122,
+  "fields": {
+    "bus": 4,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 123,
+  "fields": {
+    "bus": 4,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 124,
+  "fields": {
+    "bus": 4,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 125,
+  "fields": {
+    "bus": 4,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 126,
+  "fields": {
+    "bus": 4,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 127,
+  "fields": {
+    "bus": 4,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 128,
+  "fields": {
+    "bus": 4,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 129,
+  "fields": {
+    "bus": 4,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 130,
+  "fields": {
+    "bus": 4,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 131,
+  "fields": {
+    "bus": 4,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 132,
+  "fields": {
+    "bus": 4,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 133,
+  "fields": {
+    "bus": 4,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 134,
+  "fields": {
+    "bus": 4,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 135,
+  "fields": {
+    "bus": 4,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 136,
+  "fields": {
+    "bus": 4,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 137,
+  "fields": {
+    "bus": 4,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 138,
+  "fields": {
+    "bus": 4,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 139,
+  "fields": {
+    "bus": 4,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 140,
+  "fields": {
+    "bus": 4,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 141,
+  "fields": {
+    "bus": 4,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 142,
+  "fields": {
+    "bus": 4,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 143,
+  "fields": {
+    "bus": 4,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 144,
+  "fields": {
+    "bus": 4,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 145,
+  "fields": {
+    "bus": 4,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 146,
+  "fields": {
+    "bus": 4,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 147,
+  "fields": {
+    "bus": 4,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 148,
+  "fields": {
+    "bus": 4,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 149,
+  "fields": {
+    "bus": 4,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 150,
+  "fields": {
+    "bus": 4,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 151,
+  "fields": {
+    "bus": 4,
+    "seat_code": "8C",
+    "row_number": 8,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 152,
+  "fields": {
+    "bus": 4,
+    "seat_code": "8D",
+    "row_number": 8,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 153,
+  "fields": {
+    "bus": 4,
+    "seat_code": "9A",
+    "row_number": 9,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 154,
+  "fields": {
+    "bus": 4,
+    "seat_code": "9B",
+    "row_number": 9,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 155,
+  "fields": {
+    "bus": 4,
+    "seat_code": "9C",
+    "row_number": 9,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 156,
+  "fields": {
+    "bus": 4,
+    "seat_code": "9D",
+    "row_number": 9,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 157,
+  "fields": {
+    "bus": 4,
+    "seat_code": "10A",
+    "row_number": 10,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 158,
+  "fields": {
+    "bus": 4,
+    "seat_code": "10B",
+    "row_number": 10,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 159,
+  "fields": {
+    "bus": 4,
+    "seat_code": "10C",
+    "row_number": 10,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 160,
+  "fields": {
+    "bus": 4,
+    "seat_code": "10D",
+    "row_number": 10,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 161,
+  "fields": {
+    "bus": 4,
+    "seat_code": "11A",
+    "row_number": 11,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 162,
+  "fields": {
+    "bus": 4,
+    "seat_code": "11B",
+    "row_number": 11,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 163,
+  "fields": {
+    "bus": 4,
+    "seat_code": "11C",
+    "row_number": 11,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 164,
+  "fields": {
+    "bus": 4,
+    "seat_code": "11D",
+    "row_number": 11,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 165,
+  "fields": {
+    "bus": 4,
+    "seat_code": "12A",
+    "row_number": 12,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 166,
+  "fields": {
+    "bus": 4,
+    "seat_code": "12B",
+    "row_number": 12,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 167,
+  "fields": {
+    "bus": 4,
+    "seat_code": "12C",
+    "row_number": 12,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.385Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 168,
+  "fields": {
+    "bus": 4,
+    "seat_code": "12D",
+    "row_number": 12,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.392Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 169,
+  "fields": {
+    "bus": 4,
+    "seat_code": "13A",
+    "row_number": 13,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.392Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 170,
+  "fields": {
+    "bus": 4,
+    "seat_code": "13B",
+    "row_number": 13,
+    "col_label": "B",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 171,
+  "fields": {
+    "bus": 5,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 172,
+  "fields": {
+    "bus": 5,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 173,
+  "fields": {
+    "bus": 5,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 174,
+  "fields": {
+    "bus": 5,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 175,
+  "fields": {
+    "bus": 5,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 176,
+  "fields": {
+    "bus": 5,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 177,
+  "fields": {
+    "bus": 5,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 178,
+  "fields": {
+    "bus": 5,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 179,
+  "fields": {
+    "bus": 5,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 180,
+  "fields": {
+    "bus": 5,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "OCCUPIED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 181,
+  "fields": {
+    "bus": 5,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 182,
+  "fields": {
+    "bus": 5,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 183,
+  "fields": {
+    "bus": 5,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 184,
+  "fields": {
+    "bus": 5,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 185,
+  "fields": {
+    "bus": 5,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 186,
+  "fields": {
+    "bus": 5,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 187,
+  "fields": {
+    "bus": 5,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 188,
+  "fields": {
+    "bus": 5,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 189,
+  "fields": {
+    "bus": 5,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 190,
+  "fields": {
+    "bus": 5,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 191,
+  "fields": {
+    "bus": 5,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 192,
+  "fields": {
+    "bus": 5,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "RESERVED",
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 193,
+  "fields": {
+    "bus": 5,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 194,
+  "fields": {
+    "bus": 5,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 195,
+  "fields": {
+    "bus": 5,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 196,
+  "fields": {
+    "bus": 5,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 197,
+  "fields": {
+    "bus": 5,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 198,
+  "fields": {
+    "bus": 5,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 199,
+  "fields": {
+    "bus": 5,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 200,
+  "fields": {
+    "bus": 5,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.400Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 201,
+  "fields": {
+    "bus": 6,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.405Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 202,
+  "fields": {
+    "bus": 6,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.405Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 203,
+  "fields": {
+    "bus": 6,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.405Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 204,
+  "fields": {
+    "bus": 6,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 205,
+  "fields": {
+    "bus": 6,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 206,
+  "fields": {
+    "bus": 6,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 207,
+  "fields": {
+    "bus": 6,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 208,
+  "fields": {
+    "bus": 6,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 209,
+  "fields": {
+    "bus": 6,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 210,
+  "fields": {
+    "bus": 6,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 211,
+  "fields": {
+    "bus": 6,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.406Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 212,
+  "fields": {
+    "bus": 6,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 213,
+  "fields": {
+    "bus": 6,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 214,
+  "fields": {
+    "bus": 6,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 215,
+  "fields": {
+    "bus": 6,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 216,
+  "fields": {
+    "bus": 6,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 217,
+  "fields": {
+    "bus": 6,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 218,
+  "fields": {
+    "bus": 6,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 219,
+  "fields": {
+    "bus": 6,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 220,
+  "fields": {
+    "bus": 6,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.407Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 221,
+  "fields": {
+    "bus": 6,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 222,
+  "fields": {
+    "bus": 6,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 223,
+  "fields": {
+    "bus": 6,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 224,
+  "fields": {
+    "bus": 6,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 225,
+  "fields": {
+    "bus": 6,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 226,
+  "fields": {
+    "bus": 6,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 227,
+  "fields": {
+    "bus": 6,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 228,
+  "fields": {
+    "bus": 6,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.408Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 229,
+  "fields": {
+    "bus": 6,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.409Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 230,
+  "fields": {
+    "bus": 6,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.409Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 231,
+  "fields": {
+    "bus": 6,
+    "seat_code": "8C",
+    "row_number": 8,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.409Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 232,
+  "fields": {
+    "bus": 6,
+    "seat_code": "8D",
+    "row_number": 8,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.409Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 233,
+  "fields": {
+    "bus": 6,
+    "seat_code": "9A",
+    "row_number": 9,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.409Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 234,
+  "fields": {
+    "bus": 6,
+    "seat_code": "9B",
+    "row_number": 9,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.410Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 235,
+  "fields": {
+    "bus": 6,
+    "seat_code": "9C",
+    "row_number": 9,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.410Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 236,
+  "fields": {
+    "bus": 6,
+    "seat_code": "9D",
+    "row_number": 9,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.410Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 237,
+  "fields": {
+    "bus": 6,
+    "seat_code": "10A",
+    "row_number": 10,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.410Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 238,
+  "fields": {
+    "bus": 6,
+    "seat_code": "10B",
+    "row_number": 10,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.410Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 239,
+  "fields": {
+    "bus": 6,
+    "seat_code": "10C",
+    "row_number": 10,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.411Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 240,
+  "fields": {
+    "bus": 6,
+    "seat_code": "10D",
+    "row_number": 10,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.411Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 241,
+  "fields": {
+    "bus": 7,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.415Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 242,
+  "fields": {
+    "bus": 7,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.415Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 243,
+  "fields": {
+    "bus": 7,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.415Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 244,
+  "fields": {
+    "bus": 7,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.415Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 245,
+  "fields": {
+    "bus": 7,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.415Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 246,
+  "fields": {
+    "bus": 7,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.415Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 247,
+  "fields": {
+    "bus": 7,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.416Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 248,
+  "fields": {
+    "bus": 7,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.416Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 249,
+  "fields": {
+    "bus": 7,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.416Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 250,
+  "fields": {
+    "bus": 7,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.416Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 251,
+  "fields": {
+    "bus": 7,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.416Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 252,
+  "fields": {
+    "bus": 7,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.416Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 253,
+  "fields": {
+    "bus": 7,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 254,
+  "fields": {
+    "bus": 7,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 255,
+  "fields": {
+    "bus": 7,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 256,
+  "fields": {
+    "bus": 7,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 257,
+  "fields": {
+    "bus": 7,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 258,
+  "fields": {
+    "bus": 7,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 259,
+  "fields": {
+    "bus": 7,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 260,
+  "fields": {
+    "bus": 7,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 261,
+  "fields": {
+    "bus": 7,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 262,
+  "fields": {
+    "bus": 7,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 263,
+  "fields": {
+    "bus": 7,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 264,
+  "fields": {
+    "bus": 7,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 265,
+  "fields": {
+    "bus": 7,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 266,
+  "fields": {
+    "bus": 7,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 267,
+  "fields": {
+    "bus": 7,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 268,
+  "fields": {
+    "bus": 7,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 269,
+  "fields": {
+    "bus": 7,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 270,
+  "fields": {
+    "bus": 7,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 271,
+  "fields": {
+    "bus": 7,
+    "seat_code": "8C",
+    "row_number": 8,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 272,
+  "fields": {
+    "bus": 7,
+    "seat_code": "8D",
+    "row_number": 8,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 273,
+  "fields": {
+    "bus": 7,
+    "seat_code": "9A",
+    "row_number": 9,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 274,
+  "fields": {
+    "bus": 7,
+    "seat_code": "9B",
+    "row_number": 9,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 275,
+  "fields": {
+    "bus": 7,
+    "seat_code": "9C",
+    "row_number": 9,
+    "col_label": "C",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 276,
+  "fields": {
+    "bus": 8,
+    "seat_code": "1A",
+    "row_number": 1,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 277,
+  "fields": {
+    "bus": 8,
+    "seat_code": "1B",
+    "row_number": 1,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 278,
+  "fields": {
+    "bus": 8,
+    "seat_code": "1C",
+    "row_number": 1,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 279,
+  "fields": {
+    "bus": 8,
+    "seat_code": "1D",
+    "row_number": 1,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 280,
+  "fields": {
+    "bus": 8,
+    "seat_code": "2A",
+    "row_number": 2,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 281,
+  "fields": {
+    "bus": 8,
+    "seat_code": "2B",
+    "row_number": 2,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 282,
+  "fields": {
+    "bus": 8,
+    "seat_code": "2C",
+    "row_number": 2,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 283,
+  "fields": {
+    "bus": 8,
+    "seat_code": "2D",
+    "row_number": 2,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 284,
+  "fields": {
+    "bus": 8,
+    "seat_code": "3A",
+    "row_number": 3,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 285,
+  "fields": {
+    "bus": 8,
+    "seat_code": "3B",
+    "row_number": 3,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 286,
+  "fields": {
+    "bus": 8,
+    "seat_code": "3C",
+    "row_number": 3,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 287,
+  "fields": {
+    "bus": 8,
+    "seat_code": "3D",
+    "row_number": 3,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 288,
+  "fields": {
+    "bus": 8,
+    "seat_code": "4A",
+    "row_number": 4,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 289,
+  "fields": {
+    "bus": 8,
+    "seat_code": "4B",
+    "row_number": 4,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 290,
+  "fields": {
+    "bus": 8,
+    "seat_code": "4C",
+    "row_number": 4,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 291,
+  "fields": {
+    "bus": 8,
+    "seat_code": "4D",
+    "row_number": 4,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 292,
+  "fields": {
+    "bus": 8,
+    "seat_code": "5A",
+    "row_number": 5,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 293,
+  "fields": {
+    "bus": 8,
+    "seat_code": "5B",
+    "row_number": 5,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 294,
+  "fields": {
+    "bus": 8,
+    "seat_code": "5C",
+    "row_number": 5,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 295,
+  "fields": {
+    "bus": 8,
+    "seat_code": "5D",
+    "row_number": 5,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 296,
+  "fields": {
+    "bus": 8,
+    "seat_code": "6A",
+    "row_number": 6,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 297,
+  "fields": {
+    "bus": 8,
+    "seat_code": "6B",
+    "row_number": 6,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 298,
+  "fields": {
+    "bus": 8,
+    "seat_code": "6C",
+    "row_number": 6,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 299,
+  "fields": {
+    "bus": 8,
+    "seat_code": "6D",
+    "row_number": 6,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 300,
+  "fields": {
+    "bus": 8,
+    "seat_code": "7A",
+    "row_number": 7,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 301,
+  "fields": {
+    "bus": 8,
+    "seat_code": "7B",
+    "row_number": 7,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 302,
+  "fields": {
+    "bus": 8,
+    "seat_code": "7C",
+    "row_number": 7,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 303,
+  "fields": {
+    "bus": 8,
+    "seat_code": "7D",
+    "row_number": 7,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 304,
+  "fields": {
+    "bus": 8,
+    "seat_code": "8A",
+    "row_number": 8,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 305,
+  "fields": {
+    "bus": 8,
+    "seat_code": "8B",
+    "row_number": 8,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 306,
+  "fields": {
+    "bus": 8,
+    "seat_code": "8C",
+    "row_number": 8,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 307,
+  "fields": {
+    "bus": 8,
+    "seat_code": "8D",
+    "row_number": 8,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 308,
+  "fields": {
+    "bus": 8,
+    "seat_code": "9A",
+    "row_number": 9,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 309,
+  "fields": {
+    "bus": 8,
+    "seat_code": "9B",
+    "row_number": 9,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 310,
+  "fields": {
+    "bus": 8,
+    "seat_code": "9C",
+    "row_number": 9,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 311,
+  "fields": {
+    "bus": 8,
+    "seat_code": "9D",
+    "row_number": 9,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 312,
+  "fields": {
+    "bus": 8,
+    "seat_code": "10A",
+    "row_number": 10,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 313,
+  "fields": {
+    "bus": 8,
+    "seat_code": "10B",
+    "row_number": 10,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 314,
+  "fields": {
+    "bus": 8,
+    "seat_code": "10C",
+    "row_number": 10,
+    "col_label": "C",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 315,
+  "fields": {
+    "bus": 8,
+    "seat_code": "10D",
+    "row_number": 10,
+    "col_label": "D",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 316,
+  "fields": {
+    "bus": 8,
+    "seat_code": "11A",
+    "row_number": 11,
+    "col_label": "A",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 317,
+  "fields": {
+    "bus": 8,
+    "seat_code": "11B",
+    "row_number": 11,
+    "col_label": "B",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 318,
+  "fields": {
+    "bus": 8,
+    "seat_code": "11C",
+    "row_number": 11,
+    "col_label": "C",
+    "seat_type": "MIDDLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 319,
+  "fields": {
+    "bus": 8,
+    "seat_code": "11D",
+    "row_number": 11,
+    "col_label": "D",
+    "seat_type": "AISLE",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "buses.seat",
+  "pk": 320,
+  "fields": {
+    "bus": 8,
+    "seat_code": "11E",
+    "row_number": 11,
+    "col_label": "E",
+    "seat_type": "WINDOW",
+    "status": "AVAILABLE",
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 1,
+  "fields": {
+    "bus": 1,
+    "route": 1,
+    "driver": 1,
+    "shift": "MORNING",
+    "journey_date": "2026-12-29",
+    "scheduled_start": "07:30:00",
+    "scheduled_end": "08:15:00",
+    "actual_start": "2026-12-29T12:17:22.162Z",
+    "actual_end": null,
+    "status": "ACTIVE",
+    "delay_minutes": 0,
+    "is_simulation": true,
+    "notes": "Running (DEMO GPS)",
+    "created_at": "2026-12-29T12:42:36.342Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 2,
+  "fields": {
+    "bus": 2,
+    "route": 2,
+    "driver": 2,
+    "shift": "MORNING",
+    "journey_date": "2026-12-29",
+    "scheduled_start": "07:35:00",
+    "scheduled_end": "08:20:00",
+    "actual_start": "2026-12-29T12:17:22.162Z",
+    "actual_end": null,
+    "status": "ACTIVE",
+    "delay_minutes": 0,
+    "is_simulation": true,
+    "notes": "Stopped at Pedatadepalli (DEMO)",
+    "created_at": "2026-12-29T12:42:36.342Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 3,
+  "fields": {
+    "bus": 3,
+    "route": 3,
+    "driver": 3,
+    "shift": "MORNING",
+    "journey_date": "2026-12-29",
+    "scheduled_start": "07:50:00",
+    "scheduled_end": "08:25:00",
+    "actual_start": "2026-12-29T12:17:22.162Z",
+    "actual_end": null,
+    "status": "BOARDING",
+    "delay_minutes": 0,
+    "is_simulation": true,
+    "notes": "Boarding near Canal Stop (DEMO)",
+    "created_at": "2026-12-29T12:42:36.342Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 4,
+  "fields": {
+    "bus": 4,
+    "route": 4,
+    "driver": 4,
+    "shift": "MORNING",
+    "journey_date": "2026-12-29",
+    "scheduled_start": "08:15:00",
+    "scheduled_end": "08:50:00",
+    "actual_start": null,
+    "actual_end": null,
+    "status": "SCHEDULED",
+    "delay_minutes": 0,
+    "is_simulation": true,
+    "notes": "Stale GPS demo",
+    "created_at": "2026-12-29T12:42:36.342Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 5,
+  "fields": {
+    "bus": 5,
+    "route": 1,
+    "driver": 5,
+    "shift": "AFTERNOON",
+    "journey_date": "2026-12-29",
+    "scheduled_start": "13:30:00",
+    "scheduled_end": "14:15:00",
+    "actual_start": "2026-12-29T12:17:22.162Z",
+    "actual_end": null,
+    "status": "DELAYED",
+    "delay_minutes": 10,
+    "is_simulation": true,
+    "notes": "Disconnected GPS demo (10m delay)",
+    "created_at": "2026-12-29T12:42:36.350Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 6,
+  "fields": {
+    "bus": 8,
+    "route": 4,
+    "driver": null,
+    "shift": "EVENING",
+    "journey_date": "2026-12-29",
+    "scheduled_start": "17:15:00",
+    "scheduled_end": "17:55:00",
+    "actual_start": null,
+    "actual_end": null,
+    "status": "SCHEDULED",
+    "delay_minutes": 0,
+    "is_simulation": false,
+    "notes": "Fully available evening standby",
+    "created_at": "2026-12-29T12:42:36.352Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 7,
+  "fields": {
+    "bus": 7,
+    "route": 2,
+    "driver": null,
+    "shift": "MORNING",
+    "journey_date": "2026-12-29",
+    "scheduled_start": "07:45:00",
+    "scheduled_end": "08:30:00",
+    "actual_start": null,
+    "actual_end": null,
+    "status": "CANCELLED",
+    "delay_minutes": 0,
+    "is_simulation": false,
+    "notes": "Cancelled — bus under maintenance",
+    "created_at": "2026-12-29T12:42:36.352Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 8,
+  "fields": {
+    "bus": 1,
+    "route": 1,
+    "driver": 1,
+    "shift": "MORNING",
+    "journey_date": "2026-12-28",
+    "scheduled_start": "07:30:00",
+    "scheduled_end": "08:15:00",
+    "actual_start": "2026-12-28T12:42:22.162Z",
+    "actual_end": "2026-12-28T13:22:22.162Z",
+    "status": "COMPLETED",
+    "delay_minutes": 0,
+    "is_simulation": true,
+    "notes": "Completed yesterday",
+    "created_at": "2026-12-29T12:42:36.353Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 9,
+  "fields": {
+    "bus": 3,
+    "route": 3,
+    "driver": 3,
+    "shift": "MORNING",
+    "journey_date": "2026-12-28",
+    "scheduled_start": "07:50:00",
+    "scheduled_end": "08:25:00",
+    "actual_start": "2026-12-28T12:42:22.162Z",
+    "actual_end": "2026-12-28T13:22:22.162Z",
+    "status": "COMPLETED",
+    "delay_minutes": 0,
+    "is_simulation": true,
+    "notes": "Completed yesterday",
+    "created_at": "2026-12-29T12:42:36.354Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 10,
+  "fields": {
+    "bus": 1,
+    "route": 1,
+    "driver": 1,
+    "shift": "MORNING",
+    "journey_date": "2026-12-30",
+    "scheduled_start": "07:30:00",
+    "scheduled_end": "08:15:00",
+    "actual_start": null,
+    "actual_end": null,
+    "status": "SCHEDULED",
+    "delay_minutes": 0,
+    "is_simulation": false,
+    "notes": "Upcoming tomorrow",
+    "created_at": "2026-12-29T12:42:36.354Z"
+  }
+},
+{
+  "model": "trips.trip",
+  "pk": 11,
+  "fields": {
+    "bus": 2,
+    "route": 2,
+    "driver": 2,
+    "shift": "MORNING",
+    "journey_date": "2026-12-30",
+    "scheduled_start": "07:35:00",
+    "scheduled_end": "08:20:00",
+    "actual_start": null,
+    "actual_end": null,
+    "status": "SCHEDULED",
+    "delay_minutes": 0,
+    "is_simulation": false,
+    "notes": "Upcoming tomorrow",
+    "created_at": "2026-12-29T12:42:36.355Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 1,
+  "fields": {
+    "bus": 1,
+    "total_seats": 40,
+    "occupied_seats": 8,
+    "reserved_seats": 12,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.365Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 2,
+  "fields": {
+    "bus": 2,
+    "total_seats": 35,
+    "occupied_seats": 5,
+    "reserved_seats": 30,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.367Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 3,
+  "fields": {
+    "bus": 3,
+    "total_seats": 45,
+    "occupied_seats": 15,
+    "reserved_seats": 10,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.382Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 4,
+  "fields": {
+    "bus": 4,
+    "total_seats": 50,
+    "occupied_seats": 0,
+    "reserved_seats": 8,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.393Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 5,
+  "fields": {
+    "bus": 5,
+    "total_seats": 30,
+    "occupied_seats": 10,
+    "reserved_seats": 12,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.404Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 6,
+  "fields": {
+    "bus": 6,
+    "total_seats": 40,
+    "occupied_seats": 0,
+    "reserved_seats": 0,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.413Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 7,
+  "fields": {
+    "bus": 7,
+    "total_seats": 35,
+    "occupied_seats": 0,
+    "reserved_seats": 0,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.417Z"
+  }
+},
+{
+  "model": "seats.seatoccupancy",
+  "pk": 8,
+  "fields": {
+    "bus": 8,
+    "total_seats": 45,
+    "occupied_seats": 0,
+    "reserved_seats": 0,
+    "source": "ADMIN",
+    "updated_by": 1,
+    "updated_at": "2026-12-29T12:42:36.432Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 1,
+  "fields": {
+    "booking_code": "BK-20261229-0ACB33",
+    "student": 1,
+    "bus": 1,
+    "route": 1,
+    "trip": 1,
+    "seat": 9,
+    "pickup_stop": 10,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.435Z",
+    "updated_at": "2026-12-29T12:42:36.435Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 2,
+  "fields": {
+    "booking_code": "BK-20261229-907BC5",
+    "student": 2,
+    "bus": 1,
+    "route": 1,
+    "trip": 1,
+    "seat": 10,
+    "pickup_stop": 9,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.437Z",
+    "updated_at": "2026-12-29T12:42:36.437Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 3,
+  "fields": {
+    "booking_code": "BK-20261229-F3A97F",
+    "student": 3,
+    "bus": 1,
+    "route": 1,
+    "trip": 1,
+    "seat": 11,
+    "pickup_stop": 1,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.439Z",
+    "updated_at": "2026-12-29T12:42:36.439Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 4,
+  "fields": {
+    "booking_code": "BK-20261229-2D9877",
+    "student": 1,
+    "bus": 1,
+    "route": 1,
+    "trip": 1,
+    "seat": 12,
+    "pickup_stop": 10,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.441Z",
+    "updated_at": "2026-12-29T12:42:36.441Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 5,
+  "fields": {
+    "booking_code": "BK-20261229-B1C4DD",
+    "student": 2,
+    "bus": 1,
+    "route": 1,
+    "trip": 1,
+    "seat": 13,
+    "pickup_stop": 9,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.444Z",
+    "updated_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 6,
+  "fields": {
+    "booking_code": "BK-20261229-CDF6B4",
+    "student": 3,
+    "bus": 1,
+    "route": 1,
+    "trip": 1,
+    "seat": 14,
+    "pickup_stop": 1,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.444Z",
+    "updated_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 7,
+  "fields": {
+    "booking_code": "BK-20261229-5EA52B",
+    "student": 4,
+    "bus": 2,
+    "route": 2,
+    "trip": 2,
+    "seat": 46,
+    "pickup_stop": 8,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.444Z",
+    "updated_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 8,
+  "fields": {
+    "booking_code": "BK-20261229-F133F7",
+    "student": 5,
+    "bus": 2,
+    "route": 2,
+    "trip": 2,
+    "seat": 47,
+    "pickup_stop": 6,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.451Z",
+    "updated_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 9,
+  "fields": {
+    "booking_code": "BK-20261229-B7E870",
+    "student": 4,
+    "bus": 2,
+    "route": 2,
+    "trip": 2,
+    "seat": 48,
+    "pickup_stop": 8,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.451Z",
+    "updated_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 10,
+  "fields": {
+    "booking_code": "BK-20261229-6181E0",
+    "student": 5,
+    "bus": 2,
+    "route": 2,
+    "trip": 2,
+    "seat": 49,
+    "pickup_stop": 6,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.451Z",
+    "updated_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 11,
+  "fields": {
+    "booking_code": "BK-20261229-AF43B8",
+    "student": 6,
+    "bus": 3,
+    "route": 3,
+    "trip": 3,
+    "seat": 91,
+    "pickup_stop": 5,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.451Z",
+    "updated_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 12,
+  "fields": {
+    "booking_code": "BK-20261229-AA2D84",
+    "student": 7,
+    "bus": 3,
+    "route": 3,
+    "trip": 3,
+    "seat": 92,
+    "pickup_stop": 3,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.451Z",
+    "updated_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 13,
+  "fields": {
+    "booking_code": "BK-20261229-8E23FE",
+    "student": 6,
+    "bus": 3,
+    "route": 3,
+    "trip": 3,
+    "seat": 93,
+    "pickup_stop": 5,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.451Z",
+    "updated_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 14,
+  "fields": {
+    "booking_code": "BK-20261229-E3ED2E",
+    "student": 7,
+    "bus": 3,
+    "route": 3,
+    "trip": 3,
+    "seat": 94,
+    "pickup_stop": 3,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.461Z",
+    "updated_at": "2026-12-29T12:42:36.461Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 15,
+  "fields": {
+    "booking_code": "BK-20261229-62CED1",
+    "student": 8,
+    "bus": 4,
+    "route": 4,
+    "trip": 4,
+    "seat": 121,
+    "pickup_stop": 7,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.464Z",
+    "updated_at": "2026-12-29T12:42:36.464Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 16,
+  "fields": {
+    "booking_code": "BK-20261229-00390E",
+    "student": 9,
+    "bus": 4,
+    "route": 4,
+    "trip": 4,
+    "seat": 122,
+    "pickup_stop": 4,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.466Z",
+    "updated_at": "2026-12-29T12:42:36.466Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 17,
+  "fields": {
+    "booking_code": "BK-20261229-BE878C",
+    "student": 8,
+    "bus": 4,
+    "route": 4,
+    "trip": 4,
+    "seat": 123,
+    "pickup_stop": 7,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.468Z",
+    "updated_at": "2026-12-29T12:42:36.468Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 18,
+  "fields": {
+    "booking_code": "BK-20261229-402508",
+    "student": 1,
+    "bus": 5,
+    "route": 1,
+    "trip": 5,
+    "seat": 181,
+    "pickup_stop": 10,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "PENDING",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.469Z",
+    "updated_at": "2026-12-29T12:42:36.469Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 19,
+  "fields": {
+    "booking_code": "BK-20261229-E3F61D",
+    "student": 2,
+    "bus": 5,
+    "route": 1,
+    "trip": 5,
+    "seat": 182,
+    "pickup_stop": 9,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "PENDING",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.469Z",
+    "updated_at": "2026-12-29T12:42:36.469Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 20,
+  "fields": {
+    "booking_code": "BK-20261229-D817E4",
+    "student": 1,
+    "bus": 1,
+    "route": 1,
+    "trip": 10,
+    "seat": 21,
+    "pickup_stop": 10,
+    "destination_stop": 11,
+    "journey_date": "2026-12-30",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.476Z",
+    "updated_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 21,
+  "fields": {
+    "booking_code": "BK-20261229-2C49EA",
+    "student": 2,
+    "bus": 1,
+    "route": 1,
+    "trip": 10,
+    "seat": 22,
+    "pickup_stop": 9,
+    "destination_stop": 11,
+    "journey_date": "2026-12-30",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.476Z",
+    "updated_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 22,
+  "fields": {
+    "booking_code": "BK-20261229-1029F9",
+    "student": 4,
+    "bus": 2,
+    "route": 2,
+    "trip": 11,
+    "seat": 51,
+    "pickup_stop": 8,
+    "destination_stop": 11,
+    "journey_date": "2026-12-30",
+    "status": "CONFIRMED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.476Z",
+    "updated_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 23,
+  "fields": {
+    "booking_code": "BK-20261229-9F438A",
+    "student": 3,
+    "bus": 1,
+    "route": 1,
+    "trip": 1,
+    "seat": 36,
+    "pickup_stop": 1,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CANCELLED",
+    "cancelled_at": "2026-12-29T12:42:22.162Z",
+    "created_at": "2026-12-29T12:42:36.476Z",
+    "updated_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 24,
+  "fields": {
+    "booking_code": "BK-20261229-96FE58",
+    "student": 7,
+    "bus": 3,
+    "route": 3,
+    "trip": 3,
+    "seat": 116,
+    "pickup_stop": 3,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CANCELLED",
+    "cancelled_at": "2026-12-29T12:42:22.162Z",
+    "created_at": "2026-12-29T12:42:36.484Z",
+    "updated_at": "2026-12-29T12:42:36.484Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 25,
+  "fields": {
+    "booking_code": "BK-20261229-4A2EF6",
+    "student": 9,
+    "bus": 4,
+    "route": 4,
+    "trip": 4,
+    "seat": 166,
+    "pickup_stop": 4,
+    "destination_stop": 11,
+    "journey_date": "2026-12-29",
+    "status": "CANCELLED",
+    "cancelled_at": "2026-12-29T12:42:22.162Z",
+    "created_at": "2026-12-29T12:42:36.485Z",
+    "updated_at": "2026-12-29T12:42:36.485Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 26,
+  "fields": {
+    "booking_code": "BK-20261229-AA91F6",
+    "student": 1,
+    "bus": 1,
+    "route": 1,
+    "trip": 8,
+    "seat": 31,
+    "pickup_stop": 10,
+    "destination_stop": 11,
+    "journey_date": "2026-12-28",
+    "status": "COMPLETED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.486Z",
+    "updated_at": "2026-12-29T12:42:36.486Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 27,
+  "fields": {
+    "booking_code": "BK-20261229-7CA3EE",
+    "student": 2,
+    "bus": 1,
+    "route": 1,
+    "trip": 8,
+    "seat": 32,
+    "pickup_stop": 9,
+    "destination_stop": 11,
+    "journey_date": "2026-12-28",
+    "status": "COMPLETED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.488Z",
+    "updated_at": "2026-12-29T12:42:36.488Z"
+  }
+},
+{
+  "model": "seats.seatreservation",
+  "pk": 28,
+  "fields": {
+    "booking_code": "BK-20261229-EF8F2C",
+    "student": 6,
+    "bus": 3,
+    "route": 3,
+    "trip": 9,
+    "seat": 111,
+    "pickup_stop": 5,
+    "destination_stop": 11,
+    "journey_date": "2026-12-28",
+    "status": "COMPLETED",
+    "cancelled_at": null,
+    "created_at": "2026-12-29T12:42:36.489Z",
+    "updated_at": "2026-12-29T12:42:36.489Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 1,
+  "fields": {
+    "reservation": 1,
+    "action": "CREATED",
+    "actor": 8,
+    "note": "Bus 1 live morning trip",
+    "created_at": "2026-12-29T12:42:36.435Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 2,
+  "fields": {
+    "reservation": 1,
+    "action": "CONFIRMED",
+    "actor": 8,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.436Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 3,
+  "fields": {
+    "reservation": 2,
+    "action": "CREATED",
+    "actor": 9,
+    "note": "Bus 1 live morning trip",
+    "created_at": "2026-12-29T12:42:36.437Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 4,
+  "fields": {
+    "reservation": 2,
+    "action": "CONFIRMED",
+    "actor": 9,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.438Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 5,
+  "fields": {
+    "reservation": 3,
+    "action": "CREATED",
+    "actor": 10,
+    "note": "Bus 1 live morning trip",
+    "created_at": "2026-12-29T12:42:36.439Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 6,
+  "fields": {
+    "reservation": 3,
+    "action": "CONFIRMED",
+    "actor": 10,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.439Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 7,
+  "fields": {
+    "reservation": 4,
+    "action": "CREATED",
+    "actor": 8,
+    "note": "Bus 1 live morning trip",
+    "created_at": "2026-12-29T12:42:36.441Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 8,
+  "fields": {
+    "reservation": 4,
+    "action": "CONFIRMED",
+    "actor": 8,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.441Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 9,
+  "fields": {
+    "reservation": 5,
+    "action": "CREATED",
+    "actor": 9,
+    "note": "Bus 1 live morning trip",
+    "created_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 10,
+  "fields": {
+    "reservation": 5,
+    "action": "CONFIRMED",
+    "actor": 9,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 11,
+  "fields": {
+    "reservation": 6,
+    "action": "CREATED",
+    "actor": 10,
+    "note": "Bus 1 live morning trip",
+    "created_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 12,
+  "fields": {
+    "reservation": 6,
+    "action": "CONFIRMED",
+    "actor": 10,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 13,
+  "fields": {
+    "reservation": 7,
+    "action": "CREATED",
+    "actor": 11,
+    "note": "Bus 2 full morning trip",
+    "created_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 14,
+  "fields": {
+    "reservation": 7,
+    "action": "CONFIRMED",
+    "actor": 11,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.444Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 15,
+  "fields": {
+    "reservation": 8,
+    "action": "CREATED",
+    "actor": 12,
+    "note": "Bus 2 full morning trip",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 16,
+  "fields": {
+    "reservation": 8,
+    "action": "CONFIRMED",
+    "actor": 12,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 17,
+  "fields": {
+    "reservation": 9,
+    "action": "CREATED",
+    "actor": 11,
+    "note": "Bus 2 full morning trip",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 18,
+  "fields": {
+    "reservation": 9,
+    "action": "CONFIRMED",
+    "actor": 11,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 19,
+  "fields": {
+    "reservation": 10,
+    "action": "CREATED",
+    "actor": 12,
+    "note": "Bus 2 full morning trip",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 20,
+  "fields": {
+    "reservation": 10,
+    "action": "CONFIRMED",
+    "actor": 12,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 21,
+  "fields": {
+    "reservation": 11,
+    "action": "CREATED",
+    "actor": 13,
+    "note": "Bus 3 boarding trip",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 22,
+  "fields": {
+    "reservation": 11,
+    "action": "CONFIRMED",
+    "actor": 13,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 23,
+  "fields": {
+    "reservation": 12,
+    "action": "CREATED",
+    "actor": 14,
+    "note": "Bus 3 boarding trip",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 24,
+  "fields": {
+    "reservation": 12,
+    "action": "CONFIRMED",
+    "actor": 14,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 25,
+  "fields": {
+    "reservation": 13,
+    "action": "CREATED",
+    "actor": 13,
+    "note": "Bus 3 boarding trip",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 26,
+  "fields": {
+    "reservation": 13,
+    "action": "CONFIRMED",
+    "actor": 13,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.451Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 27,
+  "fields": {
+    "reservation": 14,
+    "action": "CREATED",
+    "actor": 14,
+    "note": "Bus 3 boarding trip",
+    "created_at": "2026-12-29T12:42:36.463Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 28,
+  "fields": {
+    "reservation": 14,
+    "action": "CONFIRMED",
+    "actor": 14,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.463Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 29,
+  "fields": {
+    "reservation": 15,
+    "action": "CREATED",
+    "actor": 15,
+    "note": "Bus 4 upcoming morning trip",
+    "created_at": "2026-12-29T12:42:36.465Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 30,
+  "fields": {
+    "reservation": 15,
+    "action": "CONFIRMED",
+    "actor": 15,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.465Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 31,
+  "fields": {
+    "reservation": 16,
+    "action": "CREATED",
+    "actor": 16,
+    "note": "Bus 4 upcoming morning trip",
+    "created_at": "2026-12-29T12:42:36.466Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 32,
+  "fields": {
+    "reservation": 16,
+    "action": "CONFIRMED",
+    "actor": 16,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.467Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 33,
+  "fields": {
+    "reservation": 17,
+    "action": "CREATED",
+    "actor": 15,
+    "note": "Bus 4 upcoming morning trip",
+    "created_at": "2026-12-29T12:42:36.469Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 34,
+  "fields": {
+    "reservation": 17,
+    "action": "CONFIRMED",
+    "actor": 15,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.469Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 35,
+  "fields": {
+    "reservation": 18,
+    "action": "CREATED",
+    "actor": 8,
+    "note": "Pending seat lock on Bus 5",
+    "created_at": "2026-12-29T12:42:36.469Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 36,
+  "fields": {
+    "reservation": 19,
+    "action": "CREATED",
+    "actor": 9,
+    "note": "Pending seat lock on Bus 5",
+    "created_at": "2026-12-29T12:42:36.469Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 37,
+  "fields": {
+    "reservation": 20,
+    "action": "CREATED",
+    "actor": 8,
+    "note": "Tomorrow Bus 1 booking",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 38,
+  "fields": {
+    "reservation": 20,
+    "action": "CONFIRMED",
+    "actor": 8,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 39,
+  "fields": {
+    "reservation": 21,
+    "action": "CREATED",
+    "actor": 9,
+    "note": "Tomorrow Bus 1 booking",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 40,
+  "fields": {
+    "reservation": 21,
+    "action": "CONFIRMED",
+    "actor": 9,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 41,
+  "fields": {
+    "reservation": 22,
+    "action": "CREATED",
+    "actor": 11,
+    "note": "Tomorrow Bus 2 booking",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 42,
+  "fields": {
+    "reservation": 22,
+    "action": "CONFIRMED",
+    "actor": 11,
+    "note": "Confirmed booking.",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 43,
+  "fields": {
+    "reservation": 23,
+    "action": "CREATED",
+    "actor": 10,
+    "note": "Cancelled by student",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 44,
+  "fields": {
+    "reservation": 23,
+    "action": "CANCELLED",
+    "actor": 10,
+    "note": "Cancelled — seat released.",
+    "created_at": "2026-12-29T12:42:36.476Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 45,
+  "fields": {
+    "reservation": 24,
+    "action": "CREATED",
+    "actor": 14,
+    "note": "Cancelled by student",
+    "created_at": "2026-12-29T12:42:36.484Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 46,
+  "fields": {
+    "reservation": 24,
+    "action": "CANCELLED",
+    "actor": 14,
+    "note": "Cancelled — seat released.",
+    "created_at": "2026-12-29T12:42:36.484Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 47,
+  "fields": {
+    "reservation": 25,
+    "action": "CREATED",
+    "actor": 16,
+    "note": "Cancelled by student",
+    "created_at": "2026-12-29T12:42:36.485Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 48,
+  "fields": {
+    "reservation": 25,
+    "action": "CANCELLED",
+    "actor": 16,
+    "note": "Cancelled — seat released.",
+    "created_at": "2026-12-29T12:42:36.485Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 49,
+  "fields": {
+    "reservation": 26,
+    "action": "CREATED",
+    "actor": 8,
+    "note": "Completed yesterday",
+    "created_at": "2026-12-29T12:42:36.487Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 50,
+  "fields": {
+    "reservation": 26,
+    "action": "COMPLETED",
+    "actor": 1,
+    "note": "Trip completed.",
+    "created_at": "2026-12-29T12:42:36.487Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 51,
+  "fields": {
+    "reservation": 27,
+    "action": "CREATED",
+    "actor": 9,
+    "note": "Completed yesterday",
+    "created_at": "2026-12-29T12:42:36.488Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 52,
+  "fields": {
+    "reservation": 27,
+    "action": "COMPLETED",
+    "actor": 1,
+    "note": "Trip completed.",
+    "created_at": "2026-12-29T12:42:36.488Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 53,
+  "fields": {
+    "reservation": 28,
+    "action": "CREATED",
+    "actor": 13,
+    "note": "Completed yesterday",
+    "created_at": "2026-12-29T12:42:36.490Z"
+  }
+},
+{
+  "model": "seats.bookinghistory",
+  "pk": 54,
+  "fields": {
+    "reservation": 28,
+    "action": "COMPLETED",
+    "actor": 1,
+    "note": "Trip completed.",
+    "created_at": "2026-12-29T12:42:36.490Z"
+  }
+},
+{
+  "model": "tracking.buslocation",
+  "pk": 1,
+  "fields": {
+    "bus": 1,
+    "trip": 1,
+    "latitude": "16.866000",
+    "longitude": "81.526000",
+    "speed_kmh": "28.0",
+    "heading": null,
+    "accuracy_m": "8.5",
+    "source": "SIMULATION",
+    "is_simulated": true,
+    "recorded_at": "2026-12-29T12:42:17.162Z"
+  }
+},
+{
+  "model": "tracking.buslocation",
+  "pk": 2,
+  "fields": {
+    "bus": 2,
+    "trip": 2,
+    "latitude": "16.844188",
+    "longitude": "81.495394",
+    "speed_kmh": "0.0",
+    "heading": null,
+    "accuracy_m": "6.0",
+    "source": "SIMULATION",
+    "is_simulated": true,
+    "recorded_at": "2026-12-29T12:42:12.162Z"
+  }
+},
+{
+  "model": "tracking.buslocation",
+  "pk": 3,
+  "fields": {
+    "bus": 3,
+    "trip": 3,
+    "latitude": "16.807281",
+    "longitude": "81.532108",
+    "speed_kmh": "18.5",
+    "heading": null,
+    "accuracy_m": "10.0",
+    "source": "SIMULATION",
+    "is_simulated": true,
+    "recorded_at": "2026-12-29T12:42:14.162Z"
+  }
+},
+{
+  "model": "tracking.buslocation",
+  "pk": 4,
+  "fields": {
+    "bus": 4,
+    "trip": 4,
+    "latitude": "16.816000",
+    "longitude": "81.488000",
+    "speed_kmh": "12.0",
+    "heading": null,
+    "accuracy_m": "20.0",
+    "source": "SIMULATION",
+    "is_simulated": true,
+    "recorded_at": "2026-12-29T12:41:07.162Z"
+  }
+},
+{
+  "model": "tracking.buslocation",
+  "pk": 5,
+  "fields": {
+    "bus": 5,
+    "trip": 5,
+    "latitude": "16.905000",
+    "longitude": "81.529000",
+    "speed_kmh": "0.0",
+    "heading": null,
+    "accuracy_m": "35.0",
+    "source": "SIMULATION",
+    "is_simulated": true,
+    "recorded_at": "2026-12-29T12:32:22.162Z"
+  }
+}
+]

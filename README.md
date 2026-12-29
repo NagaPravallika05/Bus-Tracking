@@ -46,8 +46,10 @@ A full-stack **Django + DRF + Channels + Leaflet.js** college bus management web
 # 3. Apply database migrations
 python manage.py migrate
 
-# 4. Load Tadepalligudem synthetic test dataset (idempotent)
+# 4. Load Tadepalligudem synthetic test dataset (either option works)
 python manage.py seed_transport_test_data
+# Or load directly from the committed JSON fixture:
+python manage.py loaddata demo_data/transport_demo_data.json
 
 # 5. Start the server (HTTP + WebSockets)
 python manage.py runserver 127.0.0.1:8001
