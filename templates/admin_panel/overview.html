@@ -1,0 +1,188 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}Admin Dashboard — College Bus{% endblock %}
+{% block page_title %}Admin Overview{% endblock %}
+{% block page_subtitle %}Northbridge University Fleet Operations · Morning Shift{% endblock %}
+
+{% block header_actions %}
+<a href="{% url 'admin_buses' %}#assign-driver" class="inline-flex items-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+  <span>Assign Driver</span>
+</a>
+<a href="{% url 'admin_buses' %}#add-bus" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+  <span>Add Bus</span>
+</a>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <!-- Admin KPI Cards (Exact Stitch 4-col Layout) -->
+  <section aria-label="Fleet Metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+    <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+      <header class="flex items-center justify-between">
+        <span class="font-label text-label-md text-light-on-surface-variant">Registered Students</span>
+        <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">group</span>
+      </header>
+      <div class="flex items-baseline gap-2">
+        <span class="font-headline text-display-lg text-light-on-surface tabular-nums">{{ student_count }}</span>
+        <span class="font-body text-body-sm text-success">{{ reservation_count }} active bookings</span>
+      </div>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+      <header class="flex items-center justify-between">
+        <span class="font-label text-label-md text-light-on-surface-variant">Total Buses</span>
+        <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">directions_bus</span>
+      </header>
+      <div class="flex items-baseline gap-2">
+        <span class="font-headline text-display-lg text-light-on-surface tabular-nums">{{ total_buses }}</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">{{ inactive_buses }} inactive · {{ driver_count }} drivers</span>
+      </div>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+      <header class="flex items-center justify-between">
+        <span class="font-label text-label-md text-light-on-surface-variant">Active Buses</span>
+        <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">gps_fixed</span>
+      </header>
+      <div class="flex items-baseline gap-2">
+        <span class="font-headline text-display-lg text-success tabular-nums">{{ active_buses }}</span>
+        <span class="font-body text-body-sm text-success">{{ active_pct }}% on road</span>
+      </div>
+    </article>
+
+    <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm">
+      <header class="flex items-center justify-between">
+        <span class="font-label text-label-md text-light-on-surface-variant">Total Routes</span>
+        <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">alt_route</span>
+      </header>
+      <div class="flex items-baseline gap-2">
+        <span class="font-headline text-display-lg text-light-on-surface tabular-nums">{{ total_routes }}</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant">{{ total_stops }} stops covered</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Bus Availability Overview & Quick Management (Exact Stitch 2/1 Split) -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+    <section aria-label="Seat Occupancy Overview" class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Route Seat Occupancy</h2>
+        <span class="font-label text-label-sm text-light-on-surface-variant">Live Morning Shift</span>
+      </div>
+      <div class="flex flex-col gap-gutter-md">
+        {% for item in route_occupancy %}
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-body-sm gap-2">
+            <span class="font-title text-title-md text-light-on-surface">{{ item.route.display_title }}</span>
+            <span class="font-mono text-mono-sm tabular-nums shrink-0 {% if item.pct >= 90 %}text-light-error{% else %}text-light-on-surface{% endif %}">
+              {{ item.used }} / {{ item.cap }} seats ({{ item.pct }}%)
+            </span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden">
+            <div class="h-full {{ item.bar_class }} rounded-full" style="width: {{ item.pct }}%"></div>
+          </div>
+        </div>
+        {% empty %}
+        <p class="font-body text-body-sm text-light-on-surface-variant">No routes configured yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section aria-label="Quick Management" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Quick Management</h2>
+      <div class="grid grid-cols-1 gap-gutter-sm">
+        <a href="{% url 'admin_students' %}" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5 font-label text-label-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">person_add</span>
+            Manage Students
+          </span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="{% url 'admin_buses' %}" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5 font-label text-label-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">directions_bus</span>
+            Manage Buses &amp; Drivers
+          </span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="{% url 'admin_routes' %}" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5 font-label text-label-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">alt_route</span>
+            Manage Routes &amp; Stops
+          </span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="{% url 'admin_schedules' %}" class="flex items-center justify-between p-3 rounded border border-light-outline-variant hover:border-light-primary transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5 font-label text-label-lg text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">calendar_clock</span>
+            Manage Schedules
+          </span>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Active Fleet Table -->
+  <section aria-label="Active Fleet Monitor" class="flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Live Fleet &amp; Driver Assignments</h2>
+      <a href="{% url 'admin_tracking' %}" class="font-label text-label-lg text-light-primary hover:underline">Open Live Map</a>
+    </div>
+    <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Bus No.</th>
+            <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Route</th>
+            <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Assigned Driver</th>
+            <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Occupancy</th>
+            <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Status</th>
+            <th scope="col" class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          {% for bus in fleet_buses %}
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-gutter-md py-3.5 font-mono text-mono-md text-light-on-surface">{{ bus.bus_code }}</td>
+            <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface">
+              {% if bus.assigned_route %}{{ bus.assigned_route.route_code }}: {{ bus.assigned_route.start_location }}{% else %}Unassigned{% endif %}
+            </td>
+            <td class="px-gutter-md py-3.5 font-body text-body-md text-light-on-surface">
+              {% if bus.assigned_driver %}{{ bus.assigned_driver.user.display_name }}{% else %}<span class="text-light-on-surface-variant">Unassigned</span>{% endif %}
+            </td>
+            <td data-admin-occ="{{ bus.id }}" class="px-gutter-md py-3.5 font-body text-body-md tabular-nums {% if bus.available_seats == 0 %}text-light-error{% else %}text-light-on-surface{% endif %}">
+              {{ bus.occupied_seats|add:bus.reserved_seats }} / {{ bus.total_capacity }}
+            </td>
+            <td class="px-gutter-md py-3.5">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label text-label-sm {% if bus.status_variant == 'success' %}bg-success-container text-on-success-container{% elif bus.status_variant == 'warning' %}bg-warning-container text-on-warning-container{% elif bus.status_variant == 'error' %}bg-light-error-container text-light-on-error-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">
+                {{ bus.display_status }}
+              </span>
+            </td>
+            <td class="px-gutter-md py-3.5 text-right">
+              <a href="{% url 'admin_buses' %}?edit={{ bus.id }}#add-bus" class="font-label text-label-md text-light-primary hover:underline">Edit</a>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  window.CampusTransit.connectSocket('/ws/tracking/', (msg) => {
+    if (msg.type === 'seat_update' && msg.data) {
+      const cell = document.querySelector(`[data-admin-occ="${msg.data.bus_id}"]`);
+      if (cell) {
+        const used = msg.data.occupied_seats + msg.data.reserved_seats;
+        cell.textContent = `${used} / ${msg.data.total_seats}`;
+        cell.className = 'px-gutter-md py-3.5 font-body text-body-md tabular-nums ' + (msg.data.available_seats === 0 ? 'text-light-error' : 'text-light-on-surface');
+      }
+    }
+  });
+</script>
+{% endblock %}

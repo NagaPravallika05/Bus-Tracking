@@ -1,0 +1,14 @@
+<div class="pt-gutter-md border-t border-light-primary-container flex items-center justify-between gap-2 px-2">
+  <div class="flex items-center gap-3 min-w-0">
+    <div class="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-label text-label-md shrink-0">{{ user.initials }}</div>
+    <div class="flex flex-col min-w-0">
+      <span class="font-label text-label-md text-light-on-primary truncate">{{ user.display_name }}</span>
+      <span class="font-mono text-mono-sm text-light-on-primary-container truncate">
+        {% if user.is_admin_role %}Head of Bus Dept{% elif user.is_driver and user.driver_profile %}{{ user.driver_profile.employee_id }}{% elif user.student_profile %}{{ user.student_profile.student_id }}{% else %}{{ user.get_role_display }}{% endif %}
+      </span>
+    </div>
+  </div>
+  <a href="{% url 'logout' %}" title="Sign out" aria-label="Sign out" class="p-1.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary shrink-0">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+  </a>
+</div>

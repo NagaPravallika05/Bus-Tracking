@@ -1,0 +1,199 @@
+{% extends "layouts/student_base.html" %}
+{% block title %}Available Buses — College Bus{% endblock %}
+{% block page_title %}Available Buses{% endblock %}
+{% block page_subtitle %}{% if route_obj %}{{ route_obj.display_title }}{% else %}All Active Routes{% endif %} · {{ total_count }} buses active{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <!-- Pickup/Destination Finder + Filter & Sort Toolbar -->
+  <section aria-label="Sort and Filter Buses" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+    <form method="get" class="flex flex-wrap items-end gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+      <div class="flex flex-col gap-1 min-w-[160px] flex-1">
+        <label for="finder-pickup" class="font-label text-label-sm text-light-on-surface-variant">Pickup Stop</label>
+        <select id="finder-pickup" name="pickup" class="ct-select">
+          <option value="">Any pickup stop</option>
+          {% for stop in stops %}
+          <option value="{{ stop.id }}" {% if pickup and pickup.id == stop.id %}selected{% endif %}>{{ stop.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="flex flex-col gap-1 min-w-[160px] flex-1">
+        <label for="finder-dest" class="font-label text-label-sm text-light-on-surface-variant">Destination Stop</label>
+        <select id="finder-dest" name="destination" class="ct-select">
+          <option value="">Any destination</option>
+          {% for stop in stops %}
+          <option value="{{ stop.id }}" {% if destination and destination.id == stop.id %}selected{% endif %}>{{ stop.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="flex flex-col gap-1 min-w-[160px] flex-1">
+        <label for="finder-route" class="font-label text-label-sm text-light-on-surface-variant">Or Route</label>
+        <select id="finder-route" name="route" class="ct-select">
+          <option value="">Auto-match by stops</option>
+          {% for r in all_routes %}
+          <option value="{{ r.id }}" {% if request.GET.route == r.id|stringformat:"s" %}selected{% endif %}>{{ r.display_title }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="flex flex-col gap-1 min-w-[140px]">
+        <label for="finder-date" class="font-label text-label-sm text-light-on-surface-variant">Journey Date</label>
+        <input id="finder-date" type="date" name="date" value="{{ journey_date }}" class="ct-input font-mono text-body-sm">
+      </div>
+      <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Compare Buses</button>
+    </form>
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span class="font-label text-label-md text-light-on-surface-variant mr-1">Filter:</span>
+        <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">All Buses ({{ total_count }})</button>
+        <button type="button" data-filter="available" class="filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">Seats Available ({{ seats_available_count }})</button>
+        <button type="button" data-filter="ontime" class="filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change">On Time ({{ on_time_count }})</button>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <label for="sort-select" class="font-label text-label-md text-light-on-surface-variant shrink-0">Sort by:</label>
+        <select id="sort-select" class="ct-select w-auto pr-8">
+          <option value="eta" {% if sort_by == 'eta' %}selected{% endif %}>Arrival Time (Fastest)</option>
+          <option value="seats" {% if sort_by == 'seats' %}selected{% endif %}>Seat Availability (Most)</option>
+          <option value="distance" {% if sort_by == 'distance' %}selected{% endif %}>Distance (Nearest)</option>
+          <option value="convenience" {% if sort_by == 'convenience' %}selected{% endif %}>Route Convenience (Best)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bus Cards Grid (Exact Stitch Styling — never hides non-recommended buses) -->
+  <section id="bus-grid" aria-label="Buses on Selected Route" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-md items-stretch">
+    {% for item in buses %}
+    <article
+      data-bus-id="{{ item.bus_id }}"
+      data-eta="{{ item.eta_minutes|default:999 }}"
+      data-seats="{{ item.available_seats }}"
+      data-distance="{{ item.distance_km|default:999 }}"
+      data-status="{% if item.available_seats == 0 %}full{% elif item.status == 'ON_TIME' or item.status == 'ARRIVING' %}ontime{% else %}delayed{% endif %}"
+      class="bus-card h-full bg-light-surface-container-lowest {% if item.is_recommended %}border-2 border-light-secondary{% else %}border border-light-outline-variant{% endif %} rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md"
+    >
+      <div class="flex flex-col gap-gutter-md">
+        <header class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center flex-wrap gap-2">
+              <h2 class="font-title text-title-lg text-light-on-surface">{{ item.name }}</h2>
+              {% if item.is_recommended %}
+              <span class="px-2 py-0.5 rounded bg-success-container text-on-success-container font-label text-label-sm">Recommended</span>
+              {% endif %}
+            </div>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">{{ item.registration_number }}</p>
+          </div>
+          <span role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full shrink-0 {% if item.status_variant == 'success' %}bg-success-container text-on-success-container{% elif item.status_variant == 'warning' %}bg-warning-container text-on-warning-container{% elif item.status_variant == 'error' %}bg-light-error-container text-light-on-error-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">
+            <span class="w-1.5 h-1.5 rounded-full {% if item.status_variant == 'success' %}bg-success{% elif item.status_variant == 'warning' %}bg-warning{% elif item.status_variant == 'error' %}bg-light-error{% else %}bg-light-outline{% endif %}" aria-hidden="true"></span>
+            <span class="font-label text-label-sm">{{ item.display_status }}</span>
+          </span>
+        </header>
+
+        <div class="flex items-center justify-between gap-2">
+          <p class="font-body text-body-sm text-light-on-surface-variant truncate">{{ item.route_title }}</p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            {% if item.matched_via == 'nearby_stop' %}
+            <span class="px-1.5 py-0.5 rounded bg-light-surface-container text-light-on-surface-variant font-label text-label-sm" title="Nearest stop on route is {{ item.match_distance_km }} km from your pickup">Nearby {{ item.match_distance_km }} km</span>
+            {% endif %}
+            {% if item.is_simulated %}
+            <span class="font-label text-label-sm text-warning" title="Development simulation coordinates">SIM</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Total Seats</p>
+            <p class="font-title text-title-md text-light-on-surface tabular-nums">{{ item.total_seats }}</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Available Seats</p>
+            <p data-avail-label="{{ item.bus_id }}" class="font-title text-title-md tabular-nums {% if item.available_seats == 0 %}text-light-error{% elif item.available_seats <= 6 %}text-warning{% else %}text-success{% endif %}">{{ item.available_seats }} open</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Distance</p>
+            <p class="font-title text-title-md text-light-on-surface tabular-nums">{% if item.distance_km is not None %}{{ item.distance_display }}{% else %}—{% endif %}</p>
+            {% if item.distance_source_label %}<p class="font-body text-[11px] text-light-on-surface-variant">{{ item.distance_source_label }}</p>{% endif %}
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Est. Arrival</p>
+            <p class="font-title text-title-md tabular-nums {% if item.eta_minutes and item.eta_minutes <= 5 %}text-success{% else %}text-light-on-surface{% endif %}">{% if item.eta_minutes %}{{ item.eta_minutes }} min{% else %}Offline{% endif %}</p>
+            <p class="font-body text-[11px] text-light-on-surface-variant truncate" title="{{ item.eta_basis }}">{{ item.eta_status_label }}</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+        <a href="{% url 'seat_availability_bus' item.bus_id %}?date={{ journey_date }}{% if pickup %}&pickup={{ pickup.id }}{% endif %}{% if destination %}&destination={{ destination.id }}{% endif %}" class="inline-flex items-center justify-center flex-1 px-gutter-md py-2 rounded font-label text-label-lg transition-colors duration-state-change {% if item.available_seats == 0 %}border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low{% else %}bg-light-primary text-light-on-primary hover:bg-light-primary-container{% endif %}">{% if item.available_seats == 0 %}View Details{% else %}Select Seat{% endif %}</a>
+        <a href="{% url 'live_tracking' %}?route={{ item.route_id }}&bus={{ item.bus_id }}" class="inline-flex items-center justify-center px-3 py-2 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">Map</a>
+      </footer>
+    </article>
+    {% empty %}
+    <div class="col-span-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center">
+      <p class="font-headline text-headline-md text-light-on-surface">No matching buses found</p>
+      <p class="font-body text-body-md text-light-on-surface-variant mt-1">Try selecting a different pickup point or destination stop.</p>
+    </div>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const grid = document.getElementById('bus-grid');
+    const cards = Array.from(document.querySelectorAll('.bus-card'));
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const sortSelect = document.getElementById('sort-select');
+    let currentFilter = 'all';
+
+    function applyFilterAndSort() {
+      const sortBy = sortSelect.value;
+      const sorted = [...cards].sort((a, b) => {
+        if (sortBy === 'eta') return Number(a.dataset.eta) - Number(b.dataset.eta);
+        if (sortBy === 'seats') return Number(b.dataset.seats) - Number(a.dataset.seats);
+        return Number(a.dataset.distance) - Number(b.dataset.distance);
+      });
+      sorted.forEach((card) => {
+        const seats = Number(card.dataset.seats);
+        const status = card.dataset.status;
+        const show = currentFilter === 'all' ||
+          (currentFilter === 'available' && seats > 0) ||
+          (currentFilter === 'ontime' && status === 'ontime');
+        card.style.display = show ? '' : 'none';
+        grid.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        filterBtns.forEach((b) => {
+          b.className = b === btn
+            ? 'filter-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change'
+            : 'filter-btn px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-md transition-colors duration-state-change';
+        });
+        applyFilterAndSort();
+      });
+    });
+
+    if (sortSelect) sortSelect.addEventListener('change', applyFilterAndSort);
+
+    window.CampusTransit.connectSocket('/ws/tracking/', (msg) => {
+      if (msg.type === 'seat_update' && msg.data) {
+        const card = document.querySelector(`.bus-card[data-bus-id="${msg.data.bus_id}"]`);
+        const lbl = document.querySelector(`[data-avail-label="${msg.data.bus_id}"]`);
+        if (card) card.dataset.seats = String(msg.data.available_seats);
+        if (lbl) {
+          lbl.textContent = `${msg.data.available_seats} open`;
+          lbl.className = 'font-title text-title-md tabular-nums ' + (
+            msg.data.available_seats === 0 ? 'text-light-error' :
+            msg.data.available_seats <= 6 ? 'text-warning' : 'text-success'
+          );
+        }
+      }
+    });
+  })();
+</script>
+{% endblock %}

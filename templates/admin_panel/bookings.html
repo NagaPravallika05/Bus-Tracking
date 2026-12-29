@@ -1,0 +1,62 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}All Bookings — Head of Bus Department{% endblock %}
+{% block page_title %}All Seat Reservations{% endblock %}
+{% block page_subtitle %}Monitor bookings across every bus and route, and manage cancellations{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{% url 'admin_bookings' %}" class="px-3 py-1.5 rounded-full font-label text-label-md border {% if not status_filter %}bg-light-primary text-light-on-primary border-light-primary{% else %}bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary{% endif %}">All</a>
+    {% for val, lbl in status_choices %}
+    <a href="?status={{ val }}" class="px-3 py-1.5 rounded-full font-label text-label-md border {% if status_filter == val %}bg-light-primary text-light-on-primary border-light-primary{% else %}bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary{% endif %}">{{ lbl }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Booking ID</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Student</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Bus &amp; Seat</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Pickup → Dest</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Journey Date</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for r in reservations %}
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-primary">{{ r.booking_code }}</td>
+          <td class="px-gutter-md py-3">
+            <p class="font-title text-title-md text-light-on-surface">{{ r.student.user.display_name }}</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">{{ r.student.student_id }}</p>
+          </td>
+          <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ r.bus.bus_code }} · Seat {{ r.seat.seat_code }}</td>
+          <td class="px-gutter-md py-3 font-body text-body-sm">{{ r.pickup_stop.label|default:"—" }} → {{ r.destination_stop.label|default:"College" }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ r.journey_date|date:"M d, Y" }}</td>
+          <td class="px-gutter-md py-3">
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm {% if r.status == 'CONFIRMED' or r.status == 'COMPLETED' %}bg-success-container text-on-success-container{% elif r.status == 'CANCELLED' %}bg-light-error-container text-light-on-error-container{% else %}bg-warning-container text-on-warning-container{% endif %}">{{ r.get_status_display }}</span>
+          </td>
+          <td class="px-gutter-md py-3 text-right">
+            {% if r.is_cancellable %}
+            <form method="post" onsubmit="return confirm('Cancel booking {{ r.booking_code }} and release Seat {{ r.seat.seat_code }}?');">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="cancel">
+              <input type="hidden" name="booking_code" value="{{ r.booking_code }}">
+              <button type="submit" class="font-label text-label-md text-light-error hover:underline">Cancel</button>
+            </form>
+            {% else %}
+            <span class="text-body-sm text-light-on-surface-variant">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="px-gutter-md py-6 text-center text-light-on-surface-variant">No reservations found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+{% endblock %}

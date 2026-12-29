@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+{% block title %}Driver Console — College Bus{% endblock %}
+{% block body %}
+<div class="min-h-screen bg-light-surface flex flex-col">
+  <!-- Mobile-first Top Bar (Per CampusTransit Design System: max-w-md centered) -->
+  <header class="bg-light-primary text-light-on-primary px-gutter-md py-4 sticky top-0 z-20">
+    <div class="max-w-md mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_bus</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg leading-tight">Driver Console</span>
+          <span class="font-label text-label-sm text-light-on-primary-container">{{ user.display_name }}{% if driver_profile %} · {{ driver_profile.employee_id }}{% endif %}</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        {% if user.is_admin_role %}
+        <a href="{% url 'admin_overview' %}" class="p-2 rounded hover:bg-light-primary-container" title="Admin Console">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+        </a>
+        {% endif %}
+        <a href="{% url 'logout' %}" class="p-2 rounded hover:bg-light-primary-container" title="Sign Out">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-md mx-auto p-gutter-md flex flex-col gap-gutter-md pb-10">
+    {% if messages %}
+      {% for message in messages %}
+      <div class="px-3 py-2.5 rounded-md border font-label text-label-md {% if message.tags == 'error' %}bg-light-error-container text-light-on-error-container border-light-error{% else %}bg-success-container text-on-success-container border-success{% endif %}">
+        {{ message }}
+      </div>
+      {% endfor %}
+    {% endif %}
+
+    {% if not bus %}
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg text-center">
+      <p class="font-headline text-headline-md text-light-on-surface">No Bus Assigned</p>
+      <p class="font-body text-body-md text-light-on-surface-variant mt-1">Contact the Transport Admin to assign a bus and route to your account.</p>
+    </section>
+    {% else %}
+    <!-- Assigned Bus & Route Card -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Assigned Vehicle</p>
+          <h1 class="font-headline text-headline-lg text-light-on-surface">{{ bus.display_label }}</h1>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant">{{ bus.registration_number }} · {{ bus.total_capacity }} seats</p>
+        </div>
+        <span id="trip-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full shrink-0 {% if active_trip and active_trip.status == 'PAUSED' %}bg-warning-container text-on-warning-container{% elif active_trip %}bg-success-container text-on-success-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">
+          <span class="w-1.5 h-1.5 rounded-full {% if active_trip and active_trip.status == 'PAUSED' %}bg-warning{% elif active_trip %}bg-success{% else %}bg-light-outline{% endif %}"></span>
+          <span id="trip-status-text" class="font-label text-label-sm">{% if active_trip %}{{ active_trip.get_status_display }}{% else %}Off Trip{% endif %}</span>
+        </span>
+      </div>
+      <div class="pt-gutter-sm border-t border-light-outline-variant grid grid-cols-2 gap-2">
+        <div>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Assigned Area</p>
+          <p class="font-title text-title-md text-light-on-surface">{{ bus.assigned_area|default:"Unassigned" }}</p>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Assigned Route</p>
+          <p class="font-title text-title-md text-light-on-surface">
+            {% if bus.assigned_route %}{{ bus.assigned_route.route_code }}{% else %}Unassigned{% endif %}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trip & Live GPS Control Card -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Trip &amp; GPS Tracking</h2>
+        <span id="net-status-pill" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Online</span>
+      </div>
+
+      <!-- Two Separate Modes: Real GPS Mode vs Simulation Mode -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <button type="button" id="mode-real-btn" class="py-2 rounded font-label text-label-md bg-light-primary text-light-on-primary transition-colors">Real GPS Mode</button>
+        <button type="button" id="mode-sim-btn" class="py-2 rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors">Simulation Mode</button>
+      </div>
+      <input id="sim-mode-toggle" type="checkbox" hidden>
+      <p id="mode-note" class="font-body text-body-sm text-light-on-surface-variant">
+        Uses your device's real GPS sensor and sends updates every 3–5 seconds while the trip is active.
+      </p>
+
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant font-label text-label-sm">GPS Signal</span>
+          <span id="gps-indicator" class="font-label text-label-sm text-light-on-surface-variant">Standby</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant font-label text-label-sm">Coordinates</span>
+          <span id="gps-coords" class="font-mono text-mono-sm text-light-on-surface">
+            {% if latest_loc %}{{ latest_loc.latitude }}, {{ latest_loc.longitude }}{% else %}No GPS fix yet{% endif %}
+          </span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant font-label text-label-sm">Speed / Accuracy</span>
+          <span id="gps-speed" class="font-mono text-mono-sm text-light-on-surface">
+            {% if latest_loc %}{{ latest_loc.speed_kmh }} km/h{% else %}—{% endif %}
+          </span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant font-label text-label-sm">Source</span>
+          <span id="gps-source" class="font-label text-label-sm {% if latest_loc and latest_loc.is_simulated %}text-warning{% else %}text-light-on-surface{% endif %}">
+            {% if latest_loc %}{{ latest_loc.get_source_display }}{% else %}—{% endif %}
+          </span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-light-on-surface-variant font-label text-label-sm">Last Sent</span>
+          <span id="gps-last-sent" class="font-mono text-mono-sm text-light-on-surface-variant">
+            {% if latest_loc %}{{ latest_loc.recorded_at|timesince }} ago{% else %}Never{% endif %}
+          </span>
+        </div>
+      </div>
+
+      <div id="gps-error-box" hidden class="p-3 rounded bg-light-error-container text-light-on-error-container border border-light-error font-body text-body-sm"></div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" id="start-trip-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+          <span>Start Trip</span>
+        </button>
+        <button type="button" id="end-trip-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded border border-light-error text-light-error hover:bg-light-error-container font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">stop</span>
+          <span>End Trip</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Seat Occupancy Update Card -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Update Seat Count</h2>
+        <span class="font-mono text-mono-md text-success tabular-nums">
+          <span id="drv-avail">{{ occupancy.available_seats }}</span> open
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="p-2.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+          <p class="font-label text-label-sm text-light-on-surface-variant">Total</p>
+          <p class="font-headline text-headline-md tabular-nums">{{ occupancy.total_seats }}</p>
+        </div>
+        <div class="p-2.5 rounded bg-light-error-container/60 border border-light-error/30">
+          <p class="font-label text-label-sm text-light-on-error-container">Occupied</p>
+          <p id="drv-occ-display" class="font-headline text-headline-md text-light-error tabular-nums">{{ occupancy.occupied_seats }}</p>
+        </div>
+        <div class="p-2.5 rounded bg-warning-container/60 border border-warning/30">
+          <p class="font-label text-label-sm text-on-warning-container">Reserved</p>
+          <p id="drv-res-display" class="font-headline text-headline-md text-warning tabular-nums">{{ occupancy.reserved_seats }}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-label text-label-lg text-light-on-surface">Occupied Seats</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-step="occ" data-delta="-1" class="step-btn w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low font-headline text-headline-md hover:border-light-primary">−</button>
+            <input id="input-occ" type="number" min="0" max="{{ occupancy.total_seats }}" value="{{ occupancy.occupied_seats }}" class="ct-input w-20 text-center font-mono">
+            <button type="button" data-step="occ" data-delta="1" class="step-btn w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low font-headline text-headline-md hover:border-light-primary">+</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-label text-label-lg text-light-on-surface">Reserved Seats</span>
+          <div class="flex items-center gap-2">
+            <button type="button" data-step="res" data-delta="-1" class="step-btn w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low font-headline text-headline-md hover:border-light-primary">−</button>
+            <input id="input-res" type="number" min="0" max="{{ occupancy.total_seats }}" value="{{ occupancy.reserved_seats }}" class="ct-input w-20 text-center font-mono">
+            <button type="button" data-step="res" data-delta="1" class="step-btn w-10 h-10 rounded border border-light-outline-variant bg-light-surface-container-low font-headline text-headline-md hover:border-light-primary">+</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="save-seats-btn" class="w-full py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">
+        Sync Seat Availability
+      </button>
+      <a href="{% url 'seat_availability_bus' bus.id %}" class="w-full py-2 rounded border border-light-outline-variant text-center text-light-primary hover:bg-light-surface-container-low font-label text-label-md">
+        Open Individual Seat Floor Plan
+      </a>
+    </section>
+
+    <!-- Passenger Reservations for Assigned Bus -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Upcoming Reservations</h2>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ upcoming_reservations|length }} booked</span>
+      </div>
+      <div class="divide-y divide-light-outline-variant">
+        {% for res in upcoming_reservations %}
+        <div class="py-2.5 flex items-center justify-between gap-2 text-body-sm">
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">{{ res.student.user.display_name }} <span class="font-mono text-mono-sm text-light-on-surface-variant">({{ res.student.student_id }})</span></p>
+            <p class="text-light-on-surface-variant">{{ res.pickup_stop.label|default:"Pickup stop" }} · {{ res.journey_date|date:"M d" }}</p>
+          </div>
+          <span class="px-2 py-1 rounded bg-warning-container text-on-warning-container font-mono text-mono-sm shrink-0">Seat {{ res.seat.seat_code }}</span>
+        </div>
+        {% empty %}
+        <p class="py-2 font-body text-body-sm text-light-on-surface-variant">No confirmed seat reservations for upcoming dates.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Driver's Own Trip History -->
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">My Trip History</h2>
+      <div class="divide-y divide-light-outline-variant">
+        {% for t in trip_history %}
+        <div class="py-2.5 flex items-center justify-between gap-2 text-body-sm">
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">{{ t.route.route_code }} · {{ t.get_shift_display }}</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">{% if t.actual_start %}{{ t.actual_start|date:"M d, h:i A" }}{% else %}{{ t.scheduled_start|time:"h:i A" }}{% endif %}{% if t.is_simulation %} · SIM{% endif %}</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full font-label text-label-sm {% if t.status == 'ACTIVE' %}bg-success-container text-on-success-container{% elif t.status == 'COMPLETED' %}bg-light-surface-container text-light-on-surface{% else %}bg-warning-container text-on-warning-container{% endif %}">{{ t.get_status_display }}</span>
+        </div>
+        {% empty %}
+        <p class="py-2 font-body text-body-sm text-light-on-surface-variant">No trips recorded yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if bus %}
+<script>
+  (function () {
+    const busId = {{ bus.id }};
+    const totalSeats = {{ occupancy.total_seats }};
+    let activeTripId = {{ active_trip.id|default:'null' }};
+    const routeStops = {{ route_stops|safe }};
+    let watchId = null;
+    let simTimer = null;
+    let simProgress = 0;
+
+    const errBox = document.getElementById('gps-error-box');
+    const indicator = document.getElementById('gps-indicator');
+    const coordsEl = document.getElementById('gps-coords');
+    const sourceEl = document.getElementById('gps-source');
+    const lastSentEl = document.getElementById('gps-last-sent');
+    const simToggle = document.getElementById('sim-mode-toggle');
+    const statusBadge = document.getElementById('trip-status-badge');
+    const statusText = document.getElementById('trip-status-text');
+    const speedEl = document.getElementById('gps-speed');
+    const netPill = document.getElementById('net-status-pill');
+    const modeRealBtn = document.getElementById('mode-real-btn');
+    const modeSimBtn = document.getElementById('mode-sim-btn');
+    const modeNote = document.getElementById('mode-note');
+    let lastSentMs = 0;
+
+    function updateNetStatus() {
+      if (navigator.onLine) {
+        netPill.textContent = 'Online';
+        netPill.className = 'px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      } else {
+        netPill.textContent = 'Offline';
+        netPill.className = 'px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm';
+      }
+    }
+    window.addEventListener('online', updateNetStatus);
+    window.addEventListener('offline', updateNetStatus);
+    updateNetStatus();
+
+    function setMode(isSim) {
+      simToggle.checked = isSim;
+      if (isSim) {
+        modeSimBtn.className = 'py-2 rounded font-label text-label-md bg-warning text-on-warning transition-colors';
+        modeRealBtn.className = 'py-2 rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors';
+        modeNote.textContent = 'SIMULATION MODE: Sends synthetic coordinates tagged SIMULATED along configured route stops (never mixed with Real GPS).';
+      } else {
+        modeRealBtn.className = 'py-2 rounded font-label text-label-md bg-light-primary text-light-on-primary transition-colors';
+        modeSimBtn.className = 'py-2 rounded font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors';
+        modeNote.textContent = 'Uses your device\'s real GPS sensor and sends updates every 3–5 seconds while the trip is active.';
+      }
+    }
+    modeRealBtn.addEventListener('click', () => setMode(false));
+    modeSimBtn.addEventListener('click', () => setMode(true));
+
+    function showError(msg) {
+      errBox.textContent = msg;
+      errBox.removeAttribute('hidden');
+    }
+    function clearError() {
+      errBox.setAttribute('hidden', '');
+    }
+
+    async function pushLocation(lat, lng, speedKmh, heading, accuracy, isSim) {
+      const now = Date.now();
+      if (!isSim && now - lastSentMs < 3500) return; // Throttle Real GPS to ~3.5s
+      lastSentMs = now;
+      try {
+        await window.CampusTransit.apiFetch('/api/tracking/update/', {
+          method: 'POST',
+          body: JSON.stringify({
+            bus_id: busId,
+            latitude: lat,
+            longitude: lng,
+            speed_kmh: speedKmh || 0,
+            heading: heading,
+            accuracy_m: accuracy,
+            is_simulated: isSim,
+          }),
+        });
+        coordsEl.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        if (speedEl) speedEl.textContent = `${(speedKmh || 0).toFixed(1)} km/h${accuracy ? ` · ±${Math.round(accuracy)}m` : ''}`;
+        sourceEl.textContent = isSim ? 'Simulation Mode' : 'Real Device GPS';
+        sourceEl.className = isSim ? 'font-label text-label-sm text-warning' : 'font-label text-label-sm text-success';
+        lastSentEl.textContent = new Date().toLocaleTimeString();
+        indicator.textContent = isSim ? 'SIM Active' : (accuracy && accuracy > 100 ? 'Poor Signal' : 'Strong');
+        indicator.className = isSim ? 'font-label text-label-sm text-warning' : (accuracy && accuracy > 100 ? 'font-label text-label-sm text-warning' : 'font-label text-label-sm text-success');
+        if (!accuracy || accuracy <= 100) clearError();
+      } catch (err) {
+        showError(`Location upload failed: ${err.message}`);
+      }
+    }
+
+    function stopTracking() {
+      if (watchId !== null && navigator.geolocation) {
+        navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+      }
+      if (simTimer !== null) {
+        clearInterval(simTimer);
+        simTimer = null;
+      }
+      indicator.textContent = 'Standby';
+      indicator.className = 'font-label text-label-sm text-light-on-surface-variant';
+    }
+
+    function startSimLoop() {
+      if (routeStops.length < 2) {
+        showError('At least 2 route stops are required for simulation mode.');
+        return;
+      }
+      const step = () => {
+        const segCount = routeStops.length - 1;
+        const scaled = simProgress * segCount;
+        const idx = Math.min(Math.floor(scaled), segCount - 1);
+        const frac = scaled - idx;
+        const a = routeStops[idx];
+        const b = routeStops[idx + 1];
+        const lat = a.lat + (b.lat - a.lat) * frac;
+        const lng = a.lng + (b.lng - a.lng) * frac;
+        pushLocation(lat, lng, 22, null, null, true);
+        simProgress = (simProgress + 0.06) % 1.0;
+      };
+      step();
+      simTimer = setInterval(step, 3000);
+    }
+
+    function startRealGPS() {
+      if (!navigator.geolocation) {
+        showError('Geolocation is not supported by this browser. Enable Development Simulation Mode to test.');
+        return;
+      }
+      indicator.textContent = 'Requesting GPS...';
+      watchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const acc = pos.coords.accuracy;
+          if (acc && acc > 100) {
+            showError(`Poor GPS accuracy (±${Math.round(acc)} m). Move to an open area for better precision.`);
+          }
+          const speed = pos.coords.speed != null ? pos.coords.speed * 3.6 : 0;
+          pushLocation(pos.coords.latitude, pos.coords.longitude, speed, pos.coords.heading, acc, false);
+        },
+        (err) => {
+          if (err.code === err.PERMISSION_DENIED) {
+            showError('Location permission denied. Please allow GPS access in your browser settings to broadcast real location.');
+          } else if (err.code === err.POSITION_UNAVAILABLE) {
+            showError('GPS signal is currently unavailable. Check device location services.');
+          } else {
+            showError('Location request timed out. Retrying or switch to Simulation Mode for development testing.');
+          }
+          indicator.textContent = 'GPS Error';
+          indicator.className = 'font-label text-label-sm text-light-error';
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 12000 }
+      );
+    }
+
+    document.getElementById('start-trip-btn').addEventListener('click', async () => {
+      const isSim = simToggle.checked;
+      stopTracking();
+      try {
+        const resp = await window.CampusTransit.apiFetch('/api/trips/start/', {
+          method: 'POST',
+          body: JSON.stringify({ bus_id: busId, is_simulation: isSim }),
+        });
+        activeTripId = resp.trip.id;
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full shrink-0 bg-success-container text-on-success-container';
+        statusText.textContent = isSim ? 'Trip Active (SIM)' : 'Trip Active';
+        window.CampusTransit.toast(isSim ? 'Trip started in Simulation Mode.' : 'Trip started. Sharing live GPS.');
+        if (isSim) startSimLoop();
+        else startRealGPS();
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    document.getElementById('end-trip-btn').addEventListener('click', async () => {
+      stopTracking();
+      if (!activeTripId) {
+        window.CampusTransit.toast('No active trip to end.', 'warning');
+        return;
+      }
+      try {
+        await window.CampusTransit.apiFetch(`/api/trips/${activeTripId}/end/`, { method: 'POST' });
+        activeTripId = null;
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full shrink-0 bg-light-surface-container text-light-on-surface-variant';
+        statusText.textContent = 'Off Trip';
+        window.CampusTransit.toast('Trip ended successfully.');
+      } catch (err) {
+        showError(err.message);
+      }
+    });
+
+    // Seat occupancy steppers
+    const occInput = document.getElementById('input-occ');
+    const resInput = document.getElementById('input-res');
+
+    function refreshPreview() {
+      const occ = Math.max(0, Math.min(totalSeats, Number(occInput.value || 0)));
+      const res = Math.max(0, Math.min(totalSeats, Number(resInput.value || 0)));
+      document.getElementById('drv-occ-display').textContent = occ;
+      document.getElementById('drv-res-display').textContent = res;
+      document.getElementById('drv-avail').textContent = Math.max(0, totalSeats - occ - res);
+    }
+
+    document.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const delta = Number(btn.dataset.delta);
+        const target = btn.dataset.step === 'occ' ? occInput : resInput;
+        const other = btn.dataset.step === 'occ' ? resInput : occInput;
+        const nextVal = Number(target.value || 0) + delta;
+        if (nextVal < 0) return;
+        if (nextVal + Number(other.value || 0) > totalSeats) {
+          window.CampusTransit.toast(`Total cannot exceed ${totalSeats} seats.`, 'warning');
+          return;
+        }
+        target.value = nextVal;
+        refreshPreview();
+      });
+    });
+
+    occInput.addEventListener('input', refreshPreview);
+    resInput.addEventListener('input', refreshPreview);
+
+    document.getElementById('save-seats-btn').addEventListener('click', async () => {
+      try {
+        const resp = await window.CampusTransit.apiFetch(`/api/seats/bus/${busId}/`, {
+          method: 'POST',
+          body: JSON.stringify({
+            occupied_seats: Number(occInput.value || 0),
+            reserved_seats: Number(resInput.value || 0),
+          }),
+        });
+        occInput.value = resp.occupancy.occupied_seats;
+        resInput.value = resp.occupancy.reserved_seats;
+        refreshPreview();
+        window.CampusTransit.toast('Seat counts updated & broadcasted live!');
+      } catch (err) {
+        window.CampusTransit.toast(err.message, 'error');
+      }
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

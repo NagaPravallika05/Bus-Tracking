@@ -1,0 +1,653 @@
+{% extends "layouts/student_base.html" %}
+{% block title %}Live Bus Tracking — College Bus{% endblock %}
+{% block page_title %}Live Bus Tracking{% endblock %}
+{% block page_subtitle %}{% if active_route %}{{ active_route.display_title }}{% else %}All Active Routes · Multi-Origin Regional View{% endif %} · Real-time WebSocket Updates{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1400px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <!-- Route switcher chips -->
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+    <div class="flex flex-wrap items-center gap-2">
+      <a href="{% url 'live_tracking' %}" class="px-3 py-1.5 rounded-full font-label text-label-md border transition-colors duration-state-change {% if not active_route %}bg-light-primary text-light-on-primary border-light-primary{% else %}bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary{% endif %}">
+        All Routes ({{ routes|length }})
+      </a>
+      {% for r in routes %}
+      <a href="{% url 'live_tracking' %}?route={{ r.id }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full font-label text-label-md border transition-colors duration-state-change {% if active_route and active_route.id == r.id %}bg-light-primary text-light-on-primary border-light-primary{% else %}bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary{% endif %}">
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: {{ r.color_hex }}" aria-hidden="true"></span>
+        <span>{{ r.route_code }}: {{ r.start_location }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="ws-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-light-outline"></span>
+        <span>Connecting...</span>
+      </span>
+      <span id="sim-indicator" {% if not selected_item or not selected_item.is_simulated %}hidden{% endif %} class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
+        <span>Simulated GPS</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Map + Side Panel (Exact Stitch 8/4 Split) -->
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+    <!-- Interactive Leaflet Map Section (8 cols) -->
+    <section aria-label="Interactive Campus Map" class="xl:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden flex flex-col min-h-[480px]">
+      <div class="px-gutter-md py-3 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm bg-light-surface-container-low">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">map</span>
+          <span class="font-title text-title-md text-light-on-surface">
+            {% if active_route %}{{ active_route.name }}{% else %}Tadepalligudem, West Godavari · Andhra Pradesh, India{% endif %}
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span> Bus
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-success" aria-hidden="true"></span> Your Pickup
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span> College
+          </span>
+        </div>
+      </div>
+
+      <div class="relative flex-1 min-h-[440px]">
+        <div id="live-map" class="w-full h-full min-h-[440px]"></div>
+
+        <!-- Subtle non-blocking notice only if map tiles fail -->
+        <div id="tile-error-banner" hidden class="absolute top-3 left-3 z-[400] max-w-sm px-3 py-2 rounded-md bg-warning-container text-on-warning-container border border-warning shadow-sm font-label text-label-sm">
+          Some map tiles could not load. Route lines, stops, and live bus positions remain active.
+        </div>
+
+        <!-- Honest empty-state overlay when no GPS pings exist yet -->
+        <div id="no-gps-banner" hidden class="absolute top-3 left-3 z-[390] max-w-md px-3.5 py-2.5 rounded-md bg-white/95 text-light-on-surface border border-light-outline-variant shadow-sm font-body text-body-sm">
+          <p class="font-label text-label-md text-light-primary">No live GPS signals yet</p>
+          <p class="mt-0.5 text-light-on-surface-variant">Add real pickup stops in <b>Head of Bus Dept → Routes</b>, then start a trip from the <b>Driver Console</b> (real device GPS or Simulation Mode) to see moving buses here.</p>
+        </div>
+
+        <!-- Map floating controls matching Stitch + Auto-Follow toggle -->
+        <div class="absolute bottom-4 right-4 z-[400] flex flex-col gap-1.5">
+          <button type="button" id="map-follow-btn" title="Auto-follow selected bus" aria-label="Toggle auto-follow moving bus" class="w-9 h-9 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm flex items-center justify-center hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">gps_fixed</span>
+          </button>
+          <button type="button" id="map-center-btn" title="Fit all visible routes and buses" aria-label="Recenter map to show all routes and buses" class="w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm flex items-center justify-center hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>
+          </button>
+          <button type="button" id="map-zoom-in" aria-label="Zoom in" class="w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm flex items-center justify-center hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          </button>
+          <button type="button" id="map-zoom-out" aria-label="Zoom out" class="w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-sm flex items-center justify-center hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Bus Details Side Panel (4 cols) -->
+    <aside aria-label="Selected Bus Details" class="xl:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-label text-label-sm text-light-on-surface-variant">Selected Bus</span>
+            <h2 id="panel-bus-no" class="font-headline text-headline-md text-light-on-surface">{% if selected_item %}{{ selected_item.name }}{% else %}No bus selected{% endif %}</h2>
+            <p id="panel-reg" class="font-mono text-mono-sm text-light-on-surface-variant">{% if selected_item %}{{ selected_item.registration_number }} · {{ selected_item.route_code }}{% endif %}</p>
+          </div>
+          <span id="panel-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="panel-status-text" class="font-label text-label-sm">{% if selected_item %}{{ selected_item.display_status }}{% else %}Offline{% endif %}</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Est. Arrival</p>
+            <p id="panel-eta" class="font-headline text-headline-md text-success tabular-nums">{% if selected_item and selected_item.eta_minutes %}{{ selected_item.eta_minutes }} min{% else %}—{% endif %}</p>
+            <p id="panel-eta-status" class="font-body text-[11px] text-light-on-surface-variant">{% if selected_item %}{{ selected_item.eta_status_label }}{% endif %}</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Distance</p>
+            <p id="panel-distance" class="font-headline text-headline-md text-light-on-surface tabular-nums">{% if selected_item and selected_item.distance_km is not None %}{{ selected_item.distance_display }}{% else %}—{% endif %}</p>
+            <p id="panel-distance-source" class="font-body text-[11px] text-light-on-surface-variant">{% if selected_item and selected_item.distance_source_label %}{{ selected_item.distance_source_label }}{% endif %}</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Available Seats</p>
+            <p id="panel-seats" class="font-title text-title-md text-success tabular-nums">{% if selected_item %}{{ selected_item.available_seats }} / {{ selected_item.total_seats }}{% else %}—{% endif %}</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-light-on-surface-variant">Next Stop</p>
+            <p id="panel-stop" class="font-title text-title-md text-light-on-surface truncate">{% if selected_item %}{{ selected_item.next_stop }}{% else %}—{% endif %}</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-body-sm px-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Speed / Area</span>
+          <span id="panel-speed-area" class="font-mono text-mono-sm text-light-on-surface text-right">
+            {% if selected_item %}{{ selected_item.assigned_area|default:"—" }}{% else %}—{% endif %}
+          </span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm px-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Last GPS Update</span>
+          <span id="panel-updated" class="font-mono text-mono-sm text-light-on-surface-variant text-right">
+            {% if selected_item and selected_item.last_updated %}{{ selected_item.last_updated|timesince }} ago{% else %}No signal{% endif %}
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface">Route Stops</h3>
+          <ol id="panel-stops-list" class="flex flex-col gap-2 text-body-sm max-h-44 overflow-y-auto">
+            {% for us in upcoming_stops %}
+            <li class="flex items-center justify-between gap-2">
+              <span class="flex items-center gap-2 {% if us.is_pickup %}text-light-on-surface font-medium{% else %}text-light-on-surface-variant{% endif %}">
+                <span class="w-2 h-2 rounded-full shrink-0 {% if us.is_pickup %}bg-success{% elif us.is_destination %}bg-light-primary{% else %}bg-light-outline-variant{% endif %}" aria-hidden="true"></span>
+                <span>{{ us.stop.label }}{% if us.is_pickup %} (Your Pickup){% endif %}</span>
+              </span>
+              <span class="font-mono text-mono-sm tabular-nums {% if us.is_pickup %}text-success{% else %}text-light-on-surface-variant{% endif %}">{{ us.eta_str }}</span>
+            </li>
+            {% empty %}
+            <li class="text-light-on-surface-variant">No stops configured yet. Add stops in Admin → Routes.</li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+
+      <a id="panel-seat-link" href="{% if selected_item %}{% url 'seat_availability_bus' selected_item.bus_id %}{% else %}{% url 'seat_availability' %}{% endif %}" class="inline-flex items-center justify-center w-full px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+        Check Seat Availability
+      </a>
+    </aside>
+  </div>
+
+  <!-- Buses on Route / All Matching Buses List -->
+  <section aria-label="Buses Travelling on Selected Route" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-md text-light-on-surface">
+      Buses on {% if active_route %}{{ active_route.route_code }}{% else %}All Active Routes{% endif %}
+    </h2>
+    <div id="route-bus-strip" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+      {% for item in buses %}
+      <button
+        type="button"
+        data-bus-id="{{ item.bus_id }}"
+        class="bus-row text-left p-gutter-md rounded transition-colors duration-state-change flex items-center justify-between gap-gutter-sm {% if selected_item and selected_item.bus_id == item.bus_id %}border-2 border-light-primary bg-light-surface-variant{% else %}border border-light-outline-variant hover:border-light-primary{% endif %}"
+      >
+        <div class="min-w-0">
+          <p class="font-title text-title-md text-light-on-surface truncate">{{ item.name }} <span class="font-mono text-mono-sm text-light-on-surface-variant">· {{ item.route_code }}</span></p>
+          <p data-row-meta="{{ item.bus_id }}" class="font-body text-body-sm text-light-on-surface-variant">
+            {{ item.available_seats }} seats open · {% if item.distance_km is not None %}{{ item.distance_km }} km{% else %}offline{% endif %}{% if item.is_simulated %} · SIM{% endif %}
+          </p>
+        </div>
+        <span data-row-eta="{{ item.bus_id }}" class="font-mono text-mono-md tabular-nums shrink-0 {% if selected_item and selected_item.bus_id == item.bus_id %}text-light-primary{% elif item.eta_minutes and item.eta_minutes <= 5 %}text-success{% else %}text-light-on-surface{% endif %}">
+          {% if item.eta_minutes %}{{ item.eta_minutes }} min{% else %}—{% endif %}
+        </span>
+      </button>
+      {% empty %}
+      <p class="col-span-3 font-body text-body-sm text-light-on-surface-variant">No active buses found for this selection.</p>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const activeRouteId = {{ active_route.id|default:'null' }};
+    const pickupId = {{ pickup.id|default:'null' }};
+    const pickupLatLng = {% if pickup %}[{{ pickup.latitude }}, {{ pickup.longitude }}]{% else %}null{% endif %};
+    const collegeDefault = { name: '{{ college_name|escapejs }}', lat: {{ college_lat }}, lng: {{ college_lng }} };
+    const tileUrl = '{{ map_tile_url|escapejs }}';
+    const tileAttribution = '{{ map_tile_attribution|escapejs }}';
+    const tileApiKey = '{{ map_tile_api_key|escapejs }}';
+    const tileSubdomains = '{{ map_tile_subdomains|escapejs }}';
+    let selectedBusId = {{ selected_item.bus_id|default:'null' }};
+
+    // Initialize map centered on Tadepalligudem region (never locked to a fixed town box)
+    const initialCenter = pickupLatLng || [collegeDefault.lat, collegeDefault.lng];
+    const map = L.map('live-map', {
+      zoomControl: false,
+      attributionControl: true,
+      minZoom: 5,
+      maxZoom: 19,
+    }).setView(initialCenter, 12);
+
+    const tileOptions = {
+      maxZoom: 19,
+      attribution: tileAttribution,
+      crossOrigin: true,
+    };
+    if (tileUrl.includes('{s}')) tileOptions.subdomains = tileSubdomains || 'abc';
+    if (tileApiKey && tileUrl.includes('{apikey}')) tileOptions.apikey = tileApiKey;
+
+    let tileErrors = 0;
+    const tileLayer = L.tileLayer(tileUrl, tileOptions);
+    tileLayer.on('tileerror', () => {
+      tileErrors += 1;
+      if (tileErrors >= 3) {
+        const banner = document.getElementById('tile-error-banner');
+        if (banner) banner.removeAttribute('hidden');
+      }
+    });
+    tileLayer.on('load', () => {
+      if (tileErrors === 0) {
+        const banner = document.getElementById('tile-error-banner');
+        if (banner) banner.setAttribute('hidden', '');
+      }
+    });
+    tileLayer.addTo(map);
+
+    let allBoundsPoints = [];
+    const routesById = {};
+    const routePolylines = {};
+    let travelledLine = null;
+    let remainingLine = null;
+    const busMarkers = {};
+    const busState = {};
+
+    function updateSplitRouteHighlight(bus) {
+      if (travelledLine) { map.removeLayer(travelledLine); travelledLine = null; }
+      if (remainingLine) { map.removeLayer(remainingLine); remainingLine = null; }
+      if (!bus || bus.latitude == null || !bus.route_id) return;
+      const route = routesById[bus.route_id];
+      const coords = route && ((route.geometry && route.geometry.length >= 2) ? route.geometry : route.stops.map((s) => [s.lat, s.lng]));
+      if (!coords || coords.length < 2) return;
+      let nearestIdx = 0;
+      let minDist = Infinity;
+      coords.forEach(([lat, lng], idx) => {
+        const d = (lat - bus.latitude) ** 2 + (lng - bus.longitude) ** 2;
+        if (d < minDist) { minDist = d; nearestIdx = idx; }
+      });
+      if (nearestIdx > 0) {
+        travelledLine = L.polyline(coords.slice(0, nearestIdx + 1), {
+          color: '#6F797A', weight: 5, opacity: 0.75, dashArray: '6 6',
+        }).addTo(map);
+      }
+      if (nearestIdx < coords.length - 1) {
+        remainingLine = L.polyline(coords.slice(nearestIdx), {
+          color: route.color_hex || '#0D5C63', weight: 6, opacity: 0.96,
+        }).addTo(map);
+      }
+    }
+
+    let autoFollow = false;
+    const followBtn = document.getElementById('map-follow-btn');
+    function updateFollowBtn() {
+      if (!followBtn) return;
+      followBtn.className = autoFollow
+        ? 'w-9 h-9 rounded bg-light-primary text-light-on-primary border border-light-primary shadow-sm flex items-center justify-center'
+        : 'w-9 h-9 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant shadow-sm flex items-center justify-center hover:bg-light-surface-container-low';
+    }
+    if (followBtn) {
+      followBtn.addEventListener('click', () => {
+        autoFollow = !autoFollow;
+        updateFollowBtn();
+        if (autoFollow && selectedBusId && busState[selectedBusId] && busState[selectedBusId].latitude != null) {
+          map.panTo([busState[selectedBusId].latitude, busState[selectedBusId].longitude], { animate: true });
+        }
+      });
+    }
+    map.on('dragstart', () => {
+      if (autoFollow) { autoFollow = false; updateFollowBtn(); }
+    });
+
+    // Smooth marker interpolation between consecutive GPS coordinates
+    const markerAnim = {};
+    function animateMarkerTo(busId, marker, targetLatLng, durationMs = 1200) {
+      if (markerAnim[busId]) cancelAnimationFrame(markerAnim[busId]);
+      const start = marker.getLatLng();
+      const dLat = targetLatLng[0] - start.lat;
+      const dLng = targetLatLng[1] - start.lng;
+      if (Math.abs(dLat) < 1e-7 && Math.abs(dLng) < 1e-7) return;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / durationMs);
+        const ease = 1 - Math.pow(1 - p, 2);
+        marker.setLatLng([start.lat + dLat * ease, start.lng + dLng * ease]);
+        if (p < 1) markerAnim[busId] = requestAnimationFrame(step);
+      }
+      markerAnim[busId] = requestAnimationFrame(step);
+    }
+
+    function fitAllBounds() {
+      if (allBoundsPoints.length >= 2) {
+        map.fitBounds(allBoundsPoints, { padding: [48, 48], maxZoom: 15 });
+      } else if (allBoundsPoints.length === 1) {
+        map.setView(allBoundsPoints[0], 13);
+      } else {
+        map.setView([collegeDefault.lat, collegeDefault.lng], 12);
+      }
+    }
+
+    document.getElementById('map-zoom-in').addEventListener('click', () => map.zoomIn());
+    document.getElementById('map-zoom-out').addEventListener('click', () => map.zoomOut());
+    document.getElementById('map-center-btn').addEventListener('click', fitAllBounds);
+
+    // Pickup pin ("You Here") if student has a selected pickup stop
+    if (pickupLatLng) {
+      const pickupIcon = L.divIcon({
+        className: '',
+        html: `<div class="ct-pickup-pin"><span class="ct-pickup-label">You Here</span><span class="ct-pickup-dot"></span></div>`,
+        iconSize: [70, 40],
+        iconAnchor: [35, 34],
+      });
+      L.marker(pickupLatLng, { icon: pickupIcon, zIndexOffset: 250 })
+        .addTo(map)
+        .bindPopup('<b>Your Selected Pickup</b>{% if pickup %}<br>{{ pickup.name|escapejs }}{% endif %}');
+    }
+
+    function addCollegeMarker(college) {
+      const collegeIcon = L.divIcon({
+        className: '',
+        html: `<div class="ct-college-pin"><span class="ct-college-label">College</span><span class="ct-college-badge"><span class="material-symbols-outlined" style="font-size:14px">school</span></span></div>`,
+        iconSize: [64, 42],
+        iconAnchor: [32, 34],
+      });
+      L.marker([college.lat, college.lng], { icon: collegeIcon, zIndexOffset: 220 })
+        .addTo(map)
+        .bindPopup(`<b>${college.name}</b><br>Campus Destination<br><span style="font-size:11px;color:#3F484A">${college.lat.toFixed(5)}, ${college.lng.toFixed(5)}</span>`);
+    }
+
+    function busIcon(bus) {
+      const cls = ['ct-bus-pin'];
+      if (bus.bus_id === selectedBusId) cls.push('selected');
+      if (bus.freshness === 'stale') cls.push('stale');
+      if (bus.freshness === 'offline') cls.push('offline');
+      const simTag = bus.is_simulated ? ' *' : '';
+      return L.divIcon({
+        className: 'ct-bus-marker-wrap',
+        html: `<div class="${cls.join(' ')}"><span class="material-symbols-outlined" style="font-size:15px">directions_bus</span><span>${bus.bus_code}${simTag}</span></div>`,
+        iconSize: [90, 28],
+        iconAnchor: [45, 14],
+      });
+    }
+
+    function busPopupHtml(bus) {
+      const srcLabel = bus.is_simulated
+        ? '<span style="color:#9A5B00;font-weight:600">Simulated GPS (Dev Mode)</span>'
+        : (bus.recorded_at ? '<span style="color:#006D3D;font-weight:600">Live Device GPS</span>' : '<span style="color:#BA1A1A">No GPS signal</span>');
+      const updated = bus.recorded_at ? window.CampusTransit.formatAgo(bus.recorded_at) : '—';
+      return `<div style="font-family:'Radio Canada Big',sans-serif;min-width:190px">
+        <div style="font-weight:600;font-size:14px;color:#004349">${bus.bus_name || bus.bus_code}</div>
+        <div style="font-family:'Spline Sans Mono',monospace;font-size:11px;color:#3F484A;margin-bottom:6px">${bus.registration_number || ''} · ${bus.route_code || 'Unassigned'}</div>
+        <div style="font-size:12px;line-height:1.6">
+          <b>Available Seats:</b> ${bus.available_seats} / ${bus.total_seats}<br>
+          <b>Status:</b> ${bus.display_status || 'Offline'}<br>
+          <b>Last Update:</b> ${updated}<br>
+          <b>Source:</b> ${srcLabel}<br>
+          ${bus.latitude != null ? `<b>Coords:</b> <span style="font-family:'Spline Sans Mono',monospace;font-size:11px">${bus.latitude.toFixed(5)}, ${bus.longitude.toFixed(5)}</span>` : ''}
+        </div>
+        <a href="/seats/${bus.bus_id}/" style="display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:#004349;text-decoration:underline">View Seat Map →</a>
+      </div>`;
+    }
+
+    function renderRouteStopsList(routeId) {
+      const list = document.getElementById('panel-stops-list');
+      const route = routesById[routeId];
+      if (!list || !route) return;
+      list.innerHTML = '';
+      route.stops.forEach((s) => {
+        const isPickup = pickupId && s.id === pickupId;
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2';
+        li.innerHTML = `<span class="flex items-center gap-2 ${isPickup ? 'text-light-on-surface font-medium' : 'text-light-on-surface-variant'}">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background:${isPickup ? '#006D3D' : (route.color_hex || '#0D5C63')}"></span>
+          <span>${s.name}${isPickup ? ' (Your Pickup)' : ''}</span>
+        </span>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">+${s.offset_min}m</span>`;
+        list.appendChild(li);
+      });
+    }
+
+    function updatePanel(bus) {
+      if (!bus) return;
+      document.getElementById('panel-bus-no').textContent = bus.bus_name || `Bus ${bus.bus_code}`;
+      document.getElementById('panel-reg').textContent = `${bus.registration_number || ''}${bus.route_code ? ' · ' + bus.route_code : ''}`;
+      document.getElementById('panel-status-text').textContent = bus.display_status || 'Offline';
+      document.getElementById('panel-eta').textContent = bus.eta_minutes ? `${bus.eta_minutes} min` : '—';
+      const etaStatusEl = document.getElementById('panel-eta-status');
+      if (etaStatusEl) etaStatusEl.textContent = bus.eta_status_label || '';
+      document.getElementById('panel-distance').textContent = bus.distance_display || (bus.distance_km != null ? `${bus.distance_km} km` : '—');
+      const distSrcEl = document.getElementById('panel-distance-source');
+      if (distSrcEl) distSrcEl.textContent = bus.distance_source_label || '';
+      document.getElementById('panel-seats').textContent = `${bus.available_seats} / ${bus.total_seats}`;
+      document.getElementById('panel-stop').textContent = bus.next_stop || '—';
+      document.getElementById('panel-updated').textContent = bus.recorded_at
+        ? `${window.CampusTransit.formatAgo(bus.recorded_at)}${bus.is_simulated ? ' (Simulated)' : ' (Live GPS)'}`
+        : 'No GPS signal';
+      const speedAreaEl = document.getElementById('panel-speed-area');
+      if (speedAreaEl) {
+        const spd = bus.speed_kmh != null ? `${Number(bus.speed_kmh).toFixed(1)} km/h` : '—';
+        speedAreaEl.textContent = `${spd}${bus.assigned_area ? ' · ' + bus.assigned_area : ''}`;
+      }
+      document.getElementById('panel-seat-link').href = `/seats/${bus.bus_id}/`;
+
+      const simBadge = document.getElementById('sim-indicator');
+      if (simBadge) {
+        if (bus.is_simulated) simBadge.removeAttribute('hidden');
+        else simBadge.setAttribute('hidden', '');
+      }
+
+      const statusPill = document.getElementById('panel-status');
+      statusPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full shrink-0 ' + (
+        bus.status_variant === 'error' ? 'bg-light-error-container text-light-on-error-container' :
+        bus.status_variant === 'warning' ? 'bg-warning-container text-on-warning-container' :
+        'bg-success-container text-on-success-container'
+      );
+      if (bus.route_id) renderRouteStopsList(bus.route_id);
+    }
+
+    function highlightSelection(busId, panToMarker = true) {
+      selectedBusId = busId;
+      const selBus = busState[busId];
+      document.querySelectorAll('.bus-row').forEach((row) => {
+        const isSel = Number(row.dataset.busId) === busId;
+        row.className = 'bus-row text-left p-gutter-md rounded transition-colors duration-state-change flex items-center justify-between gap-gutter-sm ' + (
+          isSel ? 'border-2 border-light-primary bg-light-surface-variant' : 'border border-light-outline-variant hover:border-light-primary'
+        );
+      });
+      // Emphasize selected bus's route polyline
+      Object.entries(routePolylines).forEach(([rid, line]) => {
+        const isMatch = selBus && Number(rid) === Number(selBus.route_id);
+        line.setStyle({ weight: isMatch ? 6 : 3.5, opacity: isMatch ? 0.95 : 0.65 });
+      });
+      Object.values(busState).forEach((b) => {
+        if (busMarkers[b.bus_id]) busMarkers[b.bus_id].setIcon(busIcon(b));
+      });
+      if (selBus) {
+        updatePanel(selBus);
+        updateSplitRouteHighlight(selBus);
+        if (panToMarker && selBus.latitude != null && busMarkers[busId]) {
+          map.panTo([selBus.latitude, selBus.longitude], { animate: true });
+        }
+      }
+    }
+
+    function upsertBus(bus) {
+      busState[bus.bus_id] = Object.assign(busState[bus.bus_id] || {}, bus);
+      const merged = busState[bus.bus_id];
+      if (merged.latitude != null && merged.longitude != null) {
+        const noGpsBanner = document.getElementById('no-gps-banner');
+        if (noGpsBanner) noGpsBanner.setAttribute('hidden', '');
+        const pos = [merged.latitude, merged.longitude];
+        if (busMarkers[merged.bus_id]) {
+          // Smoothly interpolate existing marker — never create duplicates
+          animateMarkerTo(merged.bus_id, busMarkers[merged.bus_id], pos, 1200);
+          busMarkers[merged.bus_id].setIcon(busIcon(merged));
+          busMarkers[merged.bus_id].setPopupContent(busPopupHtml(merged));
+          if (autoFollow && merged.bus_id === selectedBusId) {
+            map.panTo(pos, { animate: true });
+          }
+        } else {
+          const marker = L.marker(pos, { icon: busIcon(merged) })
+            .addTo(map)
+            .bindPopup(busPopupHtml(merged));
+          marker.on('click', () => highlightSelection(merged.bus_id, false));
+          busMarkers[merged.bus_id] = marker;
+        }
+      }
+      const meta = document.querySelector(`[data-row-meta="${merged.bus_id}"]`);
+      if (meta) {
+        const distStr = merged.distance_display && merged.distance_display !== '—'
+          ? `${merged.distance_display}${merged.distance_source === 'road' ? ' (road)' : ' (est.)'}`
+          : (merged.distance_km != null ? `${merged.distance_km} km` : 'offline');
+        meta.textContent = `${merged.available_seats} seats open · ${distStr}${merged.is_simulated ? ' · SIM' : ''}`;
+      }
+      const eta = document.querySelector(`[data-row-eta="${merged.bus_id}"]`);
+      if (eta && merged.eta_minutes != null) eta.textContent = `${merged.eta_minutes} min`;
+      if (merged.bus_id === selectedBusId) updatePanel(merged);
+    }
+
+    document.querySelectorAll('.bus-row').forEach((row) => {
+      row.addEventListener('click', () => highlightSelection(Number(row.dataset.busId)));
+    });
+
+    async function loadInitial() {
+      const qs = new URLSearchParams();
+      if (activeRouteId) qs.set('route', activeRouteId);
+      if (pickupId) qs.set('pickup', pickupId);
+      const data = await window.CampusTransit.apiFetch(`/api/tracking/live/?${qs.toString()}`);
+
+      const college = data.college || collegeDefault;
+      addCollegeMarker(college);
+      allBoundsPoints = [[college.lat, college.lng]];
+      if (pickupLatLng) allBoundsPoints.push(pickupLatLng);
+
+      const renderedStops = new Set();
+      data.routes.forEach((route) => {
+        routesById[route.id] = route;
+        // Prefer actual OSRM road geometry; fall back to stop coordinates
+        const pathCoords = (route.geometry && route.geometry.length >= 2)
+          ? route.geometry
+          : route.stops.map((s) => [s.lat, s.lng]);
+
+        if (pathCoords.length >= 2) {
+          const line = L.polyline(pathCoords, {
+            color: route.color_hex || '#0D5C63',
+            weight: 4.5,
+            opacity: 0.85,
+            lineJoin: 'round',
+          }).addTo(map);
+          const geomNote = route.geometry_source === 'road' ? 'Road geometry' : 'Stop-to-stop preview';
+          line.bindPopup(`<b>${route.title}</b><br><span style="font-size:11px;color:#3F484A">${geomNote}</span>`);
+          routePolylines[route.id] = line;
+          pathCoords.forEach((p) => allBoundsPoints.push(p));
+        }
+
+        route.stops.forEach((s) => {
+          allBoundsPoints.push([s.lat, s.lng]);
+          if (renderedStops.has(s.id)) return;
+          renderedStops.add(s.id);
+          const sharedLabel = (s.shared_routes || []).join(', ');
+          L.circleMarker([s.lat, s.lng], {
+            radius: 6,
+            fillColor: '#FFFFFF',
+            color: route.color_hex || '#0D5C63',
+            weight: 2.5,
+            fillOpacity: 1,
+          }).addTo(map)
+            .bindTooltip(s.label, { permanent: true, direction: 'bottom', className: 'ct-stop-label' })
+            .bindPopup(`<b>${s.name}</b><br><span style="font-size:11px;color:#3F484A">Routes: ${sharedLabel}</span><br><span style="font-family:'Spline Sans Mono',monospace;font-size:11px">${s.lat.toFixed(5)}, ${s.lng.toFixed(5)}</span>`);
+        });
+      });
+
+      let anyBusWithCoords = false;
+      data.buses.forEach((b) => {
+        if (b.latitude != null) {
+          anyBusWithCoords = true;
+          allBoundsPoints.push([b.latitude, b.longitude]);
+        }
+        upsertBus(b);
+      });
+      const noGpsBanner = document.getElementById('no-gps-banner');
+      if (noGpsBanner) {
+        if (anyBusWithCoords) noGpsBanner.setAttribute('hidden', '');
+        else noGpsBanner.removeAttribute('hidden');
+      }
+
+      fitAllBounds();
+      if (selectedBusId && busState[selectedBusId]) highlightSelection(selectedBusId, false);
+    }
+
+    loadInitial().catch((err) => window.CampusTransit.toast(err.message, 'error'));
+
+    const wsPill = document.getElementById('ws-status-pill');
+    const wsPath = activeRouteId ? `/ws/tracking/route/${activeRouteId}/` : '/ws/tracking/';
+    let lastEtaRefresh = 0;
+    function scheduleEtaRefresh() {
+      if (!pickupId) return;
+      const now = Date.now();
+      if (now - lastEtaRefresh < 6000) return;
+      lastEtaRefresh = now;
+      const qs = new URLSearchParams({ geometry: '0', pickup: pickupId });
+      if (activeRouteId) qs.set('route', activeRouteId);
+      window.CampusTransit.apiFetch(`/api/tracking/live/?${qs.toString()}`)
+        .then((data) => (data.buses || []).forEach((b) => upsertBus(b)))
+        .catch(() => {});
+    }
+
+    window.CampusTransit.connectSocket(
+      wsPath,
+      (msg) => {
+        if (msg.type === 'location_update' && msg.data) {
+          upsertBus(msg.data);
+          if (msg.data.bus_id === selectedBusId) updateSplitRouteHighlight(busState[msg.data.bus_id]);
+          scheduleEtaRefresh();
+        } else if (msg.type === 'trip_update' && msg.data) {
+          if (msg.data.status === 'COMPLETED' && busMarkers[msg.data.bus_id]) {
+            map.removeLayer(busMarkers[msg.data.bus_id]);
+            delete busMarkers[msg.data.bus_id];
+          }
+          upsertBus({
+            bus_id: msg.data.bus_id,
+            trip_status: msg.data.status,
+            display_status: msg.data.status === 'PAUSED' ? 'Paused' : msg.data.bus_status,
+            status_variant: msg.data.status === 'PAUSED' ? 'warning' : (msg.data.status === 'COMPLETED' ? 'neutral' : 'success'),
+          });
+        } else if (msg.type === 'seat_update' && msg.data) {
+          upsertBus({
+            bus_id: msg.data.bus_id,
+            available_seats: msg.data.available_seats,
+            total_seats: msg.data.total_seats,
+            display_status: msg.data.display_status,
+            status_variant: msg.data.status_variant,
+          });
+        }
+      },
+      (status) => {
+        if (status === 'connected') {
+          wsPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          wsPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-success"></span><span>WebSocket Live</span>';
+        } else {
+          wsPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+          wsPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-warning"></span><span>Reconnecting...</span>';
+        }
+      }
+    );
+
+    // Ensure proper container fit on resize / mobile orientation change
+    window.addEventListener('resize', () => map.invalidateSize());
+    setTimeout(() => map.invalidateSize(), 200);
+
+    // Periodically refresh timestamps & poll lightweight coordinates (keeps cross-process updates moving even without Redis)
+    setInterval(() => {
+      if (selectedBusId && busState[selectedBusId]) updatePanel(busState[selectedBusId]);
+      const qs = new URLSearchParams({ geometry: '0' });
+      if (activeRouteId) qs.set('route', activeRouteId);
+      if (pickupId) qs.set('pickup', pickupId);
+      window.CampusTransit.apiFetch(`/api/tracking/live/?${qs.toString()}`)
+        .then((data) => {
+          (data.buses || []).forEach((b) => {
+            upsertBus(b);
+            if (b.bus_id === selectedBusId && b.latitude != null) updateSplitRouteHighlight(busState[b.bus_id]);
+          });
+        })
+        .catch(() => {});
+    }, 5000);
+  })();
+</script>
+{% endblock %}

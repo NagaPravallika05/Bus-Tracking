@@ -1,0 +1,63 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}Manage Students — Admin Console{% endblock %}
+{% block page_title %}Students Management{% endblock %}
+{% block page_subtitle %}View and manage registered college students and commute preferences{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <form method="get" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center gap-gutter-sm">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by Student ID or name..." class="ct-input flex-1 min-w-[220px]">
+    <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Search</button>
+    {% if query %}<a href="{% url 'admin_students' %}" class="px-gutter-md py-2 rounded border border-light-outline-variant text-light-on-surface font-label text-label-md">Clear</a>{% endif %}
+  </form>
+
+  <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Student ID</th>
+          <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Name</th>
+          <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Department</th>
+          <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Pickup → Destination</th>
+          <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Status</th>
+          <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for s in students %}
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-3.5 font-mono text-mono-md">{{ s.student_id }}</td>
+          <td class="px-gutter-md py-3.5">
+            <p class="font-title text-title-md text-light-on-surface">{{ s.user.display_name }}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">{{ s.user.email }}</p>
+          </td>
+          <td class="px-gutter-md py-3.5 font-body text-body-md">{{ s.department }} · Yr {{ s.year_of_study }}</td>
+          <td class="px-gutter-md py-3.5 font-body text-body-sm">{{ s.default_pickup_stop.label|default:'—' }} → {{ s.default_destination_stop.label|default:'—' }}</td>
+          <td class="px-gutter-md py-3.5">
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm {% if s.user.is_active %}bg-success-container text-on-success-container{% else %}bg-light-error-container text-light-on-error-container{% endif %}">
+              {% if s.user.is_active %}Active{% else %}Deactivated{% endif %}
+            </span>
+          </td>
+          <td class="px-gutter-md py-3.5 text-right whitespace-nowrap">
+            <form method="post" class="inline mr-3">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="toggle_active">
+              <input type="hidden" name="student_id" value="{{ s.id }}">
+              <button type="submit" class="font-label text-label-md text-light-primary hover:underline">{% if s.user.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+            </form>
+            <form method="post" class="inline" onsubmit="return confirm('Remove this student account?');">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete">
+              <input type="hidden" name="student_id" value="{{ s.id }}">
+              <button type="submit" class="font-label text-label-md text-light-error hover:underline">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="px-gutter-md py-6 text-center text-light-on-surface-variant">No students matched your search.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</main>
+{% endblock %}

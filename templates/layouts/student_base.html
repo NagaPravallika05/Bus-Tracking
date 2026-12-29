@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between px-gutter-md py-3 bg-light-primary text-light-on-primary border-b border-light-primary-container sticky top-0 z-30">
+    <a href="{% url 'student_dashboard' %}" class="flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">directions_bus</span>
+      <span class="font-headline text-title-lg">College Bus</span>
+    </a>
+    <button type="button" id="mobile-menu-btn" aria-label="Open navigation menu" class="p-2 rounded hover:bg-light-primary-container">
+      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu</span>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-40 lg:hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-light-on-surface/40"></div>
+    <aside class="relative w-64 min-h-screen bg-light-primary text-light-on-primary flex flex-col justify-between p-gutter-md z-50">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 py-1">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_bus</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg leading-tight">College Bus</span>
+              <span class="font-label text-label-sm text-light-on-primary-container">Smart Transit</span>
+            </div>
+          </div>
+          <button type="button" id="mobile-close-btn" aria-label="Close navigation menu" class="p-1.5 rounded hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Student Navigation" class="flex flex-col gap-1">
+          {% include "partials/student_nav_links.html" %}
+        </nav>
+      </div>
+      {% include "partials/sidebar_user.html" %}
+    </aside>
+  </div>
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-light-primary text-light-on-primary flex-col justify-between p-gutter-md sticky top-0 h-screen">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="{% url 'student_dashboard' %}" class="flex items-center gap-gutter-sm px-2 pt-2">
+        <div class="w-9 h-9 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_bus</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-light-on-primary leading-tight">College Bus</span>
+          <span class="font-label text-label-sm text-light-on-primary-container">Smart Transit</span>
+        </div>
+      </a>
+      <nav aria-label="Student Navigation" class="flex flex-col gap-1.5">
+        {% include "partials/student_nav_links.html" %}
+      </nav>
+    </div>
+    {% include "partials/sidebar_user.html" %}
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl py-4 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-0.5">
+        <h1 class="font-headline text-headline-lg text-light-on-surface">{% block page_title %}Student Dashboard{% endblock %}</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant">{% block page_subtitle %}Northbridge University · Morning Commute Overview{% endblock %}</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        {% block header_actions %}
+        <span id="global-gps-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full {% if gps_live_count > 0 %}bg-success-container text-on-success-container{% else %}bg-warning-container text-on-warning-container{% endif %}">
+          <span class="w-2 h-2 rounded-full {% if gps_live_count > 0 %}bg-success{% else %}bg-warning{% endif %}" aria-hidden="true"></span>
+          <span class="font-label text-label-sm">{% if gps_live_count > 0 %}Live GPS Active{% else %}GPS Standby{% endif %}</span>
+        </span>
+        <a href="{% url 'live_tracking' %}" aria-label="View Live Alerts & Map" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+        </a>
+        {% endblock %}
+      </div>
+    </header>
+
+    {% if messages %}
+    <div class="px-gutter-md lg:px-gutter-xl pt-gutter-md max-w-[1400px] w-full mx-auto flex flex-col gap-2">
+      {% for message in messages %}
+      <div class="px-4 py-2.5 rounded-md border font-label text-label-md flex items-center gap-2 {% if message.tags == 'error' %}bg-light-error-container text-light-on-error-container border-light-error{% elif message.tags == 'warning' %}bg-warning-container text-on-warning-container border-warning{% else %}bg-success-container text-on-success-container border-success{% endif %}">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">{% if message.tags == 'error' %}error{% else %}check_circle{% endif %}</span>
+        <span>{{ message }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

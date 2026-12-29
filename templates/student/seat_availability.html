@@ -1,0 +1,313 @@
+{% extends "layouts/student_base.html" %}
+{% block title %}Seat Availability — {{ bus.name }}{% endblock %}
+{% block page_title %}Seat Availability{% endblock %}
+{% block page_subtitle %}{{ bus.name }} ({{ bus.registration_number }}) · {% if bus.assigned_route %}{{ bus.assigned_route.display_title }}{% else %}Unassigned Route{% endif %}{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <!-- Quick bus switcher -->
+  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+    <div class="flex flex-wrap items-center gap-2">
+      {% for b in all_buses %}
+      <a href="{% url 'seat_availability_bus' b.id %}" class="px-3 py-1.5 rounded-full font-mono text-mono-sm border transition-colors duration-state-change {% if b.id == bus.id %}bg-light-primary text-light-on-primary border-light-primary{% else %}bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary{% endif %}">
+        {{ b.bus_code }}
+      </a>
+      {% endfor %}
+    </div>
+    <span class="font-label text-label-sm text-light-on-surface-variant">
+      Formula: Available = Total − Occupied − Reserved
+    </span>
+  </div>
+
+  <!-- Seat Count Summary Cards (Exact Stitch Layout) -->
+  <section aria-label="Seat Counts" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+      <span class="font-label text-label-md text-light-on-surface-variant">Total Seats</span>
+      <span id="count-total" class="font-headline text-display-lg text-light-on-surface tabular-nums">{{ occupancy.total_seats }}</span>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+      <span class="font-label text-label-md text-light-on-surface-variant">Available</span>
+      <span id="count-available" class="font-headline text-display-lg text-success tabular-nums">{{ occupancy.available_seats }}</span>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+      <span class="font-label text-label-md text-light-on-surface-variant">Occupied</span>
+      <span id="count-occupied" class="font-headline text-display-lg text-light-error tabular-nums">{{ occupancy.occupied_seats }}</span>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-1">
+      <span class="font-label text-label-md text-light-on-surface-variant">Reserved</span>
+      <span id="count-reserved" class="font-headline text-display-lg text-warning tabular-nums">{{ occupancy.reserved_seats }}</span>
+    </article>
+  </section>
+
+  <!-- Seating Map + Selection Panel -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <!-- Visual Bus Seating Layout (7 cols) -->
+    <section aria-label="Bus Seating Layout" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Coach Floor Plan</h2>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+            <span class="w-3.5 h-3.5 rounded-sm bg-success-container border border-success" aria-hidden="true"></span> Available
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+            <span class="w-3.5 h-3.5 rounded-sm bg-light-error-container border border-light-error" aria-hidden="true"></span> Occupied
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+            <span class="w-3.5 h-3.5 rounded-sm bg-warning-container border border-warning" aria-hidden="true"></span> Reserved
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+            <span class="w-3.5 h-3.5 rounded-sm bg-light-surface-container-high border border-light-outline" aria-hidden="true"></span> Unavailable
+          </span>
+          <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+            <span class="w-3.5 h-3.5 rounded-sm bg-light-primary border border-light-primary" aria-hidden="true"></span> Selected
+          </span>
+        </div>
+      </div>
+
+      <div class="max-w-md w-full mx-auto bg-light-surface-container-low border-2 border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded bg-light-surface-container text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">sensor_door</span>
+            <span class="font-label text-label-sm">Entry Door</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">airline_seat_recline_normal</span>
+            <span class="font-label text-label-sm">Driver</span>
+          </div>
+        </div>
+
+        <div id="seat-map" class="flex flex-col gap-2">
+          {% for row_num, seats in seat_rows %}
+          <div class="grid grid-cols-5 gap-2 items-center">
+            {% if seats|length == 4 %}
+              {% for seat in seats %}
+                {% if forloop.counter == 3 %}
+                <div class="text-center font-mono text-mono-sm text-light-on-surface-variant">{{ row_num }}</div>
+                {% endif %}
+                <button
+                  type="button"
+                  data-seat-code="{{ seat.seat_code }}"
+                  data-seat-type="{{ seat.get_seat_type_display }}"
+                  data-seat-status="{{ seat.status }}"
+                  class="seat-tile h-9 rounded border font-mono text-mono-sm transition-colors duration-state-change
+                    {% if default_seat and seat.seat_code == default_seat.seat_code %}bg-light-primary text-light-on-primary border-light-primary
+                    {% elif seat.status == 'AVAILABLE' %}bg-success-container text-on-success-container border-success hover:bg-light-secondary hover:text-light-on-secondary cursor-pointer
+                    {% elif seat.status == 'RESERVED' %}bg-warning-container text-on-warning-container border-warning {% if not can_manage_seats %}cursor-not-allowed opacity-90{% else %}cursor-pointer{% endif %}
+                    {% else %}bg-light-error-container text-light-on-error-container border-light-error {% if not can_manage_seats %}cursor-not-allowed opacity-85{% else %}cursor-pointer{% endif %}{% endif %}"
+                  {% if seat.status != 'AVAILABLE' and not can_manage_seats %}disabled{% endif %}
+                >{{ seat.seat_code }}</button>
+              {% endfor %}
+            {% else %}
+              {% for seat in seats %}
+                <button
+                  type="button"
+                  data-seat-code="{{ seat.seat_code }}"
+                  data-seat-type="{{ seat.get_seat_type_display }}"
+                  data-seat-status="{{ seat.status }}"
+                  class="seat-tile h-9 rounded border font-mono text-mono-sm transition-colors duration-state-change
+                    {% if default_seat and seat.seat_code == default_seat.seat_code %}bg-light-primary text-light-on-primary border-light-primary
+                    {% elif seat.status == 'AVAILABLE' %}bg-success-container text-on-success-container border-success hover:bg-light-secondary hover:text-light-on-secondary cursor-pointer
+                    {% elif seat.status == 'RESERVED' %}bg-warning-container text-on-warning-container border-warning {% if not can_manage_seats %}cursor-not-allowed opacity-90{% else %}cursor-pointer{% endif %}
+                    {% else %}bg-light-error-container text-light-on-error-container border-light-error {% if not can_manage_seats %}cursor-not-allowed opacity-85{% else %}cursor-pointer{% endif %}{% endif %}"
+                  {% if seat.status != 'AVAILABLE' and not can_manage_seats %}disabled{% endif %}
+                >{{ seat.seat_code }}</button>
+              {% endfor %}
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- Seat Selection Panel (5 cols) -->
+    <aside aria-label="Seat Selection Summary" class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-sm text-light-on-surface-variant">Seat Selection</span>
+        <h2 class="font-headline text-headline-md text-light-on-surface">
+          {% if can_manage_seats %}Manage Coach Seats{% else %}Reserve Your Seat{% endif %}
+        </h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          {% if can_manage_seats %}Click any seat tile to toggle Available → Occupied → Reserved.{% else %}Tap any green seat on the floor plan to select it for your trip.{% endif %}
+        </p>
+      </div>
+
+      <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant">Selected Seat</span>
+          <span id="selected-seat-label" class="font-mono text-mono-md text-light-primary font-semibold">
+            {% if default_seat %}Seat {{ default_seat.seat_code }} ({{ default_seat.get_seat_type_display }}){% else %}None available{% endif %}
+          </span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant">Bus &amp; Route</span>
+          <span class="font-body text-body-md text-light-on-surface">{{ bus.bus_code }} · {% if bus.assigned_route %}{{ bus.assigned_route.route_code }}{% else %}Unassigned{% endif %}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant">Journey Date</span>
+          <input id="journey-date-input" type="date" min="{{ today_iso }}" value="{{ journey_date }}" class="ct-input w-40 py-1 text-body-sm font-mono">
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant">Pickup Stop</span>
+          <span class="font-body text-body-md text-light-on-surface">{% if pickup %}{{ pickup.name }}{% else %}Select in Find Buses{% endif %}</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant">Distance &amp; ETA</span>
+          <span class="font-mono text-mono-md text-success tabular-nums">
+            {% if distance_info and distance_info.eta_minutes %}
+              {{ distance_info.distance_display }} · {{ distance_info.eta_minutes }} min
+            {% else %}Offline{% endif %}
+          </span>
+        </div>
+        {% if distance_info and distance_info.distance_source_label %}
+        <p class="font-body text-body-sm text-light-on-surface-variant text-right">{{ distance_info.distance_source_label }} · {{ distance_info.eta_basis }}</p>
+        {% endif %}
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant">Last Synced</span>
+          <span id="seat-updated-at" class="font-mono text-mono-sm text-light-on-surface-variant">{{ occupancy.updated_at|timesince }} ago</span>
+        </div>
+      </div>
+
+      <div id="confirm-banner" {% if not my_reservation %}hidden{% endif %} class="p-3 rounded bg-success-container text-on-success-container flex items-center justify-between gap-2">
+        <span class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span id="confirm-text" class="font-label text-label-md">
+            {% if my_reservation %}Booking {{ my_reservation.booking_code }} · Seat {{ my_reservation.seat.seat_code }} confirmed.{% endif %}
+          </span>
+        </span>
+        <a id="confirm-receipt-link" href="{% if my_reservation %}{% url 'booking_confirmation' my_reservation.booking_code %}{% else %}{% url 'my_bookings' %}{% endif %}" class="font-label text-label-sm underline shrink-0">Receipt →</a>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        {% if user.is_student %}
+        <button type="button" id="confirm-seat-btn" {% if not default_seat %}disabled{% endif %} class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-50 font-label text-label-lg transition-colors duration-state-change">
+          <span>Confirm Seat Selection</span>
+        </button>
+        {% endif %}
+        <a href="{% url 'live_tracking' %}?route={{ bus.assigned_route_id }}&bus={{ bus.id }}" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          Track Bus Live
+        </a>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const busId = {{ bus.id }};
+    const pickupId = {{ pickup.id|default:'null' }};
+    const canManage = {{ can_manage_seats|yesno:'true,false' }};
+    let selectedCode = '{{ default_seat.seat_code|default:"" }}';
+    const labelEl = document.getElementById('selected-seat-label');
+    const bannerEl = document.getElementById('confirm-banner');
+    const confirmTextEl = document.getElementById('confirm-text');
+    const confirmBtn = document.getElementById('confirm-seat-btn');
+
+    function applyTileStyle(btn, status, isSelected) {
+      btn.dataset.seatStatus = status;
+      const base = 'seat-tile h-9 rounded border font-mono text-mono-sm transition-colors duration-state-change ';
+      if (isSelected && !canManage) {
+        btn.className = base + 'bg-light-primary text-light-on-primary border-light-primary cursor-pointer';
+        return;
+      }
+      if (status === 'AVAILABLE') {
+        btn.className = base + 'bg-success-container text-on-success-container border-success hover:bg-light-secondary hover:text-light-on-secondary cursor-pointer';
+        btn.disabled = false;
+      } else if (status === 'RESERVED') {
+        btn.className = base + 'bg-warning-container text-on-warning-container border-warning ' + (canManage ? 'cursor-pointer' : 'cursor-not-allowed opacity-90');
+        btn.disabled = !canManage;
+      } else if (status === 'UNAVAILABLE') {
+        btn.className = base + 'bg-light-surface-container-high text-light-on-surface-variant border-light-outline ' + (canManage ? 'cursor-pointer' : 'cursor-not-allowed opacity-70');
+        btn.disabled = !canManage;
+      } else {
+        btn.className = base + 'bg-light-error-container text-light-on-error-container border-light-error ' + (canManage ? 'cursor-pointer' : 'cursor-not-allowed opacity-85');
+        btn.disabled = !canManage;
+      }
+    }
+
+    function updateCounts(occ) {
+      document.getElementById('count-total').textContent = occ.total_seats;
+      document.getElementById('count-available').textContent = occ.available_seats;
+      document.getElementById('count-occupied').textContent = occ.occupied_seats;
+      document.getElementById('count-reserved').textContent = occ.reserved_seats;
+      document.getElementById('seat-updated-at').textContent = 'Just now';
+    }
+
+    async function refreshFloorPlan() {
+      const data = await window.CampusTransit.apiFetch(`/api/buses/${busId}/seats/`);
+      updateCounts(data.occupancy);
+      data.seats.forEach((s) => {
+        const btn = document.querySelector(`.seat-tile[data-seat-code="${s.seat_code}"]`);
+        if (btn) applyTileStyle(btn, s.status, s.seat_code === selectedCode);
+      });
+    }
+
+    document.querySelectorAll('.seat-tile').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.seatCode;
+        if (canManage) {
+          const order = { AVAILABLE: 'OCCUPIED', OCCUPIED: 'RESERVED', RESERVED: 'UNAVAILABLE', UNAVAILABLE: 'AVAILABLE' };
+          const next = order[btn.dataset.seatStatus] || 'AVAILABLE';
+          try {
+            const resp = await window.CampusTransit.apiFetch(`/api/seats/bus/${busId}/toggle/`, {
+              method: 'POST',
+              body: JSON.stringify({ seat_code: code, status: next }),
+            });
+            applyTileStyle(btn, next, false);
+            updateCounts(resp.occupancy);
+            labelEl.textContent = `Seat ${code} → ${next}`;
+            window.CampusTransit.toast(`Seat ${code} marked ${next.toLowerCase()}.`);
+          } catch (err) {
+            window.CampusTransit.toast(err.message, 'error');
+          }
+          return;
+        }
+        if (btn.dataset.seatStatus !== 'AVAILABLE') return;
+        selectedCode = code;
+        document.querySelectorAll('.seat-tile').forEach((other) => {
+          applyTileStyle(other, other.dataset.seatStatus, other.dataset.seatCode === selectedCode);
+        });
+        labelEl.textContent = `Seat ${code} (${btn.dataset.seatType})`;
+        if (bannerEl) bannerEl.setAttribute('hidden', '');
+      });
+    });
+
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', async () => {
+        if (!selectedCode) return;
+        confirmBtn.disabled = true;
+        const jDate = document.getElementById('journey-date-input')?.value || '';
+        try {
+          const resp = await window.CampusTransit.apiFetch(`/api/seats/bus/${busId}/reserve/`, {
+            method: 'POST',
+            body: JSON.stringify({
+              seat_code: selectedCode,
+              pickup_stop_id: pickupId,
+              destination_stop_id: {{ destination.id|default:'null' }},
+              journey_date: jDate,
+            }),
+          });
+          confirmTextEl.textContent = resp.message;
+          const rLink = document.getElementById('confirm-receipt-link');
+          if (rLink && resp.confirmation_url) rLink.href = resp.confirmation_url;
+          bannerEl.removeAttribute('hidden');
+          updateCounts(resp.occupancy);
+          await refreshFloorPlan();
+          window.CampusTransit.toast(resp.message);
+        } catch (err) {
+          window.CampusTransit.toast(err.message, 'error');
+          await refreshFloorPlan();
+        } finally {
+          confirmBtn.disabled = false;
+        }
+      });
+    }
+
+    // Live WebSocket updates for this bus
+    window.CampusTransit.connectSocket(`/ws/tracking/bus/${busId}/`, (msg) => {
+      if (msg.type === 'seat_update') refreshFloorPlan();
+    });
+  })();
+</script>
+{% endblock %}

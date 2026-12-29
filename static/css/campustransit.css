@@ -1,0 +1,204 @@
+/* CampusTransit — College Bus Design System */
+:root {
+  --ct-primary: #004349;
+  --ct-primary-container: #0D5C63;
+  --ct-on-primary-container: #90D2DA;
+  --ct-secondary: #765934;
+  --ct-tertiary-container: #784722;
+  --ct-on-tertiary-container: #FCB88A;
+  --ct-success: #006D3D;
+  --ct-success-container: #D1FAE5;
+  --ct-on-success-container: #065F46;
+  --ct-warning: #9A5B00;
+  --ct-warning-container: #FEF3C7;
+  --ct-on-warning-container: #78350F;
+  --ct-error: #BA1A1A;
+  --ct-error-container: #FFDAD6;
+  --ct-on-error-container: #93000A;
+  --ct-bg: #FCF9F3;
+  --ct-surface-low: #F6F3ED;
+  --ct-surface: #F1EEE7;
+  --ct-surface-high: #EBE8E2;
+  --ct-on-surface: #1C1C18;
+  --ct-on-surface-variant: #3F484A;
+  --ct-outline: #6F797A;
+  --ct-outline-variant: #BFC8C9;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Form controls aligned to CampusTransit tokens */
+.ct-input,
+.ct-select,
+.ct-textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--ct-outline-variant);
+  background-color: #FFFFFF;
+  color: var(--ct-on-surface);
+  font-family: "Radio Canada Big", sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 8px 12px;
+  transition: border-color 120ms ease-out, box-shadow 120ms ease-out;
+}
+
+.ct-input:focus,
+.ct-select:focus,
+.ct-textarea:focus {
+  outline: none;
+  border-color: var(--ct-primary);
+  box-shadow: 0 0 0 2px rgba(0, 67, 73, 0.14);
+}
+
+/* Leaflet overrides matching warm sand & deep teal palette */
+.leaflet-container {
+  background-color: #F6F3ED;
+  font-family: "Radio Canada Big", sans-serif;
+  z-index: 1;
+}
+
+.ct-bus-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  color: #004349;
+  border: 2px solid #004349;
+  font-family: "Spline Sans Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  transition: transform 120ms ease-out, background-color 120ms ease-out;
+  cursor: pointer;
+}
+
+.ct-bus-pin.selected {
+  background: #004349;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+.ct-bus-pin.stale {
+  border-color: #9A5B00;
+  color: #78350F;
+}
+
+.ct-bus-pin.offline {
+  border-color: #BA1A1A;
+  color: #93000A;
+  opacity: 0.78;
+}
+
+.ct-pickup-pin {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ct-pickup-label {
+  background: #006D3D;
+  color: #FFFFFF;
+  font-family: "Radio Canada Big", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.ct-pickup-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #006D3D;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 5px rgba(0, 109, 61, 0.22);
+}
+
+.ct-college-pin {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ct-college-label {
+  background: #765934;
+  color: #FFFFFF;
+  font-family: "Radio Canada Big", sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+}
+
+.ct-college-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #765934;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.ct-bus-marker-wrap {
+  transition: transform 600ms ease-out;
+}
+
+.ct-stop-label {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #1C1C18;
+  font-family: "Radio Canada Big", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.95), 0 -1px 3px rgba(255, 255, 255, 0.95);
+}
+
+.leaflet-tooltip.ct-stop-label::before {
+  display: none;
+}
+
+/* Modal dialog styling */
+dialog.ct-modal {
+  border: 1px solid var(--ct-outline-variant);
+  border-radius: 12px;
+  padding: 0;
+  max-width: 560px;
+  width: calc(100% - 2rem);
+  background: #FFFFFF;
+  color: var(--ct-on-surface);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+dialog.ct-modal::backdrop {
+  background: rgba(28, 28, 24, 0.45);
+}

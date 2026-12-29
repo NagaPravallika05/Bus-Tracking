@@ -1,0 +1,88 @@
+{% extends "layouts/student_base.html" %}
+{% block title %}Booking {{ reservation.booking_code }} — College Bus{% endblock %}
+{% block page_title %}Booking Confirmation{% endblock %}
+{% block page_subtitle %}Reservation receipt and journey details for {{ reservation.booking_code }}{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[900px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <div class="p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant {% if reservation.status == 'CONFIRMED' or reservation.status == 'COMPLETED' %}bg-success-container/50{% elif reservation.status == 'CANCELLED' %}bg-light-error-container/50{% else %}bg-warning-container/50{% endif %}">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center {% if reservation.status == 'CONFIRMED' or reservation.status == 'COMPLETED' %}bg-success text-on-success{% elif reservation.status == 'CANCELLED' %}bg-light-error text-light-on-error{% else %}bg-warning text-on-warning{% endif %}">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">{% if reservation.status == 'CANCELLED' %}cancel{% else %}check_circle{% endif %}</span>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-light-on-surface-variant">Booking Status: {{ reservation.get_status_display }}</p>
+          <h2 class="font-headline text-headline-md text-light-on-surface font-mono">{{ reservation.booking_code }}</h2>
+        </div>
+      </div>
+      <span class="font-mono text-mono-md text-light-on-surface">{{ reservation.journey_date|date:"M d, Y" }}</span>
+    </div>
+
+    <div class="p-gutter-lg grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Student ID</p>
+        <p class="font-mono text-mono-md text-light-on-surface">{{ reservation.student.student_id }} · {{ reservation.student.user.display_name }}</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Bus &amp; Registration</p>
+        <p class="font-mono text-mono-md text-light-on-surface">{{ reservation.bus.name }} ({{ reservation.bus.registration_number }})</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Selected Seat</p>
+        <p class="font-headline text-headline-md text-light-primary font-mono">Seat {{ reservation.seat.seat_code }} ({{ reservation.seat.get_seat_type_display }})</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Route</p>
+        <p class="font-title text-title-md text-light-on-surface">{% if reservation.route %}{{ reservation.route.display_title }}{% else %}—{% endif %}</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Pickup Point</p>
+        <p class="font-title text-title-md text-light-on-surface">{{ reservation.pickup_stop.name|default:"Default stop" }}</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Destination</p>
+        <p class="font-title text-title-md text-light-on-surface">{{ reservation.destination_stop.name|default:college_name }}</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Booking Date</p>
+        <p class="font-mono text-mono-sm text-light-on-surface">{{ reservation.created_at|date:"M d, Y · h:i A" }}</p>
+      </div>
+      <div class="p-3 rounded bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-sm text-light-on-surface-variant">Journey Date</p>
+        <p class="font-mono text-mono-sm text-light-on-surface">{{ reservation.journey_date|date:"M d, Y" }}</p>
+      </div>
+    </div>
+
+    <div class="px-gutter-lg pb-gutter-lg flex flex-wrap items-center gap-gutter-sm">
+      <a href="{% url 'live_tracking' %}?bus={{ reservation.bus_id }}{% if reservation.route_id %}&route={{ reservation.route_id }}{% endif %}" class="px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Track Bus Live</a>
+      <a href="{% url 'my_bookings' %}" class="px-gutter-md py-2.5 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">All My Bookings</a>
+      {% if reservation.is_cancellable %}
+      <form method="post" class="ml-auto" onsubmit="return confirm('Cancel this reservation and release Seat {{ reservation.seat.seat_code }}?');">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="cancel">
+        <button type="submit" class="px-gutter-md py-2.5 rounded border border-light-error text-light-error hover:bg-light-error-container font-label text-label-lg">Cancel Booking</button>
+      </form>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Audit History -->
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+    <h3 class="font-headline text-headline-md mb-3">Booking Timeline</h3>
+    <ol class="divide-y divide-light-outline-variant">
+      {% for h in reservation.history.all %}
+      <li class="py-2.5 flex items-center justify-between gap-2 text-body-sm">
+        <div>
+          <span class="font-label text-label-md text-light-on-surface">{{ h.get_action_display }}</span>
+          {% if h.note %}<span class="text-light-on-surface-variant"> — {{ h.note }}</span>{% endif %}
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant shrink-0">{{ h.created_at|date:"M d, h:i A" }}</span>
+      </li>
+      {% empty %}
+      <li class="py-2 text-body-sm text-light-on-surface-variant">No timeline entries yet.</li>
+      {% endfor %}
+    </ol>
+  </section>
+</main>
+{% endblock %}

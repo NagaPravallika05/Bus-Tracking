@@ -1,0 +1,299 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}Manage Routes & Stops — Admin Console{% endblock %}
+{% block page_title %}Routes &amp; Bus Stops{% endblock %}
+{% block page_subtitle %}Configure Tadepalligudem &amp; surrounding village routes, ordered pickup stops, and exact map coordinates{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <!-- Interactive Stop Coordinate Picker (Tadepalligudem & Surrounding Villages) -->
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <div class="px-gutter-lg py-3 border-b border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Map Coordinate Picker &amp; Geocoding Search</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Search real villages/landmarks around Tadepalligudem (OpenStreetMap Nominatim) or click the map to verify exact coordinates.</p>
+        </div>
+        <span id="picker-coords-readout" class="font-mono text-mono-sm px-2.5 py-1 rounded bg-light-surface-container text-light-primary">Click map to pick coordinates</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="geocode-query" type="text" placeholder="Search e.g. Pentapadu, Padala, Tadepalligudem Bus Station..." class="ct-input flex-1 min-w-[240px]">
+        <button type="button" id="geocode-btn" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Search Location</button>
+      </div>
+      <div id="geocode-results" hidden class="flex flex-col gap-1 max-h-40 overflow-y-auto pt-1"></div>
+    </div>
+    <div id="picker-map" class="w-full h-[300px]"></div>
+  </section>
+
+  <!-- Existing Routes -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+    {% for route in routes %}
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">{{ route.display_title }}</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">
+            {{ route.buses.count }} assigned buses · {{ route.route_stops.count }} stops
+            {% if route.estimated_distance_km %} · {{ route.estimated_distance_km }} km{% endif %}
+            {% if route.estimated_duration_min %} (~{{ route.estimated_duration_min }} min){% endif %}
+            {% if not route.is_active %} · <span class="text-light-error font-medium">Inactive</span>{% endif %}
+          </p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="verify_route_geometry">
+            <input type="hidden" name="route_id" value="{{ route.id }}">
+            <button type="submit" class="px-2 py-1 rounded border border-light-outline-variant text-light-primary font-label text-label-sm hover:border-light-primary">Verify Road</button>
+          </form>
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="toggle_route_active">
+            <input type="hidden" name="route_id" value="{{ route.id }}">
+            <button type="submit" class="px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm">{% if route.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+          </form>
+          <form method="post" onsubmit="return confirm('Delete route {{ route.route_code }}?');">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_route">
+            <input type="hidden" name="route_id" value="{{ route.id }}">
+            <button type="submit" class="font-label text-label-sm text-light-error hover:underline">Delete</button>
+          </form>
+        </div>
+      </div>
+      <ol class="divide-y divide-light-outline-variant border-t border-light-outline-variant">
+        {% for rs in route.ordered_stops %}
+        <li class="py-2 flex items-center justify-between gap-2 text-body-sm">
+          <span class="flex items-center gap-2 min-w-0">
+            <span class="w-5 h-5 rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm flex items-center justify-center shrink-0">{{ rs.sequence_order }}</span>
+            <span class="font-title text-title-md truncate">{{ rs.stop.name }}</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant">+{{ rs.scheduled_offset_minutes }}m</span>
+            {% if rs.stop.is_verified %}<span class="px-1.5 py-0.5 rounded bg-success-container text-on-success-container font-label text-[11px]">Verified</span>{% endif %}
+          </span>
+          <div class="flex items-center gap-1 shrink-0">
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="move_stop">
+              <input type="hidden" name="route_stop_id" value="{{ rs.id }}">
+              <input type="hidden" name="direction" value="up">
+              <button type="submit" title="Move up" class="px-1.5 py-0.5 rounded border border-light-outline-variant text-xs">↑</button>
+            </form>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="move_stop">
+              <input type="hidden" name="route_stop_id" value="{{ rs.id }}">
+              <input type="hidden" name="direction" value="down">
+              <button type="submit" title="Move down" class="px-1.5 py-0.5 rounded border border-light-outline-variant text-xs">↓</button>
+            </form>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="unlink_stop">
+              <input type="hidden" name="route_stop_id" value="{{ rs.id }}">
+              <button type="submit" class="text-light-error font-label text-label-sm hover:underline ml-1">Remove</button>
+            </form>
+          </div>
+        </li>
+        {% endfor %}
+      </ol>
+    </article>
+    {% endfor %}
+  </section>
+
+  <!-- Forms Row -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <h2 class="font-headline text-headline-md mb-3">Add Route</h2>
+      <form method="post" class="flex flex-col gap-2.5">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_route">
+        {% for f in route_form %}
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-sm">{{ f.label }}</label>
+          {% if f.field.widget.input_type == 'checkbox' %}
+            <input type="checkbox" name="{{ f.name }}" {% if f.value %}checked{% endif %} class="rounded">
+          {% else %}
+            <input type="text" name="{{ f.name }}" value="{{ f.value|default:'' }}" class="ct-input">
+          {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="mt-2 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Create Route</button>
+      </form>
+    </section>
+
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <h2 class="font-headline text-headline-md mb-3">Add Bus Stop</h2>
+      <form method="post" class="flex flex-col gap-2.5">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_stop">
+        {% for f in stop_form %}
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-sm">{{ f.label }}</label>
+          {% if f.field.widget.input_type == 'checkbox' %}
+            <input type="checkbox" name="{{ f.name }}" {% if f.value %}checked{% endif %} class="rounded">
+          {% else %}
+            <input type="{% if f.name == 'latitude' or f.name == 'longitude' %}number{% else %}text{% endif %}" id="stop-{{ f.name }}" step="0.000001" name="{{ f.name }}" value="{{ f.value|default:'' }}" class="ct-input">
+          {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="mt-2 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Create Stop</button>
+      </form>
+    </section>
+
+    <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <h2 class="font-headline text-headline-md mb-3">Assign Stop to Route</h2>
+      <form method="post" class="flex flex-col gap-2.5">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="link_stop">
+        {% for f in route_stop_form %}
+        <div class="flex flex-col gap-1">
+          <label class="font-label text-label-sm">{{ f.label }}</label>
+          {% if f.field.widget.input_type == 'select' %}
+            <select name="{{ f.name }}" class="ct-select">
+              {% for val, txt in f.field.choices %}<option value="{{ val }}">{{ txt }}</option>{% endfor %}
+            </select>
+          {% else %}
+            <input type="number" step="0.1" name="{{ f.name }}" value="{{ f.value|default:1 }}" class="ct-input">
+          {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="mt-2 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Link Stop</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Pickup Stops Registry (Verify / Activate / Deactivate) -->
+  <section class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+    <div class="px-gutter-lg py-4 border-b border-light-outline-variant flex items-center justify-between">
+      <div>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Configured Pickup Stops</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Verify real-world Tadepalligudem &amp; surrounding village locations before activating them for student routes.</p>
+      </div>
+      <span class="font-mono text-mono-sm text-light-on-surface-variant">{{ stops|length }} stops</span>
+    </div>
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Code</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Stop / Landmark</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Coordinates</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for s in stops %}
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ s.code }}</td>
+          <td class="px-gutter-md py-3">
+            <p class="font-title text-title-md">{{ s.name }}</p>
+            {% if s.landmark %}<p class="text-body-sm text-light-on-surface-variant">{{ s.landmark }}</p>{% endif %}
+          </td>
+          <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ s.latitude }}, {{ s.longitude }}</td>
+          <td class="px-gutter-md py-3">
+            <div class="flex flex-wrap gap-1">
+              <span class="px-2 py-0.5 rounded-full font-label text-label-sm {% if s.is_verified %}bg-success-container text-on-success-container{% else %}bg-warning-container text-on-warning-container{% endif %}">{% if s.is_verified %}Verified{% else %}Unverified{% endif %}</span>
+              <span class="px-2 py-0.5 rounded-full font-label text-label-sm {% if s.is_active %}bg-light-surface-container text-light-on-surface{% else %}bg-light-error-container text-light-on-error-container{% endif %}">{% if s.is_active %}Active{% else %}Inactive{% endif %}</span>
+            </div>
+          </td>
+          <td class="px-gutter-md py-3 text-right whitespace-nowrap">
+            <form method="post" class="inline mr-2">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="toggle_stop_verified">
+              <input type="hidden" name="stop_id" value="{{ s.id }}">
+              <button type="submit" class="font-label text-label-sm text-light-primary hover:underline">{% if s.is_verified %}Unverify{% else %}Verify{% endif %}</button>
+            </form>
+            <form method="post" class="inline mr-2">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="toggle_stop_active">
+              <input type="hidden" name="stop_id" value="{{ s.id }}">
+              <button type="submit" class="font-label text-label-sm text-warning hover:underline">{% if s.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+            </form>
+            <form method="post" class="inline" onsubmit="return confirm('Delete stop {{ s.name }}?');">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete_stop">
+              <input type="hidden" name="stop_id" value="{{ s.id }}">
+              <button type="submit" class="font-label text-label-sm text-light-error hover:underline">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="px-gutter-md py-6 text-center font-body text-body-sm text-light-on-surface-variant">No pickup stops configured yet. Use the Geocoding Search or Map Picker above to add verified Tadepalligudem &amp; surrounding village stops.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const center = [{{ college_lat }}, {{ college_lng }}];
+    const map = L.map('picker-map', { minZoom: 5, maxZoom: 19 }).setView(center, 11);
+    const tileUrl = '{{ map_tile_url|escapejs }}';
+    const tileOpts = { maxZoom: 19, attribution: '{{ map_tile_attribution|escapejs }}', crossOrigin: true };
+    if (tileUrl.includes('{s}')) tileOpts.subdomains = '{{ map_tile_subdomains|escapejs }}' || 'abc';
+    L.tileLayer(tileUrl, tileOpts).addTo(map);
+
+    let marker = null;
+    map.on('click', (e) => {
+      const lat = e.latlng.lat.toFixed(6);
+      const lng = e.latlng.lng.toFixed(6);
+      const latInput = document.getElementById('stop-latitude');
+      const lngInput = document.getElementById('stop-longitude');
+      if (latInput) latInput.value = lat;
+      if (lngInput) lngInput.value = lng;
+      document.getElementById('picker-coords-readout').textContent = `Selected: ${lat}, ${lng}`;
+      if (marker) marker.setLatLng(e.latlng);
+      else marker = L.marker(e.latlng).addTo(map);
+    });
+
+    // Nominatim geocoding search (scoped to Tadepalligudem / West Godavari, Andhra Pradesh, India)
+    const searchBtn = document.getElementById('geocode-btn');
+    const searchInput = document.getElementById('geocode-query');
+    const resultsEl = document.getElementById('geocode-results');
+    async function runGeocode() {
+      const q = (searchInput.value || '').trim();
+      if (q.length < 2) return;
+      resultsEl.innerHTML = '<p class="text-body-sm text-light-on-surface-variant px-2 py-1">Searching OpenStreetMap Nominatim...</p>';
+      resultsEl.removeAttribute('hidden');
+      try {
+        const data = await window.CampusTransit.apiFetch(`/api/routes/geocode/?q=${encodeURIComponent(q)}`);
+        resultsEl.innerHTML = '';
+        if (!data.results.length) {
+          resultsEl.innerHTML = '<p class="text-body-sm text-light-on-surface-variant px-2 py-1">No matching places found.</p>';
+          return;
+        }
+        data.results.forEach((item) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'text-left px-3 py-1.5 rounded border border-light-outline-variant bg-white hover:border-light-primary text-body-sm flex items-center justify-between gap-2';
+          btn.innerHTML = `<span class="truncate"><b>${item.name}</b> — ${item.display_name}</span><span class="font-mono text-mono-sm text-light-primary shrink-0">${item.lat.toFixed(5)}, ${item.lng.toFixed(5)}</span>`;
+          btn.addEventListener('click', () => {
+            document.getElementById('stop-latitude').value = item.lat.toFixed(6);
+            document.getElementById('stop-longitude').value = item.lng.toFixed(6);
+            const nameInput = document.getElementById('stop-name');
+            if (nameInput && !nameInput.value) nameInput.value = item.name;
+            const shortInput = document.getElementById('stop-short_name');
+            if (shortInput && !shortInput.value) shortInput.value = item.name.slice(0, 35);
+            document.getElementById('picker-coords-readout').textContent = `Selected: ${item.lat.toFixed(6)}, ${item.lng.toFixed(6)}`;
+            const ll = [item.lat, item.lng];
+            map.setView(ll, 15, { animate: true });
+            if (marker) marker.setLatLng(ll);
+            else marker = L.marker(ll).addTo(map);
+            resultsEl.setAttribute('hidden', '');
+          });
+          resultsEl.appendChild(btn);
+        });
+      } catch (err) {
+        resultsEl.innerHTML = `<p class="text-body-sm text-light-error px-2 py-1">${err.message}</p>`;
+      }
+    }
+    searchBtn.addEventListener('click', runGeocode);
+    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runGeocode(); } });
+  })();
+</script>
+{% endblock %}

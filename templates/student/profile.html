@@ -1,0 +1,144 @@
+{% extends "layouts/student_base.html" %}
+{% block title %}My Profile — College Bus{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block page_subtitle %}Manage your commute defaults, seat selections, and journey history{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <!-- Profile Form (7 cols) -->
+    <section class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+        <div class="w-14 h-14 rounded-full bg-light-secondary text-light-on-secondary flex items-center justify-center font-headline text-headline-md shrink-0">
+          {{ user.initials }}
+        </div>
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">{{ user.display_name }}</h2>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant">
+            {% if profile %}{{ profile.student_id }} · {{ profile.department }} · Year {{ profile.year_of_study }}{% else %}{{ user.get_role_display }}{% endif %}
+          </p>
+        </div>
+      </div>
+
+      {% if form %}
+      <form method="post" class="flex flex-col gap-gutter-md">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          {% for field in form %}
+          <div class="flex flex-col gap-1">
+            <label for="{{ field.id_for_label }}" class="font-label text-label-md text-light-on-surface">{{ field.label }}</label>
+            {% if field.field.widget.input_type == 'select' %}
+              <select name="{{ field.name }}" id="{{ field.id_for_label }}" {% if field.field.disabled %}disabled{% endif %} class="ct-select {% if field.field.disabled %}opacity-70 cursor-not-allowed{% endif %}">
+                {% for val, text in field.field.choices %}
+                <option value="{{ val }}" {% if field.value|stringformat:"s" == val|stringformat:"s" %}selected{% endif %}>{{ text }}</option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <input type="{% if field.name == 'email' %}email{% elif field.name == 'year_of_study' %}number{% else %}text{% endif %}" name="{{ field.name }}" id="{{ field.id_for_label }}" value="{{ field.value|default:'' }}" {% if field.field.disabled %}disabled{% endif %} class="ct-input">
+            {% endif %}
+            {% if field.help_text %}
+            <span class="font-body text-body-sm text-light-on-surface-variant">{{ field.help_text }}</span>
+            {% endif %}
+            {% if field.errors %}
+            <span class="font-body text-body-sm text-light-error">{{ field.errors|striptags }}</span>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <div class="flex items-center gap-gutter-sm pt-2">
+          <button type="submit" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Save Changes</button>
+          <a href="{% url 'logout' %}" class="px-gutter-md py-2 rounded border border-light-outline-variant text-light-error hover:bg-light-error-container font-label text-label-lg">Sign Out</a>
+        </div>
+      </form>
+      {% endif %}
+    </section>
+
+    <!-- Active Reservations & Pickup Change Requests (5 cols) -->
+    <aside class="lg:col-span-5 flex flex-col gap-gutter-lg">
+      {% if profile and profile.is_pickup_locked %}
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Request Pickup Location Change</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant">
+          Approved stop: <b>{{ profile.default_pickup_stop.name }}</b>. Changes require Head of Bus Department approval and fee recalculation.
+        </p>
+        <form method="post" class="flex flex-col gap-2">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="request_pickup_change">
+          <select name="requested_stop" required class="ct-select">
+            <option value="">Select requested pickup stop...</option>
+            {% for s in verified_stops %}
+              {% if s.id != profile.default_pickup_stop_id %}
+              <option value="{{ s.id }}">{{ s.name }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+          <input type="text" name="reason" placeholder="Reason (optional)" class="ct-input">
+          <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Submit Change Request</button>
+        </form>
+        {% for cr in change_requests %}
+        <div class="p-2.5 rounded border border-light-outline-variant bg-light-surface-container-low text-body-sm">
+          <div class="flex justify-between gap-2">
+            <span class="font-label text-light-on-surface">{{ cr.previous_stop.label }} → {{ cr.requested_stop.label }}</span>
+            <span class="font-label text-label-sm text-light-primary">{{ cr.get_status_display }}</span>
+          </div>
+          <p class="font-mono text-mono-sm text-light-on-surface-variant">Fee: INR {{ cr.previous_fee }} → INR {{ cr.new_fee }} (diff {{ cr.fee_difference }})</p>
+        </div>
+        {% endfor %}
+      </section>
+      {% endif %}
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Seat Reservations</h2>
+      <div class="flex flex-col gap-2">
+        {% for res in reservations %}
+        <div class="p-3 rounded border border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-2">
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">{{ res.bus.name }} · Seat {{ res.seat.seat_code }}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">{{ res.pickup_stop.name|default:'Default stop' }} · {{ res.created_at|date:'M d, h:i A' }}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full font-label text-label-sm {% if res.status == 'CONFIRMED' %}bg-success-container text-on-success-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">{{ res.get_status_display }}</span>
+        </div>
+        {% empty %}
+        <p class="font-body text-body-sm text-light-on-surface-variant">No seat selections yet. Visit <a href="{% url 'seat_availability' %}" class="text-light-primary hover:underline">Seat Availability</a> to pick a seat.</p>
+        {% endfor %}
+      </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Journey History Table -->
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <div class="px-gutter-lg py-4 border-b border-light-outline-variant">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Recent Commute Activity</h2>
+    </div>
+    <div class="w-full overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Bus</th>
+            <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Route</th>
+            <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Pickup → Destination</th>
+            <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Seat</th>
+            <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md">Status</th>
+            <th class="px-gutter-md py-3 text-light-on-surface-variant font-label text-label-md text-right">Updated</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          {% for j in journeys %}
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-gutter-md py-3 font-mono text-mono-md">{{ j.bus.bus_code }}</td>
+            <td class="px-gutter-md py-3 font-body text-body-md">{{ j.bus.assigned_route.route_code|default:'—' }}</td>
+            <td class="px-gutter-md py-3 font-body text-body-md">{{ j.pickup_stop.label|default:'—' }} → {{ j.destination_stop.label|default:'—' }}</td>
+            <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ j.seat_code|default:'—' }}</td>
+            <td class="px-gutter-md py-3"><span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm">{{ j.get_status_display }}</span></td>
+            <td class="px-gutter-md py-3 text-right font-mono text-mono-sm text-light-on-surface-variant">{{ j.updated_at|timesince }} ago</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="px-gutter-md py-6 text-center font-body text-body-sm text-light-on-surface-variant">No recent journeys recorded yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}

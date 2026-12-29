@@ -1,0 +1,162 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}Live Fleet Tracking — Admin Console{% endblock %}
+{% block page_title %}Live Fleet Tracking{% endblock %}
+{% block page_subtitle %}Real-time GPS positions, road geometry, and multi-origin routes around Tadepalligudem{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+    <section class="xl:col-span-8 bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden relative">
+      <div id="admin-map" class="w-full h-[520px]"></div>
+      <div id="admin-tile-err" hidden class="absolute top-3 left-3 z-[400] px-3 py-2 rounded-md bg-warning-container text-on-warning-container border border-warning text-label-sm">
+        Some map tiles failed to load. Routes and live buses remain visible.
+      </div>
+      <button type="button" id="admin-recenter" title="Fit all routes & buses" class="absolute bottom-4 right-4 z-[400] w-9 h-9 rounded bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex items-center justify-center hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[18px]">my_location</span>
+      </button>
+    </section>
+
+    <aside class="xl:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col gap-3 max-h-[520px] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md">Fleet Feed</h2>
+        <span id="admin-ws-status" class="font-label text-label-sm text-light-on-surface-variant">Connecting...</span>
+      </div>
+      {% for item in bus_items %}
+      <button type="button" data-focus-bus="{{ item.bus.id }}" class="w-full text-left p-3 rounded border border-light-outline-variant bg-light-surface-container-low hover:border-light-primary flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p class="font-mono text-mono-md text-light-on-surface truncate">{{ item.bus.display_label }} · {{ item.bus.assigned_route.route_code|default:'—' }}</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant truncate">{{ item.bus.assigned_area|default:"Area unset" }} · {{ item.bus.assigned_driver.user.display_name|default:"No driver" }}</p>
+          <p class="font-body text-[11px] text-light-on-surface-variant">{{ item.bus.available_seats }} seats open · {{ item.trip_status|title }}{% if item.is_simulated %} (SIM){% endif %}</p>
+        </div>
+        <span class="px-2 py-0.5 rounded-full font-label text-label-sm shrink-0 {% if item.trip_status == 'PAUSED' %}bg-warning-container text-on-warning-container{% elif item.freshness == 'live' %}bg-success-container text-on-success-container{% elif item.freshness == 'stale' %}bg-warning-container text-on-warning-container{% else %}bg-light-error-container text-light-on-error-container{% endif %}">
+          {% if item.trip_status == 'PAUSED' %}PAUSED{% else %}{{ item.freshness|upper }}{% endif %}
+        </span>
+      </button>
+      {% endfor %}
+    </aside>
+  </div>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    const collegeDefault = { name: '{{ college_name|escapejs }}', lat: {{ college_lat }}, lng: {{ college_lng }} };
+    const tileUrl = '{{ map_tile_url|escapejs }}';
+    const tileAttribution = '{{ map_tile_attribution|escapejs }}';
+    const tileApiKey = '{{ map_tile_api_key|escapejs }}';
+    const tileSubdomains = '{{ map_tile_subdomains|escapejs }}';
+
+    const map = L.map('admin-map', { minZoom: 5, maxZoom: 19 }).setView([collegeDefault.lat, collegeDefault.lng], 12);
+    const tileOpts = { maxZoom: 19, attribution: tileAttribution, crossOrigin: true };
+    if (tileUrl.includes('{s}')) tileOpts.subdomains = tileSubdomains || 'abc';
+    if (tileApiKey && tileUrl.includes('{apikey}')) tileOpts.apikey = tileApiKey;
+
+    let errs = 0;
+    L.tileLayer(tileUrl, tileOpts)
+      .on('tileerror', () => { if (++errs >= 3) document.getElementById('admin-tile-err').removeAttribute('hidden'); })
+      .addTo(map);
+
+    const markers = {};
+    const bounds = [];
+
+    function fitAll() {
+      if (bounds.length >= 2) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
+      else if (bounds.length === 1) map.setView(bounds[0], 13);
+      else map.setView([collegeDefault.lat, collegeDefault.lng], 12);
+    }
+    document.getElementById('admin-recenter').addEventListener('click', fitAll);
+
+    function pinIcon(bus) {
+      return L.divIcon({
+        className: 'ct-bus-marker-wrap',
+        html: `<div class="ct-bus-pin ${bus.freshness === 'stale' ? 'stale' : (bus.freshness === 'offline' ? 'offline' : '')}"><span>${bus.bus_code}${bus.is_simulated ? ' *' : ''}</span></div>`,
+        iconSize: [78, 26],
+        iconAnchor: [39, 13],
+      });
+    }
+
+    function popupHtml(bus) {
+      const updated = bus.recorded_at ? window.CampusTransit.formatAgo(bus.recorded_at) : 'No signal';
+      return `<b>${bus.bus_name || bus.bus_code}</b> (${bus.registration_number || ''})<br>Route: ${bus.route_code || '—'}<br>${bus.available_seats}/${bus.total_seats} seats open<br>Updated: ${updated}<br>${bus.is_simulated ? '<span style="color:#9A5B00;font-weight:600">Simulated GPS</span>' : '<span style="color:#006D3D;font-weight:600">Live GPS</span>'}`;
+    }
+
+    window.CampusTransit.apiFetch('/api/tracking/live/').then((data) => {
+      const college = data.college || collegeDefault;
+      const collegeIcon = L.divIcon({
+        className: '',
+        html: `<div class="ct-college-pin"><span class="ct-college-label">College</span><span class="ct-college-badge"><span class="material-symbols-outlined" style="font-size:14px">school</span></span></div>`,
+        iconSize: [64, 42],
+        iconAnchor: [32, 34],
+      });
+      L.marker([college.lat, college.lng], { icon: collegeIcon }).addTo(map).bindPopup(`<b>${college.name}</b>`);
+      bounds.push([college.lat, college.lng]);
+
+      const seenStops = new Set();
+      data.routes.forEach((route) => {
+        const pts = (route.geometry && route.geometry.length >= 2)
+          ? route.geometry
+          : route.stops.map((s) => [s.lat, s.lng]);
+        if (pts.length >= 2) {
+          L.polyline(pts, { color: route.color_hex || '#0D5C63', weight: 4.5, opacity: 0.88 }).addTo(map).bindPopup(`<b>${route.title}</b>`);
+          pts.forEach((p) => bounds.push(p));
+        }
+        route.stops.forEach((s) => {
+          bounds.push([s.lat, s.lng]);
+          if (seenStops.has(s.id)) return;
+          seenStops.add(s.id);
+          L.circleMarker([s.lat, s.lng], { radius: 5, fillColor: '#FFF', color: route.color_hex || '#0D5C63', weight: 2, fillOpacity: 1 })
+            .addTo(map)
+            .bindPopup(`<b>${s.name}</b><br>Routes: ${(s.shared_routes || []).join(', ')}`);
+        });
+      });
+
+      data.buses.forEach((bus) => {
+        if (bus.latitude != null) {
+          bounds.push([bus.latitude, bus.longitude]);
+          markers[bus.bus_id] = L.marker([bus.latitude, bus.longitude], { icon: pinIcon(bus) })
+            .addTo(map)
+            .bindPopup(popupHtml(bus));
+        }
+      });
+      fitAll();
+    });
+
+    document.querySelectorAll('[data-focus-bus]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = markers[Number(btn.dataset.focusBus)];
+        if (m) {
+          map.setView(m.getLatLng(), 14, { animate: true });
+          m.openPopup();
+        }
+      });
+    });
+
+    const wsEl = document.getElementById('admin-ws-status');
+    window.CampusTransit.connectSocket(
+      '/ws/tracking/',
+      (msg) => {
+        if (msg.type === 'location_update' && msg.data && msg.data.latitude != null) {
+          const b = msg.data;
+          if (markers[b.bus_id]) {
+            markers[b.bus_id].setLatLng([b.latitude, b.longitude]).setIcon(pinIcon(b)).setPopupContent(popupHtml(b));
+          } else {
+            markers[b.bus_id] = L.marker([b.latitude, b.longitude], { icon: pinIcon(b) }).addTo(map).bindPopup(popupHtml(b));
+          }
+        }
+      },
+      (status) => {
+        wsEl.textContent = status === 'connected' ? 'Live' : 'Reconnecting...';
+        wsEl.className = 'font-label text-label-sm ' + (status === 'connected' ? 'text-success' : 'text-warning');
+      }
+    );
+
+    window.addEventListener('resize', () => map.invalidateSize());
+  })();
+</script>
+{% endblock %}

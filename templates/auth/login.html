@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+{% block title %}Sign In — College Bus Smart Transit{% endblock %}
+{% block body %}
+<div class="min-h-screen bg-light-surface flex flex-col justify-center items-center p-gutter-md">
+  <div class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm overflow-hidden">
+    <div class="bg-light-primary text-light-on-primary p-gutter-lg flex items-center gap-gutter-sm">
+      <div class="w-10 h-10 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">directions_bus</span>
+      </div>
+      <div>
+        <h1 class="font-headline text-headline-md leading-tight">College Bus</h1>
+        <p class="font-label text-label-sm text-light-on-primary-container">Tadepalligudem · Smart Transit Portal</p>
+      </div>
+    </div>
+
+    <form method="post" class="p-gutter-lg flex flex-col gap-gutter-md">
+      {% csrf_token %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <input type="hidden" id="role-input" name="role" value="{{ selected_role|default:'STUDENT' }}">
+
+      <div class="flex flex-col gap-1">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Sign in to your portal</h2>
+        <p id="role-helper" class="font-body text-body-sm text-light-on-surface-variant">Students sign in with their college email or Student ID &amp; password.</p>
+      </div>
+
+      <!-- 3-Role Selector Tabs -->
+      <div class="grid grid-cols-3 gap-1 p-1 rounded bg-light-surface-container-low border border-light-outline-variant" role="tablist" aria-label="Select Role">
+        <button type="button" data-role="STUDENT" class="role-tab py-2 rounded font-label text-label-sm transition-colors">Student</button>
+        <button type="button" data-role="DRIVER" class="role-tab py-2 rounded font-label text-label-sm transition-colors">Driver</button>
+        <button type="button" data-role="ADMIN" class="role-tab py-2 rounded font-label text-label-sm transition-colors">Dept Head</button>
+      </div>
+
+      {% if error %}
+      <div class="p-3 rounded bg-light-error-container text-light-on-error-container border border-light-error font-label text-label-md flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+
+      {% if messages %}
+        {% for message in messages %}
+        <div class="p-3 rounded border font-label text-label-md flex items-center gap-2 {% if message.tags == 'error' %}bg-light-error-container text-light-on-error-container border-light-error{% elif message.tags == 'warning' %}bg-warning-container text-on-warning-container border-warning{% else %}bg-success-container text-on-success-container border-success{% endif %}">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+          <span>{{ message }}</span>
+        </div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="flex flex-col gap-1.5">
+        <label id="identifier-label" for="identifier" class="font-label text-label-md text-light-on-surface">College Email or Student ID</label>
+        <input id="identifier" name="identifier" type="text" required autofocus autocomplete="username" placeholder="student@college.edu or STU-001" class="ct-input">
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="password" class="font-label text-label-md text-light-on-surface">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Enter your password" class="ct-input">
+      </div>
+
+      <div class="flex items-center justify-between gap-2 text-body-sm">
+        <label class="inline-flex items-center gap-2 cursor-pointer text-light-on-surface">
+          <input type="checkbox" name="remember_me" value="1" class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+          <span class="font-label text-label-sm">Remember me</span>
+        </label>
+        <a href="{% url 'password_reset' %}" class="font-label text-label-sm text-light-primary hover:underline">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change">
+        <span>Sign In</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+
+      <p id="register-link" class="text-center font-body text-body-sm text-light-on-surface-variant">
+        New student?
+        <a href="{% url 'register' %}" class="font-label text-light-primary hover:underline">Create a new account</a>
+      </p>
+    </form>
+
+    {% if demo_login_enabled %}
+    <div class="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-label text-label-sm text-light-on-surface">Demo Quick Login</span>
+        <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Dev Only · Off in Prod</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <form method="post" action="{% url 'demo_login' 'student' %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full py-1.5 px-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-on-surface transition-colors">
+            Student (Paid)
+          </button>
+        </form>
+        <form method="post" action="{% url 'demo_login' 'student_unpaid' %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full py-1.5 px-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-on-surface-variant transition-colors">
+            Student (Unpaid)
+          </button>
+        </form>
+        <form method="post" action="{% url 'demo_login' 'driver' %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full py-1.5 px-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-on-surface transition-colors">
+            Driver (Bus 1)
+          </button>
+        </form>
+        <form method="post" action="{% url 'demo_login' 'admin' %}">
+          {% csrf_token %}
+          <button type="submit" class="w-full py-1.5 px-2 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-label-sm text-light-primary transition-colors">
+            Dept Head
+          </button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+  (function () {
+    const roleInput = document.getElementById('role-input');
+    const idLabel = document.getElementById('identifier-label');
+    const idInput = document.getElementById('identifier');
+    const helper = document.getElementById('role-helper');
+    const regLink = document.getElementById('register-link');
+    const tabs = document.querySelectorAll('.role-tab');
+
+    const roleMeta = {
+      STUDENT: {
+        label: 'College Email or Student ID',
+        type: 'text',
+        placeholder: 'student@college.edu or STU-001',
+        autocomplete: 'username',
+        helper: 'Students sign in with their college email or Student ID & password.',
+        showRegister: true,
+      },
+      DRIVER: {
+        label: 'Mobile Number',
+        type: 'tel',
+        placeholder: '10-digit registered mobile number',
+        autocomplete: 'tel',
+        helper: 'Drivers sign in with the mobile number assigned by the Head of Bus Dept.',
+        showRegister: false,
+      },
+      ADMIN: {
+        label: 'Head of Bus Dept Email',
+        type: 'email',
+        placeholder: 'head@college.edu',
+        autocomplete: 'email',
+        helper: 'Head of Bus Department signs in with email & password.',
+        showRegister: false,
+      },
+    };
+
+    function selectRole(role) {
+      const m = roleMeta[role] || roleMeta.STUDENT;
+      roleInput.value = role;
+      idLabel.textContent = m.label;
+      idInput.type = m.type;
+      idInput.placeholder = m.placeholder;
+      idInput.autocomplete = m.autocomplete;
+      helper.textContent = m.helper;
+      regLink.style.display = m.showRegister ? '' : 'none';
+      tabs.forEach((btn) => {
+        const active = btn.dataset.role === role;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.className = active
+          ? 'role-tab py-2 rounded font-label text-label-sm bg-light-primary text-light-on-primary transition-colors'
+          : 'role-tab py-2 rounded font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors';
+      });
+    }
+
+    tabs.forEach((btn) => btn.addEventListener('click', () => selectRole(btn.dataset.role)));
+    selectRole(roleInput.value || 'STUDENT');
+
+    // Reload if restored from browser back-forward cache so the CSRF token is always fresh.
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) window.location.reload();
+    });
+  })();
+</script>
+{% endblock %}

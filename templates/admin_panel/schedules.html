@@ -1,0 +1,71 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}Schedules — Admin Console{% endblock %}
+{% block page_title %}Schedule Management{% endblock %}
+{% block page_subtitle %}Manage daily shift schedules and monitor active trips{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <section class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Bus</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Route</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Driver</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Shift / Time</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for t in trips %}
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-3 font-mono text-mono-md">{{ t.bus.bus_code }}</td>
+          <td class="px-gutter-md py-3 font-body text-body-sm">{{ t.route.display_title }}</td>
+          <td class="px-gutter-md py-3 font-body text-body-sm">{{ t.driver.user.display_name|default:'Unassigned' }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ t.get_shift_display }} · {{ t.scheduled_start|time:"h:i A" }}–{{ t.scheduled_end|time:"h:i A" }}</td>
+          <td class="px-gutter-md py-3">
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm {% if t.status == 'ACTIVE' %}bg-success-container text-on-success-container{% elif t.status == 'DELAYED' %}bg-warning-container text-on-warning-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">{{ t.get_status_display }}{% if t.is_simulation %} (SIM){% endif %}</span>
+          </td>
+          <td class="px-gutter-md py-3 text-right">
+            <form method="post" class="inline" onsubmit="return confirm('Delete this trip?');">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete_trip">
+              <input type="hidden" name="trip_id" value="{{ t.id }}">
+              <button type="submit" class="text-light-error font-label text-label-sm hover:underline">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm max-w-3xl">
+    <h2 class="font-headline text-headline-md mb-4">Add Trip Schedule</h2>
+    <form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="add_trip">
+      {% for f in form %}
+      <div class="flex flex-col gap-1">
+        <label class="font-label text-label-sm">{{ f.label }}</label>
+        {% if f.field.widget.input_type == 'select' %}
+          <select name="{{ f.name }}" class="ct-select">
+            {% for val, txt in f.field.choices %}<option value="{{ val }}">{{ txt }}</option>{% endfor %}
+          </select>
+        {% elif f.name == 'scheduled_start' or f.name == 'scheduled_end' %}
+          <input type="time" name="{{ f.name }}" value="{{ f.value|default:'08:00' }}" class="ct-input">
+        {% elif f.name == 'delay_minutes' %}
+          <input type="number" name="{{ f.name }}" value="{{ f.value|default:0 }}" class="ct-input">
+        {% else %}
+          <input type="text" name="{{ f.name }}" value="{{ f.value|default:'' }}" class="ct-input">
+        {% endif %}
+      </div>
+      {% endfor %}
+      <div class="sm:col-span-2 pt-2">
+        <button type="submit" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Add Schedule</button>
+      </div>
+    </form>
+  </section>
+</main>
+{% endblock %}

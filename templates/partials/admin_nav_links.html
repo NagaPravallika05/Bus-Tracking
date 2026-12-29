@@ -1,0 +1,36 @@
+<a href="{% url 'admin_overview' %}" {% if active_nav == 'overview' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'overview' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+  <span>Overview</span>
+</a>
+<a href="{% url 'admin_students' %}" {% if active_nav == 'students' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'students' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+  <span>Students</span>
+</a>
+<a href="{% url 'admin_buses' %}" {% if active_nav == 'buses' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'buses' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions_bus</span>
+  <span>Buses</span>
+</a>
+<a href="{% url 'admin_routes' %}" {% if active_nav == 'routes' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'routes' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">alt_route</span>
+  <span>Routes</span>
+</a>
+<a href="{% url 'admin_bookings' %}" {% if active_nav == 'bookings' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'bookings' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+  <span>Bookings</span>
+</a>
+<a href="{% url 'admin_schedules' %}" {% if active_nav == 'schedules' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'schedules' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_clock</span>
+  <span>Schedules</span>
+</a>
+<a href="{% url 'admin_tracking' %}" {% if active_nav == 'live_tracking' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'live_tracking' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+  <span>Live Tracking</span>
+</a>
+<a href="{% url 'admin_reports' %}" {% if active_nav == 'reports' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'reports' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">assessment</span>
+  <span>Reports</span>
+</a>
+<a href="{% url 'admin_settings' %}" {% if active_nav == 'settings' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'settings' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+  <span>Settings</span>
+</a>

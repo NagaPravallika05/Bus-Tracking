@@ -1,0 +1,184 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}Manage Buses & Drivers — Admin Console{% endblock %}
+{% block page_title %}Buses &amp; Drivers{% endblock %}
+{% block page_subtitle %}Fleet CRUD, driver assignments, and real-time seat occupancy overrides{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <!-- Bus 1–60 Search & Area Filter -->
+  <form method="get" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-wrap items-center gap-gutter-sm">
+    <input type="text" name="q" value="{{ q_bus }}" placeholder="Search Bus Number (1–60) or name..." class="ct-input flex-1 min-w-[200px]">
+    <input type="text" name="area" value="{{ area_filter }}" placeholder="Filter by assigned area / village..." class="ct-input flex-1 min-w-[200px]">
+    <button type="submit" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Filter</button>
+    {% if q_bus or area_filter %}<a href="{% url 'admin_buses' %}" class="px-3 py-2 rounded border border-light-outline-variant font-label text-label-sm">Clear</a>{% endif %}
+  </form>
+
+  <!-- Fleet Table -->
+  <section class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Bus (1–60)</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Area &amp; Route</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Driver</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Seats (Occ / Res / Avail)</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for bus in buses %}
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-3">
+            <p class="font-title text-title-md text-light-on-surface">{{ bus.display_label }}</p>
+            <p class="font-mono text-mono-sm text-light-on-surface-variant">{{ bus.registration_number }}</p>
+          </td>
+          <td class="px-gutter-md py-3 font-body text-body-sm">
+            {% if bus.assigned_area %}<p class="font-label text-label-sm text-light-primary">{{ bus.assigned_area }}</p>{% endif %}
+            <p>{% if bus.assigned_route %}{{ bus.assigned_route.display_title }}{% else %}Unassigned{% endif %}</p>
+          </td>
+          <td class="px-gutter-md py-3">
+            <form method="post" class="flex items-center gap-1.5">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="assign_driver">
+              <input type="hidden" name="bus_id" value="{{ bus.id }}">
+              <select name="driver_id" class="ct-select py-1 text-body-sm w-36">
+                <option value="">Unassigned</option>
+                {% for d in drivers %}
+                <option value="{{ d.id }}" {% if bus.assigned_driver_id == d.id %}selected{% endif %}>{{ d.user.display_name }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="px-2 py-1 rounded border border-light-outline-variant font-label text-label-sm hover:border-light-primary">Save</button>
+            </form>
+          </td>
+          <td class="px-gutter-md py-3">
+            <form method="post" class="flex items-center gap-1">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="update_occupancy">
+              <input type="hidden" name="bus_id" value="{{ bus.id }}">
+              <input type="number" name="occupied_seats" min="0" max="{{ bus.total_capacity }}" value="{{ bus.occupied_seats }}" class="ct-input py-1 w-14 text-center font-mono text-mono-sm" title="Occupied">
+              <input type="number" name="reserved_seats" min="0" max="{{ bus.total_capacity }}" value="{{ bus.reserved_seats }}" class="ct-input py-1 w-14 text-center font-mono text-mono-sm" title="Reserved">
+              <span class="font-mono text-mono-sm text-success px-1">{{ bus.available_seats }}/{{ bus.total_capacity }}</span>
+              <button type="submit" class="px-2 py-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Set</button>
+            </form>
+          </td>
+          <td class="px-gutter-md py-3">
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm {% if bus.status_variant == 'success' %}bg-success-container text-on-success-container{% elif bus.status_variant == 'warning' %}bg-warning-container text-on-warning-container{% elif bus.status_variant == 'error' %}bg-light-error-container text-light-on-error-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">{{ bus.display_status }}</span>
+          </td>
+          <td class="px-gutter-md py-3 text-right whitespace-nowrap">
+            <a href="?edit={{ bus.id }}#add-bus" class="font-label text-label-md text-light-primary hover:underline mr-2">Edit</a>
+            <form method="post" class="inline mr-2">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="toggle_bus_active">
+              <input type="hidden" name="bus_id" value="{{ bus.id }}">
+              <button type="submit" class="font-label text-label-md text-warning hover:underline">{% if bus.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+            </form>
+            <form method="post" class="inline" onsubmit="return confirm('Delete bus {{ bus.bus_code }}?');">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="delete_bus">
+              <input type="hidden" name="bus_id" value="{{ bus.id }}">
+              <button type="submit" class="font-label text-label-md text-light-error hover:underline">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Add / Edit Bus + Add Driver -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+    <section id="add-bus" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface mb-4">{% if edit_bus %}Edit Bus {{ edit_bus.bus_code }}{% else %}Add New Bus{% endif %}</h2>
+      <form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_bus">
+        {% if edit_bus %}<input type="hidden" name="bus_id" value="{{ edit_bus.id }}">{% endif %}
+        {% for field in bus_form %}
+        <div class="flex flex-col gap-1 {% if field.name == 'is_active' %}sm:col-span-2 flex-row items-center gap-2{% endif %}">
+          <label for="{{ field.id_for_label }}" class="font-label text-label-sm text-light-on-surface">{{ field.label }}</label>
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <input type="checkbox" name="{{ field.name }}" id="{{ field.id_for_label }}" {% if field.value %}checked{% endif %} class="rounded border-light-outline-variant text-light-primary">
+          {% elif field.field.widget.input_type == 'select' %}
+            <select name="{{ field.name }}" id="{{ field.id_for_label }}" class="ct-select">
+              {% for val, txt in field.field.choices %}
+              <option value="{{ val }}" {% if field.value|stringformat:"s" == val|stringformat:"s" %}selected{% endif %}>{{ txt }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input type="{% if field.name == 'bus_number' or field.name == 'total_capacity' or field.name == 'delay_minutes' %}number{% else %}text{% endif %}" {% if field.name == 'bus_number' %}min="1" max="60"{% endif %} name="{{ field.name }}" id="{{ field.id_for_label }}" value="{{ field.value|default:'' }}" class="ct-input">
+          {% endif %}
+          {% if field.errors %}<span class="text-body-sm text-light-error">{{ field.errors|striptags }}</span>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="sm:col-span-2 flex gap-2 pt-2">
+          <button type="submit" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">{% if edit_bus %}Update Bus{% else %}Add Bus{% endif %}</button>
+          {% if edit_bus %}<a href="{% url 'admin_buses' %}" class="px-gutter-md py-2 rounded border border-light-outline-variant font-label text-label-md">Cancel</a>{% endif %}
+        </div>
+      </form>
+    </section>
+
+    <section id="assign-driver" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface mb-4">Add New Driver</h2>
+      <form method="post" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_driver">
+        {% for field in driver_form %}
+        <div class="flex flex-col gap-1">
+          <label for="{{ field.id_for_label }}" class="font-label text-label-sm text-light-on-surface">{{ field.label }}</label>
+          <input type="{% if field.name == 'password' %}password{% elif field.name == 'email' %}email{% elif field.name == 'experience_years' %}number{% else %}text{% endif %}" name="{{ field.name }}" id="{{ field.id_for_label }}" value="{{ field.value|default:'' }}" class="ct-input">
+          {% if field.errors %}<span class="text-body-sm text-light-error">{{ field.errors|striptags }}</span>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="sm:col-span-2 pt-2">
+          <button type="submit" class="px-gutter-lg py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg">Register Driver</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Driver Accounts Management (Deactivate / Reactivate) -->
+  <section class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+    <div class="px-gutter-lg py-4 border-b border-light-outline-variant">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Driver Accounts</h2>
+      <p class="font-body text-body-sm text-light-on-surface-variant">Driver accounts are managed exclusively by the Head of Bus Department (no public registration).</p>
+    </div>
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Employee ID</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Driver</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">License</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for d in drivers %}
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ d.employee_id }}</td>
+          <td class="px-gutter-md py-3">
+            <p class="font-title text-title-md text-light-on-surface">{{ d.user.display_name }}</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">{{ d.user.username }}</p>
+          </td>
+          <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ d.license_number }}</td>
+          <td class="px-gutter-md py-3">
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm {% if d.user.is_active %}bg-success-container text-on-success-container{% else %}bg-light-error-container text-light-on-error-container{% endif %}">
+              {% if d.user.is_active %}Active{% else %}Deactivated{% endif %}
+            </span>
+          </td>
+          <td class="px-gutter-md py-3 text-right">
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="toggle_driver_active">
+              <input type="hidden" name="driver_id" value="{{ d.id }}">
+              <button type="submit" class="font-label text-label-md text-light-primary hover:underline">{% if d.user.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

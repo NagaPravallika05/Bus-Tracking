@@ -1,0 +1,56 @@
+{% extends "layouts/admin_base.html" %}
+{% block title %}Reports & Analytics — Admin Console{% endblock %}
+{% block page_title %}Reports &amp; Statistics{% endblock %}
+{% block page_subtitle %}Fleet utilization, seat occupancy breakdown, and trip summary{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <span class="font-label text-label-md text-light-on-surface-variant">Fleet Capacity</span>
+      <p class="font-headline text-display-lg tabular-nums mt-1">{{ total_cap }}</p>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <span class="font-label text-label-md text-light-on-surface-variant">Occupied + Reserved</span>
+      <p class="font-headline text-display-lg text-light-error tabular-nums mt-1">{{ total_occ|add:total_res }}</p>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <span class="font-label text-label-md text-light-on-surface-variant">Available Seats</span>
+      <p class="font-headline text-display-lg text-success tabular-nums mt-1">{{ total_avail }}</p>
+    </article>
+    <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm">
+      <span class="font-label text-label-md text-light-on-surface-variant">Utilization Rate</span>
+      <p class="font-headline text-display-lg text-light-primary tabular-nums mt-1">{{ overall_util }}%</p>
+    </article>
+  </section>
+
+  <section class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+    <table class="w-full text-left border-collapse">
+      <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+        <tr>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Route</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Buses</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Capacity</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Occupied</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Reserved</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Available</th>
+          <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Utilization</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-light-outline-variant">
+        {% for row in report_rows %}
+        <tr>
+          <td class="px-gutter-md py-3 font-title text-title-md">{{ row.route.display_title }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-md tabular-nums">{{ row.bus_count }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-md tabular-nums">{{ row.capacity }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-md text-light-error tabular-nums">{{ row.occupied }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-md text-warning tabular-nums">{{ row.reserved }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-md text-success tabular-nums">{{ row.available }}</td>
+          <td class="px-gutter-md py-3 font-mono text-mono-md tabular-nums">{{ row.utilization }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</main>
+{% endblock %}

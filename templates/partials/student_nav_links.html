@@ -1,0 +1,30 @@
+<a href="{% url 'student_dashboard' %}" {% if active_nav == 'dashboard' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'dashboard' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+  <span>Dashboard</span>
+</a>
+<a href="{% url 'available_buses' %}" {% if active_nav == 'find_buses' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'find_buses' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+  <span>Find Buses</span>
+</a>
+<a href="{% url 'live_tracking' %}" {% if active_nav == 'live_tracking' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'live_tracking' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+  <span>Live Tracking</span>
+</a>
+<a href="{% url 'seat_availability' %}" {% if active_nav == 'seat_availability' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'seat_availability' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event_seat</span>
+  <span>Seat Availability</span>
+</a>
+<a href="{% url 'my_bookings' %}" {% if active_nav == 'my_bookings' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'my_bookings' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+  <span>My Bookings</span>
+</a>
+<a href="{% url 'student_profile' %}" {% if active_nav == 'profile' %}aria-current="page"{% endif %} class="flex items-center gap-3 px-3 py-2.5 rounded font-label text-label-lg transition-colors duration-state-change {% if active_nav == 'profile' %}bg-light-primary-container text-light-on-primary{% else %}text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary{% endif %}">
+  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+  <span>My Profile</span>
+</a>
+{% if user.is_admin_role %}
+<a href="{% url 'admin_overview' %}" class="mt-3 flex items-center gap-3 px-3 py-2.5 rounded border border-light-primary-container text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-md">
+  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+  <span>Admin Console</span>
+</a>
+{% endif %}

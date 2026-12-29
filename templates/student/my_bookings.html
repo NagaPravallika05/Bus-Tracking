@@ -1,0 +1,109 @@
+{% extends "layouts/student_base.html" %}
+{% block title %}My Bookings — College Bus{% endblock %}
+{% block page_title %}My Bookings{% endblock %}
+{% block page_subtitle %}Upcoming journeys, confirmed seat reservations, and booking history{% endblock %}
+
+{% block content %}
+<main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
+  <!-- Upcoming Journeys -->
+  <section aria-label="Upcoming Journeys" class="flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h2 class="font-headline text-headline-md text-light-on-surface">Upcoming Journeys</h2>
+      <a href="{% url 'available_buses' %}" class="px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Book a Seat</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+      {% for b in upcoming_bookings %}
+      <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-2">
+            <div>
+              <p class="font-mono text-mono-sm text-light-primary font-semibold">{{ b.booking_code }}</p>
+              <h3 class="font-title text-title-lg text-light-on-surface">{{ b.bus.name }} · Seat {{ b.seat.seat_code }}</h3>
+              <p class="font-body text-body-sm text-light-on-surface-variant">{% if b.route %}{{ b.route.display_title }}{% elif b.bus.assigned_route %}{{ b.bus.assigned_route.display_title }}{% else %}Unassigned Route{% endif %}</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full font-label text-label-sm shrink-0 {% if b.status == 'CONFIRMED' %}bg-success-container text-on-success-container{% elif b.status == 'PENDING' %}bg-warning-container text-on-warning-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">
+              {{ b.get_status_display }}
+            </span>
+          </header>
+
+          <div class="grid grid-cols-2 gap-2 p-3 rounded bg-light-surface-container-low border border-light-outline-variant text-body-sm">
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Journey Date</p>
+              <p class="font-mono text-mono-sm text-light-on-surface">{{ b.journey_date|date:"M d, Y" }}</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Booked On</p>
+              <p class="font-mono text-mono-sm text-light-on-surface">{{ b.created_at|date:"M d, h:i A" }}</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Pickup</p>
+              <p class="font-title text-title-md text-light-on-surface truncate">{{ b.pickup_stop.label|default:"Default stop" }}</p>
+            </div>
+            <div>
+              <p class="font-label text-label-sm text-light-on-surface-variant">Destination</p>
+              <p class="font-title text-title-md text-light-on-surface truncate">{{ b.destination_stop.label|default:"College Campus" }}</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="flex items-center gap-gutter-sm pt-2 border-t border-light-outline-variant">
+          <a href="{% url 'booking_confirmation' b.booking_code %}" class="flex-1 text-center px-gutter-md py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">View Details</a>
+          <a href="{% url 'live_tracking' %}?bus={{ b.bus_id }}{% if b.route_id %}&route={{ b.route_id }}{% endif %}" class="px-3 py-2 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-md">Track</a>
+          {% if b.is_cancellable %}
+          <form method="post" onsubmit="return confirm('Cancel booking {{ b.booking_code }} and release Seat {{ b.seat.seat_code }}?');">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="cancel">
+            <input type="hidden" name="booking_code" value="{{ b.booking_code }}">
+            <button type="submit" class="px-3 py-2 rounded border border-light-error text-light-error hover:bg-light-error-container font-label text-label-md">Cancel</button>
+          </form>
+          {% endif %}
+        </footer>
+      </article>
+      {% empty %}
+      <div class="col-span-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xl text-center">
+        <p class="font-headline text-headline-md text-light-on-surface">No upcoming journeys yet</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Select a bus and reserve a seat from <a href="{% url 'available_buses' %}" class="text-light-primary hover:underline">Find Buses</a> or <a href="{% url 'seat_availability' %}" class="text-light-primary hover:underline">Seat Availability</a>.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Booking History -->
+  <section aria-label="Booking History" class="flex flex-col gap-gutter-md">
+    <h2 class="font-headline text-headline-md text-light-on-surface">Booking History</h2>
+    <div class="w-full overflow-x-auto bg-light-surface-container-lowest border border-light-outline-variant rounded-md shadow-sm">
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Booking ID</th>
+            <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Bus &amp; Seat</th>
+            <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Route</th>
+            <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Journey Date</th>
+            <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant">Status</th>
+            <th class="px-gutter-md py-3 font-label text-label-md text-light-on-surface-variant text-right">Details</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          {% for b in past_bookings %}
+          <tr class="hover:bg-light-surface-container-low">
+            <td class="px-gutter-md py-3 font-mono text-mono-sm text-light-on-surface">{{ b.booking_code }}</td>
+            <td class="px-gutter-md py-3 font-body text-body-md">{{ b.bus.bus_code }} · Seat {{ b.seat.seat_code }}</td>
+            <td class="px-gutter-md py-3 font-body text-body-sm text-light-on-surface-variant">{{ b.pickup_stop.label|default:"—" }} → {{ b.destination_stop.label|default:"College" }}</td>
+            <td class="px-gutter-md py-3 font-mono text-mono-sm">{{ b.journey_date|date:"M d, Y" }}</td>
+            <td class="px-gutter-md py-3">
+              <span class="px-2.5 py-1 rounded-full font-label text-label-sm {% if b.status == 'COMPLETED' %}bg-success-container text-on-success-container{% elif b.status == 'CANCELLED' %}bg-light-error-container text-light-on-error-container{% else %}bg-light-surface-container text-light-on-surface-variant{% endif %}">{{ b.get_status_display }}</span>
+            </td>
+            <td class="px-gutter-md py-3 text-right">
+              <a href="{% url 'booking_confirmation' b.booking_code %}" class="font-label text-label-md text-light-primary hover:underline">View</a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="px-gutter-md py-6 text-center font-body text-body-sm text-light-on-surface-variant">No past or cancelled bookings.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+{% endblock %}
