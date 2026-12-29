@@ -277,6 +277,11 @@ class Command(BaseCommand):
             action='store_true',
             help='Remove only clearly marked synthetic test records before re-seeding.',
         )
+        parser.add_argument(
+            '--include-demo-admin',
+            action='store_true',
+            help='Also create/update the synthetic hod_test superuser (enabled automatically when DEBUG=True).',
+        )
 
     def _clear_test_data(self):
         test_users = User.objects.filter(email__iendswith=f'@{TEST_DOMAIN}')
@@ -308,26 +313,35 @@ class Command(BaseCommand):
         # 0. Campus regional configuration (Tadepalligudem)
         TransitConfig.get_solo()
 
-        # 1. Head of Bus Department synthetic account (single admin)
-        hod_user, created = User.objects.get_or_create(
-            username='hod_test',
-            defaults={
-                'email': f'hod.test@{TEST_DOMAIN}',
-                'first_name': 'Head',
-                'last_name': 'TransportDept (Test)',
-                'phone': '9000000001',
-                'role': User.Role.ADMIN,
-                'is_staff': True,
-                'is_superuser': True,
-                'is_active': True,
-            },
-        )
-        hod_user.set_password('HodTest@2026')
-        hod_user.save()
-        DepartmentHeadProfile.objects.get_or_create(
-            user=hod_user,
-            defaults={'employee_id': 'HOD-TEST-001', 'department': 'Bus Transportation Department'},
-        )
+        # 1. Head of Bus Department: preserve any real admin account; never create a weak-password
+        # superuser in production unless --include-demo-admin is explicitly passed.
+        from django.conf import settings
+        create_demo_admin = settings.DEBUG or options.get('include_demo_admin', False)
+        if create_demo_admin:
+            hod_user, _ = User.objects.get_or_create(
+                username='hod_test',
+                defaults={
+                    'email': f'hod.test@{TEST_DOMAIN}',
+                    'first_name': 'Head',
+                    'last_name': 'TransportDept (Test)',
+                    'phone': '9000000001',
+                    'role': User.Role.ADMIN,
+                    'is_staff': True,
+                    'is_superuser': True,
+                    'is_active': True,
+                },
+            )
+            hod_user.set_password('HodTest@2026')
+            hod_user.save()
+            DepartmentHeadProfile.objects.get_or_create(
+                user=hod_user,
+                defaults={'employee_id': 'HOD-TEST-001', 'department': 'Bus Transportation Department'},
+            )
+            admin_label = '1 demo Head'
+        else:
+            # Read-only reference to existing real Head account (never modified or deleted).
+            hod_user = User.objects.filter(role=User.Role.ADMIN, is_active=True).order_by('id').first()
+            admin_label = '0 demo Head (real admin preserved)'
 
         # 2. Stops (verified real OSM coordinates + unverified inactive candidates)
         stops = {}
@@ -547,8 +561,7 @@ class Command(BaseCommand):
                 },
             )
 
-        # 8. Trips (11 trips; no overlapping bus or driver!)
-        Trip.objects.filter(bus__bus_number__in=range(1, 9), bus__registration_number__startswith='AP-37-T-').delete()
+        # 8. Trips (11 idempotent trips; never deletes existing real trips)
         trips = {}
         trips_spec = [
             ('t_b1_live', 1, 'R-NORTH', 'drv_ramesh', today, Trip.Shift.MORNING, time(7, 30), time(8, 15), Trip.Status.ACTIVE, True, 'Running (DEMO GPS)'),
@@ -564,25 +577,27 @@ class Command(BaseCommand):
             ('t_b2_next', 2, 'R-WEST', 'drv_suresh', tomorrow, Trip.Shift.MORNING, time(7, 35), time(8, 20), Trip.Status.SCHEDULED, False, 'Upcoming tomorrow'),
         ]
         for key, bnum, rcode, dkey, jdate, shift, tstart, tend, tstatus, issim, notes in trips_spec:
-            trips[key] = Trip.objects.create(
+            trips[key], _ = Trip.objects.update_or_create(
                 bus=buses[bnum],
                 route=routes[rcode],
-                driver=drivers[dkey] if dkey else None,
                 journey_date=jdate,
-                shift=shift,
                 scheduled_start=tstart,
-                scheduled_end=tend,
-                actual_start=(now - timedelta(minutes=25)) if tstatus in (Trip.Status.ACTIVE, Trip.Status.BOARDING, Trip.Status.DELAYED) else (now - timedelta(days=1)) if tstatus == Trip.Status.COMPLETED else None,
-                actual_end=(now - timedelta(days=1) + timedelta(minutes=40)) if tstatus == Trip.Status.COMPLETED else None,
-                status=tstatus,
-                delay_minutes=10 if tstatus == Trip.Status.DELAYED else 0,
-                is_simulation=issim,
-                notes=notes,
+                defaults={
+                    'driver': drivers[dkey] if dkey else None,
+                    'shift': shift,
+                    'scheduled_end': tend,
+                    'actual_start': (now - timedelta(minutes=25)) if tstatus in (Trip.Status.ACTIVE, Trip.Status.BOARDING, Trip.Status.DELAYED) else (now - timedelta(days=1)) if tstatus == Trip.Status.COMPLETED else None,
+                    'actual_end': (now - timedelta(days=1) + timedelta(minutes=40)) if tstatus == Trip.Status.COMPLETED else None,
+                    'status': tstatus,
+                    'delay_minutes': 10 if tstatus == Trip.Status.DELAYED else 0,
+                    'is_simulation': issim,
+                    'notes': notes,
+                },
             )
 
-        # 9. Seat Occupancy + Individual Seat Floor Plans + 28 Interconnected Reservations
-        # Clear previous reservations on test buses so counts stay 100% deterministic.
-        SeatReservation.objects.filter(bus__in=buses.values()).delete()
+        # 9. Seat Occupancy + Individual Seat Floor Plans + 28 Interconnected DEMO Reservations
+        # Strictly delete ONLY synthetic demo-student reservations (never real student bookings!).
+        SeatReservation.objects.filter(student__user__email__iendswith=f'@{TEST_DOMAIN}').delete()
 
         # Target (occupied_count, reserved_count) matching exact examples & scenarios
         occ_targets = {
@@ -597,6 +612,12 @@ class Command(BaseCommand):
         }
         for bnum, (occ_cnt, res_cnt) in occ_targets.items():
             bus = buses[bnum]
+            has_real_bookings = SeatReservation.objects.filter(
+                bus=bus,
+                status__in=[SeatReservation.Status.PENDING, SeatReservation.Status.CONFIRMED],
+            ).exclude(student__user__email__iendswith=f'@{TEST_DOMAIN}').exists()
+            if has_real_bookings:
+                continue  # Preserve seat floor plan & counts if real students have booked on this bus.
             seats_qs = list(bus.seats.order_by('row_number', 'col_label'))
             for i, s in enumerate(seats_qs):
                 if i < occ_cnt:
@@ -625,6 +646,12 @@ class Command(BaseCommand):
             nonlocal res_created
             bus = buses[bus_num]
             seat = list(bus.seats.order_by('row_number', 'col_label'))[seat_idx]
+            if status_val in (SeatReservation.Status.PENDING, SeatReservation.Status.CONFIRMED):
+                if SeatReservation.objects.filter(
+                    bus=bus, seat=seat, journey_date=jdate,
+                    status__in=[SeatReservation.Status.PENDING, SeatReservation.Status.CONFIRMED],
+                ).exists():
+                    return  # Preserve any existing active (e.g. real student) reservation.
             res = SeatReservation.objects.create(
                 student=student,
                 bus=bus,
@@ -673,8 +700,12 @@ class Command(BaseCommand):
         _book(1, 31, active_students[1], trips['t_b1_prev'], yesterday, SeatReservation.Status.COMPLETED, 'Completed yesterday')
         _book(3, 35, active_students[5], trips['t_b3_prev'], yesterday, SeatReservation.Status.COMPLETED, 'Completed yesterday')
 
-        # 10. DEMO GPS Locations (clearly marked is_simulated=True, source=SIMULATION)
-        BusLocation.objects.filter(bus__in=buses.values()).delete()
+        # 10. DEMO GPS Locations (strictly replace simulated rows only; never touch real GPS pings)
+        BusLocation.objects.filter(
+            bus__in=buses.values(),
+            is_simulated=True,
+            source=BusLocation.Source.SIMULATION,
+        ).delete()
         demo_gps = [
             # (bus_num, trip_key, lat, lng, speed, accuracy, age_seconds, desc)
             (1, 't_b1_live', Decimal('16.866000'), Decimal('81.526000'), Decimal('28.0'), Decimal('8.5'), 5, 'Moving along R-NORTH (DEMO)'),
@@ -697,7 +728,7 @@ class Command(BaseCommand):
             )
 
         self.stdout.write(self.style.SUCCESS(
-            f'Seeded: 1 Head, {len(DRIVERS_DEF)} Drivers, {len(STUDENTS_DEF)} Students '
+            f'Seeded: {admin_label}, {len(DRIVERS_DEF)} Drivers, {len(STUDENTS_DEF)} Students '
             f'({len(active_students)} active / {len(STUDENTS_DEF)-len(active_students)} inactive), '
             f'{len(VERIFIED_STOPS)} Verified Stops (+{len(UNVERIFIED_CANDIDATES)} unverified inactive), '
             f'{len(ROUTES_DEF)} Routes, {len(buses_spec)} Buses, {len(trips_spec)} Trips, '
