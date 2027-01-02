@@ -151,10 +151,34 @@
         }
       },
       (status) => {
-        wsEl.textContent = status === 'connected' ? 'Live' : 'Reconnecting...';
-        wsEl.className = 'font-label text-label-sm ' + (status === 'connected' ? 'text-success' : 'text-warning');
+        if (status === 'connected') {
+          wsEl.textContent = 'Live';
+          wsEl.className = 'font-label text-label-sm text-success';
+        } else if (status === 'polling') {
+          wsEl.textContent = 'Live Sync (5s)';
+          wsEl.className = 'font-label text-label-sm text-success';
+        } else {
+          wsEl.textContent = 'Reconnecting...';
+          wsEl.className = 'font-label text-label-sm text-warning';
+        }
       }
     );
+
+    // Lightweight HTTP poll fallback for serverless deployments without WebSockets
+    setInterval(() => {
+      window.CampusTransit.apiFetch('/api/tracking/live/?geometry=0')
+        .then((data) => {
+          (data.buses || []).forEach((b) => {
+            if (b.latitude == null) return;
+            if (markers[b.bus_id]) {
+              markers[b.bus_id].setLatLng([b.latitude, b.longitude]).setIcon(pinIcon(b)).setPopupContent(popupHtml(b));
+            } else {
+              markers[b.bus_id] = L.marker([b.latitude, b.longitude], { icon: pinIcon(b) }).addTo(map).bindPopup(popupHtml(b));
+            }
+          });
+        })
+        .catch(() => {});
+    }, 5000);
 
     window.addEventListener('resize', () => map.invalidateSize());
   })();

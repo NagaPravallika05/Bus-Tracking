@@ -178,7 +178,7 @@ def reserve_individual_seat(
     pickup_stop = approved_pickup
 
     with transaction.atomic():
-        locked_bus = Bus.objects.select_for_update().select_related('assigned_route').get(pk=bus.pk)
+        locked_bus = Bus.objects.select_for_update(of=('self',)).select_related('assigned_route').get(pk=bus.pk)
         if not locked_bus.is_active or locked_bus.status in (Bus.Status.MAINTENANCE, Bus.Status.OFFLINE):
             raise ValidationError(
                 f'{locked_bus.display_label} is currently {locked_bus.get_status_display().lower()} and cannot be booked.'
@@ -225,7 +225,7 @@ def reserve_individual_seat(
 
         # Release any prior active booking by the SAME student on this bus & journey date
         previous_reservations = list(
-            SeatReservation.objects.select_for_update()
+            SeatReservation.objects.select_for_update(of=('self',))
             .filter(
                 student=student_profile,
                 bus=locked_bus,
@@ -288,7 +288,7 @@ def reserve_individual_seat(
 def cancel_reservation(reservation: SeatReservation, actor, note: str = '') -> tuple[SeatReservation, SeatOccupancy]:
     """Cancel a confirmed/pending booking atomically and release its seat back to AVAILABLE."""
     with transaction.atomic():
-        locked_res = SeatReservation.objects.select_for_update().select_related('bus', 'seat').get(pk=reservation.pk)
+        locked_res = SeatReservation.objects.select_for_update(of=('self',)).select_related('bus', 'seat').get(pk=reservation.pk)
         if not locked_res.is_cancellable:
             raise ValidationError(f'Booking {locked_res.booking_code} cannot be cancelled (status: {locked_res.get_status_display()}).')
 

@@ -26,7 +26,7 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
         {% for field in form %}
-        <div class="flex flex-col gap-1 {% if field.name == 'full_name' %}sm:col-span-2{% endif %}">
+        <div class="flex flex-col gap-1">
           <label for="{{ field.id_for_label }}" class="font-label text-label-md text-light-on-surface">{{ field.label }}</label>
           <input
             type="{% if 'password' in field.name %}password{% elif field.name == 'email' %}email{% elif field.name == 'year_of_study' %}number{% elif field.name == 'phone' %}tel{% else %}text{% endif %}"

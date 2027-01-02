@@ -64,24 +64,34 @@
     return data;
   };
 
-  // Auto-reconnecting WebSocket client for live bus/seat updates
+  // Auto-reconnecting WebSocket client with graceful HTTP-polling fallback (e.g. serverless deployments)
   window.CampusTransit.connectSocket = function (path, onMessage, onStatus) {
     const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const url = `${proto}//${window.location.host}${path}`;
     let socket = null;
     let closedByUser = false;
+    let everOpened = false;
+    let initialFailures = 0;
     let retryMs = 1500;
+    const maxInitialFailures = 2;
 
     function open() {
       if (closedByUser) return;
       try {
         socket = new WebSocket(url);
       } catch (e) {
+        initialFailures += 1;
+        if (!everOpened && initialFailures >= maxInitialFailures) {
+          if (onStatus) onStatus('polling');
+          return;
+        }
         if (onStatus) onStatus('disconnected');
         setTimeout(open, retryMs);
         return;
       }
       socket.onopen = function () {
+        everOpened = true;
+        initialFailures = 0;
         retryMs = 1500;
         if (onStatus) onStatus('connected');
       };
@@ -92,11 +102,17 @@
         } catch (e) { /* ignore malformed frame */ }
       };
       socket.onclose = function () {
-        if (onStatus) onStatus('disconnected');
-        if (!closedByUser) {
-          setTimeout(open, retryMs);
-          retryMs = Math.min(10000, retryMs * 1.5);
+        if (closedByUser) return;
+        if (!everOpened) {
+          initialFailures += 1;
+          if (initialFailures >= maxInitialFailures) {
+            if (onStatus) onStatus('polling');
+            return;
+          }
         }
+        if (onStatus) onStatus('disconnected');
+        setTimeout(open, retryMs);
+        retryMs = Math.min(10000, retryMs * 1.5);
       };
       socket.onerror = function () {
         if (socket) socket.close();

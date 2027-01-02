@@ -183,7 +183,7 @@
           <span>Confirm Seat Selection</span>
         </button>
         {% endif %}
-        <a href="{% url 'live_tracking' %}?route={{ bus.assigned_route_id }}&bus={{ bus.id }}" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+        <a href="{% url 'live_tracking' %}?route={{ bus.assigned_route_id|default:'' }}&bus={{ bus.id }}" class="w-full inline-flex items-center justify-center px-gutter-md py-2.5 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
           Track Bus Live
         </a>
       </div>
@@ -304,10 +304,21 @@
       });
     }
 
-    // Live WebSocket updates for this bus
-    window.CampusTransit.connectSocket(`/ws/tracking/bus/${busId}/`, (msg) => {
-      if (msg.type === 'seat_update') refreshFloorPlan();
-    });
+    // Live WebSocket updates for this bus (with HTTP polling fallback on serverless)
+    let seatPollTimer = null;
+    window.CampusTransit.connectSocket(
+      `/ws/tracking/bus/${busId}/`,
+      (msg) => {
+        if (msg.type === 'seat_update') refreshFloorPlan();
+      },
+      (status) => {
+        if (status === 'polling' && !seatPollTimer) {
+          seatPollTimer = setInterval(() => {
+            refreshFloorPlan().catch(() => {});
+          }, 10000);
+        }
+      }
+    );
   })();
 </script>
 {% endblock %}

@@ -622,6 +622,9 @@
         if (status === 'connected') {
           wsPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
           wsPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-success"></span><span>WebSocket Live</span>';
+        } else if (status === 'polling') {
+          wsPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          wsPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-success"></span><span>Live Sync (5s)</span>';
         } else {
           wsPill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
           wsPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-warning"></span><span>Reconnecting...</span>';

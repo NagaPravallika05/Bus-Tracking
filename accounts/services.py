@@ -68,7 +68,7 @@ def approve_pickup_change_request(
     if not getattr(reviewer, 'is_admin_role', False):
         raise ValidationError('Only the Head of Bus Department can approve pickup location changes.')
     with transaction.atomic():
-        locked = PickupChangeRequest.objects.select_for_update().select_related('student', 'requested_stop').get(pk=change_req.pk)
+        locked = PickupChangeRequest.objects.select_for_update(of=('self',)).select_related('student', 'requested_stop').get(pk=change_req.pk)
         if locked.status == PickupChangeRequest.Status.APPROVED:
             return locked
         if locked.fee_difference > 0 and not locked.additional_payment_paid:
