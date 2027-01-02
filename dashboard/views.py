@@ -80,6 +80,7 @@ def demo_enter_view(request):
     """Validate optional/required Client Demo Access Code and sign in to a synthetic demo role."""
     from django.http import Http404
     from accounts.demo import (
+        ensure_demo_data_fresh,
         get_demo_user,
         is_client_demo_enabled,
         requires_demo_access_code,
@@ -119,10 +120,11 @@ def demo_enter_view(request):
         messages.error(request, 'Selected demo account is unavailable. Please run demo data seeding.')
         return redirect('demo_portal')
 
+    ensure_demo_data_fresh(refresh_gps=True)
     login(request, demo_user)
     request.session['is_client_demo'] = True
     request.session.set_expiry(60 * 60 * 2)  # 2-hour sandbox session
-    messages.info(request, f'Entered Client Demo Mode as {demo_user.display_name}. Sandbox rules apply.')
+    messages.info(request, f'Entered Client Demo Mode as {demo_user.display_name}. Sample demo data is active and sandbox rules apply.')
     return redirect(demo_user.get_home_url())
 
 
@@ -258,6 +260,10 @@ def student_dashboard(request):
     if request.user.is_driver and request.GET.get('view') != 'student':
         return redirect('driver_dashboard')
 
+    from accounts.demo import ensure_demo_data_fresh, is_demo_user
+    if is_demo_user(request.user):
+        ensure_demo_data_fresh(refresh_gps=True)
+
     stops, pickup, dest = _get_student_stops(request)
     profile = getattr(request.user, 'student_profile', None)
     if request.user.is_student and (not profile or not profile.can_reserve_seats or not pickup):
@@ -283,7 +289,7 @@ def student_dashboard(request):
     others = [item for item in compared if not item['is_recommended']]
     nearby_buses = (recommended + others)[:3]
 
-    active_route_label = compared[0]['route_code'] if compared else 'Route 4A'
+    active_route_label = compared[0]['route_code'] if compared else (pickup.name if pickup else 'Assigned Route')
 
     # Recently viewed journeys (unique by bus, latest 2)
     profile = getattr(request.user, 'student_profile', None)
@@ -330,6 +336,9 @@ def student_dashboard(request):
 
 @login_required
 def available_buses_view(request):
+    from accounts.demo import ensure_demo_data_fresh, is_demo_user
+    if is_demo_user(request.user):
+        ensure_demo_data_fresh(refresh_gps=True)
     stops, pickup, dest = _get_student_stops(request)
     sort_by = request.GET.get('sort', 'eta')
     route_id = request.GET.get('route')
@@ -394,6 +403,9 @@ def available_buses_view(request):
 @login_required
 @ensure_csrf_cookie
 def seat_availability_view(request, bus_id=None):
+    from accounts.demo import ensure_demo_data_fresh, is_demo_user
+    if is_demo_user(request.user):
+        ensure_demo_data_fresh(refresh_gps=True)
     stops, pickup, dest = _get_student_stops(request)
     profile = getattr(request.user, 'student_profile', None)
     if request.user.is_student and profile and profile.can_reserve_seats and pickup:
@@ -501,6 +513,9 @@ def seat_availability_view(request, bus_id=None):
 
 @login_required
 def live_tracking_view(request):
+    from accounts.demo import ensure_demo_data_fresh, is_demo_user
+    if is_demo_user(request.user):
+        ensure_demo_data_fresh(refresh_gps=True)
     stops, pickup, dest = _get_student_stops(request)
     route_id = request.GET.get('route')
     selected_bus_id = request.GET.get('bus')
@@ -660,6 +675,9 @@ def student_profile_view(request):
 
 @role_required(User.Role.STUDENT, User.Role.ADMIN)
 def my_bookings_view(request):
+    from accounts.demo import ensure_demo_data_fresh, is_demo_user
+    if is_demo_user(request.user):
+        ensure_demo_data_fresh(refresh_gps=False)
     profile = getattr(request.user, 'student_profile', None)
     if request.method == 'POST' and request.POST.get('action') == 'cancel':
         booking_code = (request.POST.get('booking_code') or '').strip().upper()

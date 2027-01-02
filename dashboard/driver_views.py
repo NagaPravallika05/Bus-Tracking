@@ -16,6 +16,9 @@ from trips.models import Trip
 @role_required(User.Role.DRIVER, User.Role.ADMIN)
 @ensure_csrf_cookie
 def driver_dashboard(request):
+    from accounts.demo import ensure_demo_data_fresh, is_demo_user
+    if is_demo_user(request.user):
+        ensure_demo_data_fresh(refresh_gps=True)
     driver_profile = getattr(request.user, 'driver_profile', None)
     bus = getattr(driver_profile, 'assigned_bus', None) if driver_profile else None
     if bus is None and request.user.is_admin_role:

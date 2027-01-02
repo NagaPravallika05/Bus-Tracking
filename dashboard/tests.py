@@ -670,3 +670,39 @@ class CampusTransitCoreTests(TestCase):
             r_locked = c2.post('/demo/enter/', {'demo_role': 'student', 'access_code': 'CLIENT-2026'})
             self.assertEqual(r_locked.status_code, 302)
             self.assertTrue(r_locked.url.endswith('/demo/'))
+
+    def test_ensure_demo_data_fresh_rolls_only_demo_records(self):
+        from datetime import time, timedelta
+        from django.utils import timezone
+        from accounts.demo import ensure_demo_data_fresh
+        from tracking.models import BusLocation
+        from trips.models import Trip
+
+        today = timezone.localdate()
+        four_days_ago = today - timedelta(days=4)
+
+        # Create a demo driver + bus + stale trip + stale simulated GPS ping
+        old_start = timezone.now() - timedelta(days=4)
+        demo_du = User.objects.create_user(username='drv_fresh', email='drv_fresh@test.campustransit.local', password='pw', role=User.Role.DRIVER, phone='9000000777')
+        demo_dp = DriverProfile.objects.create(user=demo_du, employee_id='DRV-FRESH', license_number='AP00F')
+        demo_bus = Bus.objects.create(bus_number=42, bus_code='BUS-42', registration_number='AP37TD0042', name='Bus 42', total_capacity=30, assigned_route=self.route, assigned_driver=demo_dp)
+        demo_trip = Trip.objects.create(bus=demo_bus, route=self.route, driver=demo_dp, status=Trip.Status.ACTIVE, is_simulation=True, journey_date=four_days_ago, scheduled_start=time(7, 30), scheduled_end=time(8, 30), actual_start=old_start)
+        demo_loc = BusLocation.objects.create(bus=demo_bus, trip=demo_trip, latitude=16.8145, longitude=81.5269, speed_kmh=25, source=BusLocation.Source.SIMULATION, is_simulated=True)
+        BusLocation.objects.filter(pk=demo_loc.pk).update(recorded_at=old_start)
+
+        # Create a real (non-demo) trip + real GPS ping that must NOT be altered
+        real_trip = Trip.objects.create(bus=self.bus1, route=self.route, driver=self.driver1, status=Trip.Status.SCHEDULED, is_simulation=False, journey_date=four_days_ago, scheduled_start=time(7, 30), scheduled_end=time(8, 30))
+        real_loc = BusLocation.objects.create(bus=self.bus1, trip=real_trip, latitude=16.8145, longitude=81.5269, speed_kmh=20, source=BusLocation.Source.GPS, is_simulated=False)
+        BusLocation.objects.filter(pk=real_loc.pk).update(recorded_at=old_start)
+
+        ensure_demo_data_fresh(refresh_gps=True)
+
+        demo_trip.refresh_from_db()
+        demo_loc.refresh_from_db()
+        real_trip.refresh_from_db()
+        real_loc.refresh_from_db()
+
+        self.assertEqual(demo_trip.journey_date, today)
+        self.assertLess((timezone.now() - demo_loc.recorded_at).total_seconds(), 15)
+        self.assertEqual(real_trip.journey_date, four_days_ago)
+        self.assertGreater((timezone.now() - real_loc.recorded_at).total_seconds(), 86400)

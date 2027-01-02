@@ -17,9 +17,10 @@ from .forms import BusForm, BusStopForm, DriverCreateForm, RouteForm, RouteStopF
 
 @role_required(User.Role.ADMIN)
 def admin_overview(request):
-    from accounts.demo import DEMO_EMAIL_DOMAIN, is_demo_head
+    from accounts.demo import DEMO_EMAIL_DOMAIN, ensure_demo_data_fresh, is_demo_head
     from seats.models import SeatReservation
     if is_demo_head(request.user):
+        ensure_demo_data_fresh(refresh_gps=True)
         student_count = StudentProfile.objects.filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}').count()
         driver_qs = DriverProfile.objects.select_related('user').filter(user__email__iendswith=f'@{DEMO_EMAIL_DOMAIN}')
         reservation_count = SeatReservation.objects.filter(

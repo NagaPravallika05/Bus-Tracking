@@ -1,7 +1,7 @@
 {% extends "layouts/student_base.html" %}
 {% block title %}Student Dashboard — College Bus{% endblock %}
 {% block page_title %}Student Dashboard{% endblock %}
-{% block page_subtitle %}Northbridge University · Morning Commute Overview{% endblock %}
+{% block page_subtitle %}Tadepalligudem · Morning Commute Overview{% endblock %}
 
 {% block content %}
 <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1200px] w-full mx-auto flex flex-col gap-gutter-lg">
@@ -132,7 +132,7 @@
             </div>
           </div>
           {% if item.is_simulated %}
-          <p class="font-label text-label-sm text-warning">Simulated GPS (dev mode)</p>
+          <p class="font-label text-label-sm text-warning">{% if is_client_demo %}Simulated GPS (Demo Mode){% else %}Simulated GPS (dev mode){% endif %}</p>
           {% endif %}
         </div>
 
